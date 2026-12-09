@@ -1,5 +1,7 @@
 # Альберт Сальманов
 
+[English](README.en.md) · [Forecaster](https://morty00933.github.io/forecaster/#lab) · [PPE Review](https://morty00933.github.io/ppe-review/#archive) · [Demand Lab](https://morty00933.github.io/demand-lab/)
+
 **Fullstack-разработчик · Python и машинное обучение**
 
 Казань · [Telegram](https://t.me/MortySA) · [Электронная почта](mailto:albertsa00933@gmail.com)
@@ -10,11 +12,19 @@
 
 ### [Forecaster](https://github.com/Morty00933/forecaster) — планирование заказов и выпуска
 
-Прогнозист сравнивает семь моделей на 52 неделях истории, выбирает основу плана и уточняет заказы по дням. По этому плану можно распределить объём между клиентами и рассчитать выпуск с учётом остатков и размера партии.
+В рабочем плане прогнозист выбирает основу из семи моделей и уточняет заказы по дням. В отдельном годовом сравнении доступны по 39 вариантов для заказов и продаж. По этому плану можно распределить объём между клиентами и рассчитать выпуск с учётом остатков и размера партии.
 
 Демо работает на 762 вымышленных товарах. В тестах проверяю, что при распределении по дням сохраняется недельная сумма, а изменение будущего факта не влияет на прогноз.
 
 [Расчёт прогноза](https://github.com/Morty00933/forecaster/blob/main/bakery/workspace.py) · [Проверки](https://github.com/Morty00933/forecaster/blob/main/tests/test_workspace.py) · [Интерфейс](https://github.com/Morty00933/forecaster/blob/main/preview.png)
+
+| Компонент Forecaster | Что можно посмотреть |
+| --- | --- |
+| [forecast-math](https://github.com/Morty00933/forecast-math) | Сезонность, перенос акций и расчёт потребности по сроку производства |
+| [forecast-ml](https://github.com/Morty00933/forecast-ml) | LightGBM, CatBoost, ансамбли и отдельные эксперименты с NHITS, AutoGluon и Chronos |
+| [forecast-evaluation](https://github.com/Morty00933/forecast-evaluation) | Ошибки на пиках, полнота прогноза и сравнение с прошлым годом |
+
+[Рассчитать пополнение](https://morty00933.github.io/forecaster/#supply) · [Сравнить прогнозы](https://morty00933.github.io/forecaster/#lab)
 
 ### [PPE Review](https://github.com/Morty00933/ppe-review) — контроль СИЗ на видео
 
