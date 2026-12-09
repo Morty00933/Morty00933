@@ -114,7 +114,7 @@
       </section>
       <section class="wrap" id="projects">
         <div class="heading">
-          <h2>Проекты</h2>
+          <h2>Проекты <span id="count" aria-live="polite">8</span></h2>
           <div class="filters" aria-label="Фильтр проектов" role="group">
             <button aria-pressed="true" data-filter="all">Все</button
             ><button data-filter="backend">Backend</button
@@ -144,7 +144,7 @@
             </div>
           </article>
           <article data-group="backend fullstack">
-            <a class="shot" href="https://github.com/Morty00933/rag_chatbot_2"
+            <a class="shot diagram" href="rag.svg"
               ><img src="rag.svg" alt="Схема обработки документа в RAG Chatbot"
             /></a>
             <h3>RAG Chatbot</h3>
@@ -204,14 +204,12 @@
               ><a href="https://github.com/Morty00933/demand-lab">Код</a>
             </div>
           </article>
-        </div>
-        <div class="more">
-          <h3>Другие проекты</h3>
           <article data-group="backend">
-            <div>
-              <h4>Speech-to-Text</h4>
-              <div class="stack">Python · Celery · Redis</div>
-            </div>
+            <a class="shot diagram" href="speech.svg">
+              <img loading="lazy" src="speech.svg" alt="Пример разметки времени и реплик" />
+            </a>
+            <h3>Speech-to-Text</h3>
+            <div class="stack">Python · Celery · Redis</div>
             <p>
               Вынес расшифровку аудио в фоновую задачу. Прогресс передаётся
               через Redis. Для записей встреч можно включить разделение реплик
@@ -229,19 +227,20 @@
             </div>
           </article>
           <article data-group="backend fullstack">
-            <div>
-              <h4>LLM Support Agent</h4>
-              <div class="stack">React · TypeScript · WebSocket</div>
-            </div>
+            <a class="shot diagram" href="ticket.svg">
+              <img loading="lazy" src="ticket.svg" alt="Пример обращения и ответа модели" />
+            </a>
+            <h3>LLM Support Agent</h3>
+            <div class="stack">React · TypeScript · FastAPI</div>
             <p>
-              Сделал интерфейс для работы с обращениями. Переписка обновляется
-              по WebSocket. При обрыве связи клиент пытается восстановить
-              соединение.
+              Оператор видит историю обращения и сам решает, когда запросить ответ
+              локальной модели. При переходе между обращениями текст из предыдущего
+              диалога не попадает в новый.
             </p>
             <div class="links">
               <a
-                href="https://github.com/Morty00933/llm-support-agent/blob/main/frontend/src/hooks/useWebSocket.ts"
-                >Клиент WebSocket</a
+                href="https://github.com/Morty00933/llm-support-agent/blob/main/frontend/src/pages/TicketDetail.tsx"
+                >Карточка обращения</a
               ><a
                 href="https://github.com/Morty00933/llm-support-agent"
                 aria-label="LLM Support Agent на GitHub"
@@ -250,10 +249,11 @@
             </div>
           </article>
           <article data-group="backend data">
-            <div>
-              <h4>Kafka Fraud Detection</h4>
-              <div class="stack">Redpanda · Python · scikit-learn</div>
-            </div>
+            <a class="shot diagram" href="stream.svg">
+              <img loading="lazy" src="stream.svg" alt="Иллюстрация аномальной операции в потоке" />
+            </a>
+            <h3>Kafka Fraud Detection</h3>
+            <div class="stack">Redpanda · Python · scikit-learn</div>
             <p>
               Реализовал поиск необычных транзакций в потоке событий. Модель
               Isolation Forest переобучается на последних операциях, чтобы
@@ -271,10 +271,11 @@
             </div>
           </article>
           <article data-group="data">
-            <div>
-              <h4>Churn Radar</h4>
-              <div class="stack">Python · scikit-learn · MLflow</div>
-            </div>
+            <a class="shot diagram" href="churn.svg">
+              <img loading="lazy" src="churn.svg" alt="Пример выбора порога риска оттока" />
+            </a>
+            <h3>Churn Radar</h3>
+            <div class="stack">Python · scikit-learn · MLflow</div>
             <p>
               Сравниваю модели прогноза оттока клиентов интернет-магазина.
               Проверяю ROC AUC и F1 на обучающей и отложенной выборках, чтобы
@@ -376,6 +377,18 @@
         src="tour.mp4"
         aria-label="План, сравнение моделей и пополнение"
       ></video>
+    </dialog>
+    <dialog id="gallery" aria-labelledby="gallery-title">
+      <form method="dialog">
+        <strong id="gallery-title"></strong>
+        <button>Закрыть</button>
+      </form>
+      <img alt="" />
+      <div class="pager">
+        <button id="prev" aria-label="Предыдущий экран">←</button>
+        <span aria-live="polite"></span>
+        <button id="next" aria-label="Следующий экран">→</button>
+      </div>
     </dialog>
     <script src="app.js"></script>
   </body>

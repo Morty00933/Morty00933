@@ -212,10 +212,7 @@ button[aria-pressed="true"] {
 .shot:hover img {
   transform: translateY(-5px);
 }
-article[data-group="backend fullstack"] .shot {
-  background: #122644;
-}
-article[data-group="backend fullstack"] img {
+.shot.diagram img {
   margin: 0;
   width: 100%;
   box-shadow: none;
@@ -473,15 +470,13 @@ video {
   gap: 36px;
   margin-top: 32px;
 }
-.outcomes h3,
-.more h4 {
+.outcomes h3 {
   font-size: 19px;
   margin: 0;
   line-height: 1.35;
   letter-spacing: -0.025em;
 }
-.outcomes p,
-.more p {
+.outcomes p {
   font-size: 16px;
 }
 .measure {
@@ -522,30 +517,6 @@ video {
 .measure strong:after {
   content: "после";
 }
-.more {
-  margin-top: 54px;
-}
-.more h3 {
-  margin-bottom: 18px;
-}
-.more article:not([hidden]) {
-  display: grid;
-  grid-template-columns: 1fr 1.65fr 0.8fr;
-  gap: 30px;
-  align-items: start;
-  padding: 24px 0;
-  border-top: 1px solid var(--line);
-}
-.more .links {
-  margin: 0;
-  gap: 6px;
-  align-items: flex-start;
-  flex-direction: column;
-  font-size: 15px;
-}
-.more .stack {
-  margin-top: 6px;
-}
 @media (max-width: 980px) {
   nav {
     gap: 14px;
@@ -578,14 +549,6 @@ video {
   .outcomes > div {
     padding: 8px 0;
   }
-  .more article:not([hidden]) {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  .more .links {
-    flex-direction: row;
-    gap: 18px;
-  }
 }
 @media (max-width: 740px) {
   nav {
@@ -593,13 +556,64 @@ video {
     flex-wrap: wrap;
     justify-content: flex-start;
   }
-  .more {
-    margin-top: 36px;
-  }
   #achievements h2 {
     font-size: clamp(23px, 6.6vw, 32px);
   }
   .outcomes {
     margin-top: 18px;
   }
+}
+
+#count {
+  color: #536883;
+  font-size: 0.62em;
+  font-weight: 500;
+  vertical-align: middle;
+  letter-spacing: 0;
+}
+.shot.diagram {
+  cursor: zoom-in;
+  background: #e5edf9;
+}
+.shot.diagram:hover img {
+  transform: scale(1.025);
+}
+#gallery {
+  padding: clamp(10px, 2vw, 24px);
+  width: min(96%, 1260px);
+  max-height: 94dvh;
+  background: #fff;
+  color: #152942;
+}
+#gallery form, .pager {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#gallery form {
+  justify-content: space-between;
+}
+#gallery img {
+  display: block;
+  width: 100%;
+  max-height: 69dvh;
+  object-fit: contain;
+}
+.pager {
+  justify-content: center;
+  margin-top: 12px;
+  font-size: 15px;
+}
+.pager[hidden] { display: none; }
+#gallery button {
+  min-height: 40px;
+  min-width: 44px;
+  border-radius: 6px;
+  color: var(--blue);
+  background: #edf3fd;
+}
+#gallery button:hover { background: #dce8fd; }
+body:has(dialog[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .shot.diagram:hover img { transform: none; }
 }
