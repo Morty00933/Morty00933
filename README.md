@@ -2,11 +2,17 @@
 
 [English](README.en.md) · [Forecaster](https://morty00933.github.io/forecaster/#lab) · [PPE Review](https://morty00933.github.io/ppe-review/#archive) · [Demand Lab](https://morty00933.github.io/demand-lab/)
 
-**Fullstack-разработчик · Python и машинное обучение**
+**Python-разработчик · Backend и Fullstack · Прогнозирование спроса**
 
 Казань · [Telegram](https://t.me/MortySA) · [Электронная почта](mailto:albertsa00933@gmail.com)
 
-Разрабатываю приложения для прогнозирования спроса, планирования выпуска и видеоаналитики. Веду задачу от подготовки данных и проверки модели до API и интерфейса. В работе с прогнозами мне важно, чтобы пользователь мог разобраться в расчёте и увидеть, как его правка повлияет на план.
+Делаю сервисы для планирования заказов и анализа данных. В Forecaster можно пройти весь путь от сравнения прогнозов до правки конкретной недели. В RAG Chatbot показываю, как вынести обработку документов из HTTP-запроса в очередь.
+
+| Направление | Пример работы |
+| --- | --- |
+| Python Backend | [Фоновая индексация документов](https://github.com/Morty00933/rag_chatbot_2/blob/main/backend/server/api/routers/ingest.py) и [проверки очереди](https://github.com/Morty00933/rag_chatbot_2/blob/main/backend/tests/test_jobs.py) |
+| Fullstack | [Как две вкладки редактируют один план](https://github.com/Morty00933/forecaster/tree/main/review) · React, TypeScript, FastAPI и SQLite |
+| Прогнозирование | [Почему я выбрал модель с точностью 91,18% при наличии 92,01%](https://github.com/Morty00933/forecaster/blob/main/docs/choice.md) · 52 недели на синтетических данных |
 
 ## Избранные проекты
 
@@ -16,7 +22,7 @@
 
 Демо работает на 762 вымышленных товарах. В тестах проверяю, что при распределении по дням сохраняется недельная сумма, а изменение будущего факта не влияет на прогноз.
 
-[Расчёт прогноза](https://github.com/Morty00933/forecaster/blob/main/bakery/workspace.py) · [Проверки](https://github.com/Morty00933/forecaster/blob/main/tests/test_workspace.py) · [Интерфейс](https://github.com/Morty00933/forecaster/blob/main/preview.png)
+[Видео, 15 секунд](https://github.com/Morty00933/forecaster/blob/main/docs/tour.mp4) · [Расчёт прогноза](https://github.com/Morty00933/forecaster/blob/main/bakery/workspace.py) · [Проверки](https://github.com/Morty00933/forecaster/blob/main/tests/test_workspace.py) · [Интерфейс](https://github.com/Morty00933/forecaster/blob/main/preview.png)
 
 | Компонент Forecaster | Что можно посмотреть |
 | --- | --- |
@@ -25,6 +31,12 @@
 | [forecast-evaluation](https://github.com/Morty00933/forecast-evaluation) | Ошибки на пиках, полнота прогноза и сравнение с прошлым годом |
 
 [Рассчитать пополнение](https://morty00933.github.io/forecaster/#supply) · [Сравнить прогнозы](https://morty00933.github.io/forecaster/#lab)
+
+### [RAG Chatbot](https://github.com/Morty00933/rag_chatbot_2) — поиск по документам
+
+Пользователь задаёт вопрос и видит фрагменты, на которые опирается ответ. Для загрузки нескольких документов API возвращает номер задачи. Обработчик Celery разбивает текст на фрагменты и записывает их в Qdrant. Статус можно запросить отдельно.
+
+[Схема и запуск](https://github.com/Morty00933/rag_chatbot_2#readme) · [Обработка документа](https://github.com/Morty00933/rag_chatbot_2/blob/main/backend/server/services/documents.py)
 
 ### [PPE Review](https://github.com/Morty00933/ppe-review) — контроль СИЗ на видео
 
@@ -45,7 +57,6 @@
 | [Speech-to-Text](https://github.com/Morty00933/speech-to-text) | Расшифровка аудио с Faster-Whisper. Фоновая обработка в Celery, отслеживание прогресса и опциональное разделение по говорящим. |
 | [Kafka Fraud Detection](https://github.com/Morty00933/Kafka-Fraud-Detection) | Поиск аномальных транзакций в потоке событий Redpanda. Isolation Forest переобучается на скользящем окне. |
 | [LLM Support Agent](https://github.com/Morty00933/llm-support-agent) | Работа с обращениями и перепиской операторов. Сервер на FastAPI, обмен сообщениями через WebSocket, интерфейс на React и TypeScript. |
-| [RAG Chatbot](https://github.com/Morty00933/rag_chatbot_2) | Поиск фрагментов в загруженных документах и подготовка контекста для ответа языковой модели. |
 | [Churn Radar](https://github.com/Morty00933/E-Comm-Churn-Radar) | Прогноз оттока клиентов интернет-магазина. Подготовка признаков, обучение моделей и запись экспериментов в MLflow. |
 
 ## Образование и системное программирование

@@ -4,6 +4,10 @@
 
 I build tools for planners and operators, from data preparation and model evaluation to web interfaces.
 
+- **Python backend** — [document indexing with FastAPI, Celery, Redis and Qdrant](https://github.com/Morty00933/rag_chatbot_2).
+- **Full-stack** — [a weekly plan editor with concurrent update checks](https://github.com/Morty00933/forecaster/tree/main/review) using React, TypeScript and SQLite.
+- **Demand planning** — [how forecast bias changed my model choice](https://github.com/Morty00933/forecaster/blob/main/docs/choice.md) across 39,624 synthetic product-weeks.
+
 | Project | Try it | Implementation |
 | --- | --- | --- |
 | Forecaster | [Compare weekly forecasts](https://morty00933.github.io/forecaster/#lab) | [Planning and replenishment](https://github.com/Morty00933/forecaster) |
