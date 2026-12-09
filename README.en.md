@@ -4,6 +4,8 @@
 
 I build tools for planners and operators, from data preparation and model evaluation to web interfaces.
 
+[**Kaggle silver medal**](docs/kaggle-march-mania-2026.png) · March Machine Learning Mania 2026 · 60th out of 3,462 teams (top 1.73%).
+
 - **Python backend** — [document indexing with FastAPI, Celery, Redis and Qdrant](https://github.com/Morty00933/rag_chatbot_2).
 - **Full-stack** — [a weekly plan editor with concurrent update checks](https://github.com/Morty00933/forecaster/tree/main/review) using React, TypeScript and SQLite.
 - **Demand planning** — [how forecast bias changed my model choice](https://github.com/Morty00933/forecaster/blob/main/docs/choice.md) across 39,624 synthetic product-weeks.

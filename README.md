@@ -8,6 +8,8 @@
 
 Делаю сервисы для планирования заказов и анализа данных. В Forecaster можно пройти весь путь от сравнения прогнозов до правки конкретной недели. В RAG Chatbot показываю, как вынести обработку документов из HTTP-запроса в очередь.
 
+[**Серебряная медаль Kaggle**](docs/kaggle-march-mania-2026.png) · March Machine Learning Mania 2026 · 60-е место из 3 462 команд (топ-1,73%).
+
 | Направление | Пример работы |
 | --- | --- |
 | Python Backend | [Фоновая индексация документов](https://github.com/Morty00933/rag_chatbot_2/blob/main/backend/server/api/routers/ingest.py) и [проверки очереди](https://github.com/Morty00933/rag_chatbot_2/blob/main/backend/tests/test_jobs.py) |

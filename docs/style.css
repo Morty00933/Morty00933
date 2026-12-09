@@ -617,3 +617,38 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .shot.diagram:hover img { transform: none; }
 }
+
+.award-link, .award a {
+  display: inline-block;
+  color: var(--blue);
+  font-weight: 600;
+  margin-top: 14px;
+}
+.award-link:hover, .award a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.award {
+  display: grid;
+  grid-template-columns: 1fr minmax(210px, 26%);
+  align-items: center;
+  gap: 20px;
+  margin-top: 24px;
+  padding: 22px clamp(18px, 3vw, 36px);
+  background: #edf3fd;
+  border-radius: 12px;
+}
+.award h3 { margin: 0 0 4px; font-size: clamp(22px, 3vw, 28px); }
+.award strong { color: #101c31; }
+.award > a { margin: 0; }
+.award img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 4px 16px #132f5c15;
+}
+@media (max-width: 640px) {
+  .award { grid-template-columns: 1fr; }
+  .award > a { max-width: 300px; }
+}
