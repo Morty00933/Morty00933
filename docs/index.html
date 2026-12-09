@@ -19,6 +19,7 @@
           Сальманов</a
         >
         <nav>
+          <a href="#achievements">Достижения</a>
           <a href="#projects">Проекты</a><a href="#cases">Разборы</a
           ><a href="#about">Обо мне</a><a href="#contact">Контакты</a>
         </nav>
@@ -82,6 +83,35 @@
           alt="Изометрическая схема обработки данных от базы и расчёта до графика прогноза"
         />
       </div>
+      <section class="wrap" id="achievements">
+        <h2>Профессиональные достижения</h2>
+        <div class="outcomes">
+          <div>
+            <h3>Скорость запроса к SQL Server</h3>
+            <p class="measure"><span>12,7 с</span> <strong>0,8 с</strong></p>
+            <p>
+              Оптимизировал запрос остатков по торговым точкам. В контрольном
+              замере он выполнился почти в 16 раз быстрее.
+            </p>
+          </div>
+          <div>
+            <h3>Память при выгрузке в Excel</h3>
+            <p class="measure"><span>599 МБ</span> <strong>192 МБ</strong></p>
+            <p>
+              Снизил пиковое потребление памяти на 68% при выгрузке 69 675
+              строк. После изменений сверил содержимое листов.
+            </p>
+          </div>
+          <div>
+            <h3>Точность прогноза заказов</h3>
+            <p class="measure"><span>60–62%</span> <strong>70–71%</strong></p>
+            <p>
+              Доработал учёт промоакций в годовых моделях. Сравнил точность FA
+              по товарам и неделям на 17 неделях исторических данных.
+            </p>
+          </div>
+        </div>
+      </section>
       <section class="wrap" id="projects">
         <div class="heading">
           <h2>Проекты</h2>
@@ -172,6 +202,93 @@
             <div class="links">
               <a href="https://morty00933.github.io/demand-lab/">Открыть демо</a
               ><a href="https://github.com/Morty00933/demand-lab">Код</a>
+            </div>
+          </article>
+        </div>
+        <div class="more">
+          <h3>Другие проекты</h3>
+          <article data-group="backend">
+            <div>
+              <h4>Speech-to-Text</h4>
+              <div class="stack">Python · Celery · Redis</div>
+            </div>
+            <p>
+              Вынес расшифровку аудио в фоновую задачу. Прогресс передаётся
+              через Redis. Для записей встреч можно включить разделение реплик
+              по говорящим.
+            </p>
+            <div class="links">
+              <a
+                href="https://github.com/Morty00933/speech-to-text/blob/main/services/worker/tasks.py"
+                >Обработка записи</a
+              ><a
+                href="https://github.com/Morty00933/speech-to-text"
+                aria-label="Speech-to-Text на GitHub"
+                >GitHub</a
+              >
+            </div>
+          </article>
+          <article data-group="backend fullstack">
+            <div>
+              <h4>LLM Support Agent</h4>
+              <div class="stack">React · TypeScript · WebSocket</div>
+            </div>
+            <p>
+              Сделал интерфейс для работы с обращениями. Переписка обновляется
+              по WebSocket. При обрыве связи клиент пытается восстановить
+              соединение.
+            </p>
+            <div class="links">
+              <a
+                href="https://github.com/Morty00933/llm-support-agent/blob/main/frontend/src/hooks/useWebSocket.ts"
+                >Клиент WebSocket</a
+              ><a
+                href="https://github.com/Morty00933/llm-support-agent"
+                aria-label="LLM Support Agent на GitHub"
+                >GitHub</a
+              >
+            </div>
+          </article>
+          <article data-group="backend data">
+            <div>
+              <h4>Kafka Fraud Detection</h4>
+              <div class="stack">Redpanda · Python · scikit-learn</div>
+            </div>
+            <p>
+              Реализовал поиск необычных транзакций в потоке событий. Модель
+              Isolation Forest переобучается на последних операциях, чтобы
+              учитывать изменения в данных.
+            </p>
+            <div class="links">
+              <a
+                href="https://github.com/Morty00933/Kafka-Fraud-Detection/blob/main/services/detector/model_iforest.py"
+                >Детектор аномалий</a
+              ><a
+                href="https://github.com/Morty00933/Kafka-Fraud-Detection"
+                aria-label="Kafka Fraud Detection на GitHub"
+                >GitHub</a
+              >
+            </div>
+          </article>
+          <article data-group="data">
+            <div>
+              <h4>Churn Radar</h4>
+              <div class="stack">Python · scikit-learn · MLflow</div>
+            </div>
+            <p>
+              Сравниваю модели прогноза оттока клиентов интернет-магазина.
+              Проверяю ROC AUC и F1 на обучающей и отложенной выборках, чтобы
+              заметить переобучение.
+            </p>
+            <div class="links">
+              <a
+                href="https://github.com/Morty00933/E-Comm-Churn-Radar/blob/main/src/models/trainer.py"
+                >Обучение и оценка</a
+              ><a
+                href="https://github.com/Morty00933/E-Comm-Churn-Radar"
+                aria-label="Churn Radar на GitHub"
+                >GitHub</a
+              >
             </div>
           </article>
         </div>

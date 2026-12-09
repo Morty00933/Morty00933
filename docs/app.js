@@ -17,7 +17,7 @@ function filter(button) {
       order.indexOf(b.querySelector("h3").textContent),
   );
   cards.append(...projects);
-  all("article").forEach((item) => {
+  all("article[data-group]").forEach((item) => {
     item.hidden = key !== "all" && !item.dataset.group.split(" ").includes(key);
   });
 }
