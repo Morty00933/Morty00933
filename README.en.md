@@ -1,6 +1,6 @@
 # Albert Salmanov
 
-[Русский](README.md) · Full-stack developer working with Python, forecasting and applied machine learning.
+[Русский](README.md) · [Portfolio](https://morty00933.github.io/Morty00933/) · Full-stack developer working with Python, forecasting and applied machine learning.
 
 I build tools for planners and operators, from data preparation and model evaluation to web interfaces.
 
