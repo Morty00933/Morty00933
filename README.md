@@ -1,203 +1,43 @@
-<h1 align="center">Привет, я Albert </h1>
+# Альберт Сальманов
 
-<p align="center">
-  ML / Data Engineer · MLOps · Backend (Python)
-</p>
+**Fullstack-разработчик · Python и машинное обучение**
 
-<p align="center">
-  Выпускник ИВМиИТ-ВМК и Школы 21 · Kazan
-</p>
+Казань · [Telegram](https://t.me/MortySA) · [Электронная почта](mailto:albertsa00933@gmail.com)
 
-<p align="center">
-  <a href="https://t.me/MortySA">Telegram</a> · <a href="mailto:albertsa00933@gmail.com">Email</a>
-</p>
+Разрабатываю приложения для прогнозирования спроса, планирования выпуска и видеоаналитики. Веду задачу от подготовки данных и проверки модели до API и интерфейса. В работе с прогнозами мне важно, чтобы пользователь мог разобраться в расчёте и увидеть, как его правка повлияет на план.
 
----
+## Избранные проекты
 
-##  Кратко обо мне
+### [Forecaster](https://github.com/Morty00933/forecaster) — планирование заказов и выпуска
 
-- Делаю **production-подобные ML-системы**: от сырых логов и feature store до мониторинга и алёртов.  
-- Работал с задачами от классического ML (**churn, fraud**) до **RAG-чатботов и диффузионных генераторов изображений**.  
-- Люблю проекты, где сочетаются **данные, инфраструктура и бэкенд**: Kafka, Docker, MLflow, Qdrant, Prometheus, Grafana и т.д.
-- Есть сильный фундамент в **C / C++ и системном программировании** (School 21): парсеры, калькуляторы, 3D-визуализация, Linux-скрипты.
-- Пишу читаемый код, добавляю **документацию, Makefile-ы, Docker и мониторинг**, чтобы проект можно было поднять одной командой.
+Прогнозист сравнивает семь моделей на 52 неделях истории, выбирает основу плана и уточняет заказы по дням. По этому плану можно распределить объём между клиентами и рассчитать выпуск с учётом остатков и размера партии.
 
----
+Демо работает на 762 вымышленных товарах. В тестах проверяю, что при распределении по дням сохраняется недельная сумма, а изменение будущего факта не влияет на прогноз.
 
-##  Стек и интересы
+[Расчёт прогноза](https://github.com/Morty00933/forecaster/blob/main/bakery/workspace.py) · [Проверки](https://github.com/Morty00933/forecaster/blob/main/tests/test_workspace.py) · [Интерфейс](https://github.com/Morty00933/forecaster/blob/main/preview.png)
 
-**Языки**
+### [PPE Review](https://github.com/Morty00933/ppe-review) — контроль СИЗ на видео
 
-`Python` · `C` · `C++` · `TypeScript` · `C#` · `Bash` · `SQL`
+Локальная модель Qwen3-VL проверяет, как надеты маска и шапочка. Приложение объединяет повторные сигналы в эпизоды. Оператор переходит к нужной секунде записи и отмечает, подтвердилось ли нарушение.
 
-**ML / Data / MLOps**
+[Обработка видео](https://github.com/Morty00933/ppe-review/blob/main/site/analysis.js) · [Сервер и модель](https://github.com/Morty00933/ppe-review/blob/main/server.py) · [Тест на учебной записи](https://github.com/Morty00933/ppe-review/blob/main/tests/recognition.cjs)
 
-`scikit-learn` · `LightGBM` · `XGBoost` · `Optuna` · `MLflow` · `Feast` · `PyTorch` · `Pandas` · `NumPy`
+### [Demand Lab](https://github.com/Morty00933/demand-lab) — эксперименты с прогнозами и запасами
 
-**LLM / RAG / Vector Search**
+На небольших примерах разбираю, когда LightGBM выигрывает у сглаживания, как оценить прогноз при пропусках в истории и на сколько дней хватит запаса с учётом производственного цикла. Для каждого расчёта приведены исходные данные и ожидаемый результат.
 
-`LangChain` · `Qdrant` · `SentenceTransformers` · `Ollama`
+[Методика](https://github.com/Morty00933/demand-lab/blob/main/docs/methods.md) · [Прогноз на 14 дней](https://github.com/Morty00933/demand-lab/blob/main/lab/short_term.py) · [Годовая проверка](https://github.com/Morty00933/demand-lab/blob/main/lab/annual.py)
 
-**Backend / Data Services**
+## Другие работы
 
-`FastAPI` · `Streamlit` · `REST API` · `Kafka / Redpanda` · `Postgres` · `Redis` · `MinIO (S3)`
+| Проект | Что реализовано |
+| --- | --- |
+| [Speech-to-Text](https://github.com/Morty00933/speech-to-text) | Расшифровка аудио с Faster-Whisper. Фоновая обработка в Celery, отслеживание прогресса и опциональное разделение по говорящим. |
+| [Kafka Fraud Detection](https://github.com/Morty00933/Kafka-Fraud-Detection) | Поиск аномальных транзакций в потоке событий Redpanda. Isolation Forest переобучается на скользящем окне. |
+| [LLM Support Agent](https://github.com/Morty00933/llm-support-agent) | Работа с обращениями и перепиской операторов. Сервер на FastAPI, обмен сообщениями через WebSocket, интерфейс на React и TypeScript. |
+| [RAG Chatbot](https://github.com/Morty00933/rag_chatbot_2) | Поиск фрагментов в загруженных документах и подготовка контекста для ответа языковой модели. |
+| [Churn Radar](https://github.com/Morty00933/E-Comm-Churn-Radar) | Прогноз оттока клиентов интернет-магазина. Подготовка признаков, обучение моделей и запись экспериментов в MLflow. |
 
-**Инфраструктура и мониторинг**
+## Образование и системное программирование
 
-`Docker` · `Docker Compose` · `Airflow` / `Prefect` · `Prometheus` · `Grafana` · `Loki` · `nginx`
-
-**Системное и desktop-разработка**
-
-`Linux` · `Bash` · `Qt` · `OpenGL` · `Makefile` · `GitHub Actions`
-
----
-
-##  Выбранные проекты
-
-### 1. E-Comm Churn Radar — отток пользователей e-commerce
-
-**Репозиторий:** [E-Comm-Churn-Radar](https://github.com/Morty00933/E-Comm-Churn-Radar)  
-
-**Что это:**  
-End-to-end система **предсказания оттока** пользователей интернет-магазина по событиям (просмотры, клики, покупки) с полноценным ML-циклом.
-
-**Ключевые моменты:**
-
-- Пайплайн: сырые event-логи → агрегированные пользовательские фичи → обучение моделей.  
-- Несколько моделей (LightGBM / XGBoost / Logistic Regression) с выбором лучшей по метрикам.
-- Метрики: ROC-AUC, PR-AUC, F1 + подбор оптимального threshold.
-- Интерпретация: Feature Importances + SHAP, отчёты и дашборд на Streamlit.
-- REST API на FastAPI для online-предсказаний (в т.ч. с объяснениями SHAP/LIME).
-- Интеграция с MLflow и **Feature Store на Feast**.
-
----
-
-### 2. Kafka Fraud Detection — real-time детекция мошенничества
-
-**Репозиторий:** [Kafka-Fraud-Detection](https://github.com/Morty00933/Kafka-Fraud-Detection)  
-
-**Что это:**  
-Учебный real-time pipeline по **онлайн-детекции подозрительных транзакций** на Kafka / Redpanda.
-
-**Ключевые моменты:**
-
-- Producer, генерирующий транзакции и пишущий их в Kafka (`transactions.v1`).
-- Detector-сервис (FastAPI + aiokafka + scikit-learn) с Isolation Forest и доп. эвристиками.
-- Сохранение алёртов в Redis и Postgres, API для `/alerts` и `/health`.
-- Метрики в Prometheus (`:9000/metrics`) и идея дальнейшей интеграции с Grafana.
-- Docker Compose-оркестрация всех сервисов.
-
----
-
-### 3. RAG Chatbot — full-stack RAG-ассистент поверх своих документов
-
-**Репозиторий:** [rag_chatbot_2](https://github.com/Morty00933/rag_chatbot_2)  
-
-**Что это:**  
-Полнофункциональный **Retrieval-Augmented Generation стек**: FastAPI-бэкенд с Celery-воркером и Qdrant, фронтенд на React/Vite и docker-compose окружение с Ollama, Redis и стеком наблюдаемости (Prometheus + Grafana + Loki). Можно использовать как основу для внутренних ассистентов и чат-ботов по корпоративным данным.
-
-**Ключевые моменты:**
-
-- Бэкенд FastAPI + Celery: ingestion документов, чат, гибридный ретривер, промпты и отдельный воркер для тяжёлых задач.
-- Цепочка RAG: Markdown-осведомлённый сплиттер, docstore на диске, эмбеддинги на SentenceTransformers и векторка в Qdrant.
-- Фронтенд на React/Vite: вкладки Chat/Upload, история диалогов (localStorage), прогресс-бар загрузки.
-- Docker-compose окружение: API, воркер, фронтенд, Redis, Qdrant, Ollama, Prometheus, Grafana и Loki поднимаются одной командой.
-- Готово к продакшену: CORS, метрики Prometheus, логирование через Loki, заготовки под JWT и административные эндпоинты.
-
----
-
-### 4. InstantDiff Generator — диффузионные модели и дистилляция
-
-**Репозиторий:** [generator / InstantDiff Generator](https://github.com/Morty00933/generator/tree/main)  
-
-**Что это:**  
-Фреймворк для **обучения, дистилляции и генерации изображений** на основе диффузионных моделей: teacher/student-подходы, ускорение инференса и эксперименты с multi-step / single-step генерацией.
-
-**Ключевые моменты:**
-
-- Полный пайплайн обучения **teacher-модели** и дистилляции в компактные **tiny-student**-модели.
-- Поддержка step-distillation, multi-step и single-step генераторов, consistency-training.
-- Скрипты для генерации с разными конфигурациями моделей и числами шагов.
-- Тестирование SD-пайплайна и удобная структура `instantdiff/` + `scripts/`.
-- Поддержка Docker для воспроизводимого окружения, PyTorch + CUDA для обучения.
-
----
-
-### 5. 3DViewer v2 — просмотрщик 3D-моделей на C++ / Qt / OpenGL
-
-**Репозиторий:** [3DViewer2](https://github.com/Morty00933/3DViewer2)  
-
-**Что это:**  
-Desktop-приложение для **визуализации каркасных 3D-моделей** в формате `.obj`.
-
-**Ключевые моменты:**
-
-- C++17 + Qt для GUI и OpenGL для рендеринга.
-- Поддержка аффинных преобразований (перемещение, вращение, масштаб).
-- Настройка проекции, стиля рёбер и вершин, цвета фона.
-- Отображение числа вершин и граней, сохранение настроек между запусками.
-- Архитектура по паттерну MVC, аккуратная организация кода.
-
----
-
-### 6. SmartCalc — «умный» калькулятор и финансовые расчёты
-
-**Репозиторий:** [SmartCalc](https://github.com/Morty00933/SmartCalc)  
-
-**Что это:**  
-Проект на C/C для вычисления **произвольных математических выражений**, построения графиков и расчёта кредита/депозита.
-
-**Ключевые моменты:**
-
-- Парсер выражений со скобками, унарными операциями и функциями (`sin`, `cos`, `tan`, `sqrt`, `ln`, `log` и т.д.).
-- График функции по переменной `x`.
-- Кредитный калькулятор (аннуитет / дифференцированный) и депозитный калькулятор.
-- Google C++ Style Guide (адаптирован под C), unit-тесты на `Check`, Makefile с целями вроде `test` и `gcov_report`.
-
----
-
-### 7. Linux-Monitoring и SimpleDocker — Linux, Bash и Docker
-
-**Репозитории:**  
-- [Linux-Monitoring](https://github.com/Morty00933/Linux-Monitoring)  
-- [SimpleDocker](https://github.com/Morty00933/SimpleDocker)
-
-**Что это:**
-
-- Набор Bash-скриптов для анализа файловой системы, логов и мониторинга Linux-сервера, интеграция с Prometheus/Grafana.
-- Практика с Docker: nginx, собственный mini-web-server на C через FastCGI, свой Docker-образ, проверка Dockle и деплой через Docker Compose.
-
-**Ключевые моменты:**
-
-- Скрипты для анализа структуры файлов и директорий, логов, мониторинга CPU/RAM и диска.
-- Генерация нагрузки и визуализация метрик в Grafana.
-- Настройка nginx, сборка и hardening собственного Docker-образа, проверка Dockle.
-- Запуск нескольких контейнеров через `docker-compose`.
-
----
-
-##  Другие учебные проекты (School 21)
-
-В репозиториях есть и более низкоуровневые задания:
-
-- Реализации **матриц, decimal-типа и bash-утилит** на C (`C6_s21_matrix`, `C5_s21_decimal`, `C3_SimpleBashUtils` и др.).  
-- CLI-утилиты и работа с Linux-экосистемой.  
-- Тестовые задания на C# (например, `Playnera-test`, `-Cifkor`).
-
-Эти проекты хороши для демонстрации навыков:
-
-- Понимание алгоритмов и структур данных.  
-- Аккуратный C/C++-код, Makefile-ы, юнит-тесты.  
-- Умение разбираться с требованиями и реализовывать их «по ТЗ».
-
----
-
-##  Чем я сейчас интересуюсь
-
-- Построение **end-to-end ML-платформ**: от ingestion до мониторинга.  
-- **Real-time ML** (Kafka / Redpanda, стриминг, online-скоринг).  
-- **LLM / RAG**-системы для работы с внутренними документами.  
-- **Генеративные модели**: диффузионные модели, дистилляция и ускорение инференса.  
-- Инфраструктура вокруг ML: Docker, оркестрация, observability.
-
-Если вам интересны подобные проекты или вы ищете ML / Data / MLOps инженера — буду рад пообщаться 🙂
+Выпускник ИВМиИТ-ВМК и Школы 21. Из проектов на C++ — [просмотрщик 3D-моделей на Qt и OpenGL](https://github.com/Morty00933/3DViewer2) и [реализация контейнеров стандартной библиотеки](https://github.com/Morty00933/containers).
