@@ -10,7 +10,7 @@
     />
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="oswald.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="style.css?v=5" />
+    <link rel="stylesheet" href="style.css?v=6" />
   </head>
   <body>
     <header id="home">
@@ -56,6 +56,7 @@
             <button aria-label="Предыдущий проект">←</button>
             <span class="counter" aria-hidden="true"></span>
             <button aria-label="Следующий проект">→</button>
+            <button id="watch-featured" aria-haspopup="dialog" hidden>▶ Обзор · 24 с</button>
           </div>
           <button class="screen" aria-haspopup="dialog"><img alt=""></button>
         </div>
@@ -94,7 +95,7 @@
               <a href="https://morty00933.github.io/forecaster/#lab"
                 >Открыть демо</a
               ><a href="https://github.com/Morty00933/forecaster">Код</a
-              ><button id="watch">Видео · 15 с (прежний интерфейс)</button>
+              ><button id="watch" aria-haspopup="dialog">Видео · 24 с</button>
             </div>
           </article>
           <article id="rag" data-group="backend fullstack">
@@ -438,8 +439,9 @@
         controls
         playsinline
         preload="none"
-        src="tour.mp4"
-        aria-label="План, сравнение моделей и пополнение"
+        poster="forecaster.png"
+        src="tour.mp4?v=6"
+        aria-label="Правка плана, три режима, сравнение моделей и пополнение"
       ></video>
     </dialog>
     <dialog id="gallery" aria-labelledby="gallery-title">
@@ -454,6 +456,6 @@
         <button id="next" aria-label="Следующий экран">→</button>
       </div>
     </dialog>
-    <script src="app.js?v=5"></script>
+    <script src="app.js?v=6"></script>
   </body>
 </html>

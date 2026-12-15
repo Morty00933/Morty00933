@@ -68,6 +68,7 @@ h1 span { color: #aeb4b9 }
 .arrows { grid-area: controls; align-self: end; gap: 14px; padding-bottom: 5px }
 .arrows button, .pager button { border: 1px solid #687077; border-radius: 5px; width: 50px; height: 45px; font-size: 24px; line-height: 1 }
 .arrows button:hover, .pager button:hover { border-color: var(--mint) }
+#watch-featured { width: auto; font-size: 15px; padding: 0 14px; color: var(--mint); white-space: nowrap }
 .screen { grid-area: image; width: 100%; align-self: center; border-radius: 9px; overflow: hidden; cursor: zoom-in }
 .screen img { aspect-ratio: 1320/850; object-fit: contain; background: #fff }
 .profile, .award, .bio, .evidence { display: grid; grid-template-columns: 1fr 1fr; gap: 5% }
@@ -190,7 +191,10 @@ body:has(dialog[open]) { overflow: hidden }
   .summary .counter { display: none }
   .cta { display: grid; gap: 10px; text-align: center; margin: 0 }
   .cta .btn { min-height: 45px }
-  .arrows { justify-content: space-between; padding: 0 }
+  .arrows { justify-content: space-between; padding: 0; gap: 6px }
+  .arrows:has(#watch-featured:not([hidden])) .counter { display: none }
+  #watch-featured { order: 1 }
+  .arrows button[aria-label="Следующий проект"] { order: 2 }
   .arrows .counter { display: block; font-size: 15px }
   .profile { margin: 36px 0 }
   .heading { align-items: start }

@@ -21,7 +21,7 @@
 
 Демо работает на 762 вымышленных товарах. В тестах проверяю, что при распределении по дням сохраняется недельная сумма, а изменение будущего факта не влияет на прогноз.
 
-[Видео, 15 секунд](https://github.com/Morty00933/forecaster/blob/main/docs/tour.mp4) · [Расчёт прогноза](https://github.com/Morty00933/forecaster/blob/main/bakery/workspace.py) · [Проверки](https://github.com/Morty00933/forecaster/blob/main/tests/test_workspace.py) · [Интерфейс](https://github.com/Morty00933/forecaster/blob/main/preview.png)
+[Видео, 24 секунды](https://github.com/Morty00933/forecaster/blob/main/docs/tour.mp4) · [Расчёт прогноза](https://github.com/Morty00933/forecaster/blob/main/bakery/workspace.py) · [Проверки](https://github.com/Morty00933/forecaster/blob/main/tests/test_workspace.py) · [Интерфейс](https://github.com/Morty00933/forecaster/blob/main/preview.png)
 
 | Компонент Forecaster | Что можно посмотреть |
 | --- | --- |

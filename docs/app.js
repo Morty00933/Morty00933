@@ -81,7 +81,8 @@ function feature(index) {
   preview.src = img.src;
   preview.alt = img.alt;
   screenButton.setAttribute("aria-label", "Увеличить изображение. " + img.alt);
-  screenButton.onclick = () => item.querySelector(".links button[aria-haspopup], .shot.diagram").click();
+  screenButton.onclick = () => item.querySelector(".links button[data-gallery], .shot.diagram").click();
+  document.querySelector("#watch-featured").hidden = id !== "forecast";
   const [main, more] = all("#featured .cta a");
   const [first, second] = item.querySelectorAll(".links a");
   main.href = first.href;
@@ -240,11 +241,13 @@ options.forEach((b, i) => (b.onclick = () => show(i)));
 show(0);
 const dialog = document.querySelector("dialog");
 const video = document.querySelector("video");
-document.querySelector("#watch").onclick = () => {
+function watchTour() {
   dialog.showModal();
   video.currentTime = 0;
   video.play().catch(() => (video.controls = true));
-};
+}
+document.querySelector("#watch").onclick = watchTour;
+document.querySelector("#watch-featured").onclick = watchTour;
 dialog.onclose = () => video.pause();
 dialog.onclick = (e) => {
   if (e.target === dialog) dialog.close();
@@ -290,6 +293,7 @@ for (const project of all(".cards article")) {
     const button = document.createElement("button");
     button.textContent = images.length > 1 ? "Экраны · " + images.length : "Скриншот";
     button.setAttribute("aria-haspopup", "dialog");
+    button.dataset.gallery = project.id;
     button.onclick = openGallery;
     project.querySelector(".links").append(button);
   }
