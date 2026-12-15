@@ -45,6 +45,71 @@ const roles = {
   },
 };
 
+const featured = document.querySelector("#featured");
+const screenButton = featured.querySelector(".screen");
+const blurbs = {
+  forecast: "План заказов с историей правок и проверкой версий.",
+  rag: "Поиск по документам. От загрузки файла до ответа со ссылкой на источник.",
+  ppe: "Проверка видео с камер. Несколько кадров одного нарушения объединяются в эпизод.",
+  demand: "Сравнение моделей спроса на исторических данных.",
+  supply: "Расчёт заказа с учётом остатков, ожидаемых поставок и размера упаковки.",
+  production: "План на неделю с округлением до целых партий и переносом остатков.",
+  speech: "Фоновая обработка аудиозаписей с разбивкой по времени и репликам.",
+  support: "Карточка обращения с черновиком ответа для оператора.",
+  fraud: "Поиск аномальных операций в потоке событий.",
+  churn: "Оценка риска оттока клиентов и выбор порога для работы с группой риска.",
+};
+let selection = [], position = 0;
+function feature(index) {
+  position = (index + selection.length) % selection.length;
+  const item = selection[position];
+  const id = item.id;
+  const key = document.querySelector('[data-filter][aria-pressed="true"]').dataset.filter;
+  const example = {
+    forecast: key === "data" || key === "all" ? "accuracy" : "versions",
+    production: "batches", rag: "indexing", ppe: "episodes",
+  }[id];
+  const number = (n) => String(n).padStart(2, "0");
+  all(".counter").forEach((el) => { el.textContent = number(position + 1) + " / " + number(selection.length); });
+  featured.querySelector("h2").textContent = item.querySelector("h3").textContent;
+  featured.querySelector("p").textContent = id === "forecast" && key === "data"
+    ? "39 вариантов прогноза заказов на 52 недели. Сравнение точности и ошибок на пиках."
+    : blurbs[id];
+  featured.querySelector(".stack").textContent = item.querySelector(".stack").textContent;
+  const img = item.querySelector("img");
+  const preview = screenButton.querySelector("img");
+  preview.src = img.src;
+  preview.alt = img.alt;
+  screenButton.setAttribute("aria-label", "Увеличить изображение. " + img.alt);
+  screenButton.onclick = () => item.querySelector(".links button[aria-haspopup], .shot.diagram").click();
+  const [main, more] = all("#featured .cta a");
+  const [first, second] = item.querySelectorAll(".links a");
+  main.href = first.href;
+  main.textContent = first.textContent.trim() + " ↗";
+  more.href = example ? "#" + example : second.href;
+  more.textContent = example ? "Разбор проекта" : second.textContent.trim() + " ↗";
+  featured.hidden = false;
+}
+const [backward, forward] = all(".arrows button");
+backward.onclick = () => feature(position - 1);
+forward.onclick = () => feature(position + 1);
+featured.onkeydown = (event) => {
+  if (event.key === "ArrowLeft") backward.click();
+  if (event.key === "ArrowRight") forward.click();
+};
+const menu = document.querySelector("#menu");
+function toggleNav(open) {
+  menu.setAttribute("aria-expanded", String(open));
+}
+menu.onclick = () => toggleNav(menu.getAttribute("aria-expanded") !== "true");
+document.querySelector("#nav").onclick = () => toggleNav(false);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    toggleNav(false);
+    menu.focus();
+  }
+});
+
 function filter(button) {
   select(filters, button);
   const key = button.dataset.filter;
@@ -70,7 +135,6 @@ function filter(button) {
   const focus = document.querySelector("#focus");
   focus.hidden = key === "all";
   if (!focus.hidden) {
-    document.querySelector("#focus-title").textContent = role.title;
     document.querySelector("#focus-note").textContent = role.note;
     const link = document.querySelector("#focus-link");
     link.href = "#" + role.example;
@@ -82,6 +146,8 @@ function filter(button) {
       related.textContent = roles[role.related].title + " →";
     }
   }
+  selection = [...cards.children].filter((card) => !card.hidden);
+  feature(0);
   const main = document.getElementById(role.example);
   document.querySelector("#cases").append(main, ...cases.filter((item) => item !== main));
   cases.forEach((item) => { item.open = item === main; });
@@ -93,7 +159,7 @@ function openCase() {
 let active;
 function restore() {
   const key = new URLSearchParams(location.search).get("role");
-  const button = filters.find((b) => b.dataset.filter === key) || filters[0];
+  const button = filters.find((b) => b.dataset.filter === key) || filters.find((b) => b.dataset.filter === "fullstack");
   if (active !== button) filter(button);
   active = button;
   openCase();
@@ -101,12 +167,11 @@ function restore() {
 filters.forEach((button) => {
   button.onclick = () => {
     const url = new URL(location.href);
-    if (button.dataset.filter === "all") url.searchParams.delete("role");
-    else url.searchParams.set("role", button.dataset.filter);
-    url.hash = "projects";
+    url.searchParams.set("role", button.dataset.filter);
+    url.hash = button.dataset.filter === "all" ? "catalog" : "projects";
     if (url.href !== location.href) history.pushState(null, "", url);
     restore();
-    document.querySelector("#projects").scrollIntoView({ behavior: "instant" });
+    document.querySelector(url.hash).scrollIntoView({ behavior: "instant" });
   };
 });
 window.addEventListener("popstate", restore);
@@ -203,12 +268,14 @@ for (const project of all(".cards article")) {
   const name = project.querySelector("h3").textContent;
   const images = [[img.getAttribute("src"), img.alt]];
   if (project.id === "forecast") {
-    images.push(["annual.png", "Годовой прогноз"], ["supply.png", "Пополнение"],
+    images.push(["plan-edit.png", "Редактирование плана по дням"],
+      ["catalog.png", "Тёмная тема и дерево товаров"], ["annual.png", "Годовой прогноз"], ["supply.png", "Пополнение"],
       ["production.png", "План производства"]);
   }
   function openGallery() {
     gallery.querySelector("strong").textContent = name;
-    slides = images;
+    const start = images.findIndex(([src]) => src === img.getAttribute("src"));
+    slides = images.slice(start).concat(images.slice(0, start));
     displaySlide(0);
     gallery.showModal();
   }
