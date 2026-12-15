@@ -82,7 +82,10 @@ function feature(index) {
   preview.alt = img.alt;
   screenButton.setAttribute("aria-label", "Увеличить изображение. " + img.alt);
   screenButton.onclick = () => item.querySelector(".links button[data-gallery], .shot.diagram").click();
-  document.querySelector("#watch-featured").hidden = id !== "forecast";
+  const tour = item.querySelector("[data-tour]");
+  const watch = document.querySelector("#watch-featured");
+  watch.hidden = !tour;
+  watch.onclick = tour ? () => watchTour(tour) : null;
   const [main, more] = all("#featured .cta a");
   const [first, second] = item.querySelectorAll(".links a");
   main.href = first.href;
@@ -239,15 +242,23 @@ function show(i) {
 }
 options.forEach((b, i) => (b.onclick = () => show(i)));
 show(0);
-const dialog = document.querySelector("dialog");
-const video = document.querySelector("video");
-function watchTour() {
+const dialog = document.querySelector("#tour");
+const video = dialog.querySelector("video");
+function watchTour(button) {
+  const item = button.closest("article");
+  dialog.setAttribute("aria-label", "Обзор " + item.querySelector("h3").textContent);
+  video.setAttribute("aria-label", button.dataset.summary);
+  video.poster = item.querySelector("img").src;
+  if (video.getAttribute("src") !== button.dataset.tour) {
+    video.src = button.dataset.tour;
+  }
   dialog.showModal();
   video.currentTime = 0;
   video.play().catch(() => (video.controls = true));
 }
-document.querySelector("#watch").onclick = watchTour;
-document.querySelector("#watch-featured").onclick = watchTour;
+for (const button of all("[data-tour]")) {
+  button.onclick = () => watchTour(button);
+}
 dialog.onclose = () => video.pause();
 dialog.onclick = (e) => {
   if (e.target === dialog) dialog.close();

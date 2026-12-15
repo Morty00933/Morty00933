@@ -95,7 +95,7 @@
               <a href="https://morty00933.github.io/forecaster/#lab"
                 >Открыть демо</a
               ><a href="https://github.com/Morty00933/forecaster">Код</a
-              ><button id="watch" aria-haspopup="dialog">Видео · 24 с</button>
+              ><button id="watch" data-tour="tour.mp4?v=6" data-summary="Правка плана, три режима, сравнение моделей и пополнение" aria-haspopup="dialog">Видео · 24 с</button>
             </div>
           </article>
           <article id="rag" data-group="backend fullstack">
@@ -137,7 +137,8 @@
             <div class="links">
               <a href="https://morty00933.github.io/ppe-review/#archive"
                 >Открыть демо</a
-              ><a href="https://github.com/Morty00933/ppe-review">Код</a>
+              ><a href="https://github.com/Morty00933/ppe-review">Код</a
+              ><button data-tour="ppe-tour.mp4" data-summary="Отметка на видео, проверка маски, решение оператора и выгрузка журнала" aria-haspopup="dialog">Видео · 24 с</button>
             </div>
           </article>
           <article id="demand" data-group="data planning">
@@ -433,15 +434,12 @@
         </div>
       </div>
     </footer>
-    <dialog aria-label="Обзор Forecaster">
+    <dialog id="tour" aria-label="Видеообзор">
       <form method="dialog"><button>Закрыть</button></form>
       <video
         controls
         playsinline
         preload="none"
-        poster="forecaster.png"
-        src="tour.mp4?v=6"
-        aria-label="Правка плана, три режима, сравнение моделей и пополнение"
       ></video>
     </dialog>
     <dialog id="gallery" aria-labelledby="gallery-title">
@@ -456,6 +454,6 @@
         <button id="next" aria-label="Следующий экран">→</button>
       </div>
     </dialog>
-    <script src="app.js?v=6"></script>
+    <script src="app.js?v=7"></script>
   </body>
 </html>
