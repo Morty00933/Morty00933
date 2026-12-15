@@ -1,20 +1,17 @@
 # Альберт Сальманов
 
-[English](README.en.md) · [Портфолио](https://morty00933.github.io/Morty00933/) · [Forecaster](https://morty00933.github.io/forecaster/#lab) · [PPE Review](https://morty00933.github.io/ppe-review/#archive) · [Demand Lab](https://morty00933.github.io/demand-lab/)
+[English](README.en.md) · [Портфолио](https://morty00933.github.io/Morty00933/) · Казань · [Telegram](https://t.me/MortySA) · [Электронная почта](mailto:albertsa00933@gmail.com)
 
-**Python-разработчик · Backend и Fullstack · Прогнозирование спроса**
+Разрабатываю сервисы на Python и интерфейсы на React. В планировании спроса занимаюсь двумя вопросами. Сколько товара закажут? И сколько нужно произвести, если известны остатки, сроки поставки и размер партии?
 
-Казань · [Telegram](https://t.me/MortySA) · [Электронная почта](mailto:albertsa00933@gmail.com)
+| Подборки в портфолио | Пример работы | Как проверить |
+| --- | --- | --- |
+| [Python Backend](https://morty00933.github.io/Morty00933/?role=backend#projects) | Вынес индексацию документов в очередь Celery. API возвращает номер задачи или сообщает о сбое. | [Обработчик FastAPI](https://github.com/Morty00933/rag_chatbot_2/blob/main/backend/server/api/routers/ingest.py) · [Тесты](https://github.com/Morty00933/rag_chatbot_2/blob/main/backend/tests/test_jobs.py) |
+| [Fullstack](https://morty00933.github.io/Morty00933/?role=fullstack#projects) | Сделал редактор на React и TypeScript. При конфликте правок сохраняется черновик. | [Две вкладки и один план](https://morty00933.github.io/Morty00933/?role=fullstack#versions) · [Код](https://github.com/Morty00933/forecaster/tree/main/review) |
+| [Прогнозирование спроса](https://morty00933.github.io/Morty00933/?role=data#projects) | Сравнил прогнозы на 39 624 парах «товар и неделя». Для общего плана выбрал модель с меньшим смещением. | [Сравнить модели](https://morty00933.github.io/Morty00933/?role=data#accuracy) · [Методика](https://github.com/Morty00933/forecaster/blob/main/docs/choice.md) |
+| [Анализ систем планирования](https://morty00933.github.io/Morty00933/?role=planning#projects) | Описал правила автозаказа и выпуска, проверил перенос остатков и округление до партии. | [Требования и приёмка](planning.md) · [Рассчитать выпуск](https://morty00933.github.io/Morty00933/?role=planning#batches) |
 
-Делаю сервисы для планирования заказов и анализа данных. В Forecaster можно пройти весь путь от сравнения прогнозов до правки конкретной недели. В RAG Chatbot показываю, как вынести обработку документов из HTTP-запроса в очередь.
-
-[**Серебряная медаль Kaggle**](docs/kaggle-march-mania-2026.png) · March Machine Learning Mania 2026 · 60-е место из 3 462 команд (топ-1,73%).
-
-| Направление | Пример работы |
-| --- | --- |
-| Python Backend | [Фоновая индексация документов](https://github.com/Morty00933/rag_chatbot_2/blob/main/backend/server/api/routers/ingest.py) и [проверки очереди](https://github.com/Morty00933/rag_chatbot_2/blob/main/backend/tests/test_jobs.py) |
-| Fullstack | [Как две вкладки редактируют один план](https://github.com/Morty00933/forecaster/tree/main/review) · React, TypeScript, FastAPI и SQLite |
-| Прогнозирование | [Почему я выбрал модель с точностью 91,18% при наличии 92,01%](https://github.com/Morty00933/forecaster/blob/main/docs/choice.md) · 52 недели на синтетических данных |
+[**Серебряная медаль Kaggle**](docs/kaggle-march-mania-2026.png) · [March Machine Learning Mania 2026](https://github.com/Morty00933/march-ml-mania-2026) · 60-е место из 3 462 команд (топ-1,73%).
 
 ## Избранные проекты
 

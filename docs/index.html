@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Альберт Сальманов — Python-разработчик, Казань</title>
+    <title>Альберт Сальманов — разработка и планирование спроса</title>
     <meta
       name="description"
       content="Интерфейсы для планирования заказов, сервисы на Python и модели прогнозирования. Демо, код и разбор решений Альберта Сальманова."
     />
     <link rel="icon" href="mark.svg" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=4" />
   </head>
   <body>
     <header>
@@ -19,9 +19,8 @@
           Сальманов</a
         >
         <nav>
-          <a href="#achievements">Достижения</a>
           <a href="#projects">Проекты</a><a href="#cases">Разборы</a
-          ><a href="#about">Обо мне</a><a href="#contact">Контакты</a>
+          ><a href="#achievements">Достижения</a><a href="#about">Обо мне</a><a href="#contact">Контакты</a>
         </nav>
         <a class="git" href="https://github.com/Morty00933"
           ><svg
@@ -56,10 +55,10 @@
             Казань, Россия
           </div>
           <h1>Альберт<br />Сальманов</h1>
-          <p class="role">Python-разработчик</p>
-          <p>
-            Создаю сервисы для прогноза спроса и планирования заказов. Работаю с
-            данными, пишу API на FastAPI и собираю интерфейсы на React.
+          <p class="role">Разработка и планирование спроса</p>
+          <p id="intro">
+            Разрабатываю сервисы на Python и React для розницы и производства.
+            Помогаю прогнозистам сравнивать модели, уточнять заказы и планировать выпуск.
           </p>
           <a class="award-link" href="#kaggle">Серебро Kaggle · топ-1,73% команд</a>
           <div class="actions">
@@ -78,12 +77,320 @@
             >
           </div>
         </div>
-        <img
-          class="art"
+        <div class="visual">
+          <img
+          class="art" width="620" height="560"
           src="layers.svg"
           alt="Изометрическая схема обработки данных от базы и расчёта до графика прогноза"
-        />
+          />
+        </div>
       </div>
+      <section class="wrap" id="projects">
+        <div class="heading">
+          <h2>Проекты и задачи <span id="count" aria-live="polite">10</span></h2>
+          <div class="filters" aria-label="Фильтр проектов" role="group">
+            <button aria-pressed="true" data-filter="all">Все</button
+            ><button data-filter="backend">Backend</button
+            ><button data-filter="fullstack">Fullstack</button
+            ><button data-filter="data">Прогнозирование</button
+            ><button data-filter="planning">Системы планирования</button>
+          </div>
+        </div>
+        <div id="focus" hidden>
+          <div>
+            <h3 id="focus-title"></h3>
+            <p id="focus-note"></p>
+            <a id="related" hidden></a>
+          </div>
+          <a class="btn" href="#cases" id="focus-link">Разобрать пример</a>
+        </div>
+        <div class="cards">
+          <article id="forecast" data-group="backend fullstack data planning">
+            <a class="shot" href="https://morty00933.github.io/forecaster/#lab"
+              ><img
+                src="forecaster.png"
+                alt="График заказов и план по дням в Forecaster"
+            /></a>
+            <h3>Forecaster</h3>
+            <div class="stack">Python · FastAPI · React · TypeScript</div>
+            <p>
+              Сравнение прогнозов на 52 недели для 762 вымышленных товаров.
+              Прогнозист видит ошибку модели, меняет объём заказа и рассчитывает
+              пополнение с учётом остатков.
+            </p>
+            <div class="links">
+              <a href="https://morty00933.github.io/forecaster/#lab"
+                >Открыть демо</a
+              ><a href="https://github.com/Morty00933/forecaster">Код</a
+              ><button id="watch">Видео · 15 с</button>
+            </div>
+          </article>
+          <article id="rag" data-group="backend fullstack">
+            <a class="shot diagram" href="rag.svg"
+              ><img src="rag.svg" alt="Схема обработки документа в RAG Chatbot"
+            /></a>
+            <h3>RAG Chatbot</h3>
+            <div class="stack">FastAPI · Celery · Redis · Qdrant</div>
+            <p>
+              Поиск по документам с цитатами из источников. Для больших загрузок
+              вынес индексацию в фоновую задачу. Её статус можно проверить
+              отдельным запросом.
+            </p>
+            <div class="links">
+              <a href="https://github.com/Morty00933/rag_chatbot_2"
+                >Код и запуск</a
+              ><a
+                href="https://github.com/Morty00933/rag_chatbot_2/blob/main/backend/tests/test_jobs.py"
+                >Тесты API</a
+              >
+            </div>
+          </article>
+          <article id="ppe" data-group="fullstack">
+            <a
+              class="shot"
+              href="https://morty00933.github.io/ppe-review/#archive"
+              ><img
+                loading="lazy"
+                src="ppe.png"
+                alt="Окно проверки средств индивидуальной защиты"
+            /></a>
+            <h3>PPE Review</h3>
+            <div class="stack">Python · JavaScript · Qwen3-VL</div>
+            <p>
+              Проверка масок и шапочек на видео. В демо можно разметить учебную
+              запись и проверить журнал. Локальная версия автоматически
+              объединяет сигналы с соседних кадров в эпизоды.
+            </p>
+            <div class="links">
+              <a href="https://morty00933.github.io/ppe-review/#archive"
+                >Открыть демо</a
+              ><a href="https://github.com/Morty00933/ppe-review">Код</a>
+            </div>
+          </article>
+          <article id="demand" data-group="data planning">
+            <a class="shot" href="https://morty00933.github.io/demand-lab/"
+              ><img
+                loading="lazy"
+                src="demand.png"
+                alt="Сравнение прогноза и факта в Demand Lab"
+            /></a>
+            <h3>Demand Lab</h3>
+            <div class="stack">Python · LightGBM · Временные ряды</div>
+            <p>
+              Набор экспериментов на синтетических данных. Сравниваю прогноз со
+              сглаживанием, проверяю влияние акций и считаю, на сколько дней
+              хватит запаса.
+            </p>
+            <div class="links">
+              <a href="https://morty00933.github.io/demand-lab/">Открыть демо</a
+              ><a href="https://github.com/Morty00933/demand-lab">Код</a>
+            </div>
+          </article>
+          <article id="supply" data-group="planning data">
+            <a class="shot" href="https://morty00933.github.io/forecaster/#supply">
+              <img loading="lazy" src="supply.png" alt="Расчёт объёма заказа и даты поступления" />
+            </a>
+            <h3>Автозаказ</h3>
+            <div class="stack">Forecaster · Запасы и поставки</div>
+            <p>Рассчитал потребность к дате поставки по прогнозу продаж. Можно изменить срок,
+              страховой запас и дневной лимит, а затем проверить, в какой день возникнет дефицит.</p>
+            <div class="links">
+              <a href="https://morty00933.github.io/forecaster/#supply">Рассчитать заказ</a>
+              <a href="https://github.com/Morty00933/forecaster/blob/main/tests/supply.cjs">Тест баланса</a>
+            </div>
+          </article>
+          <article id="production" data-group="planning">
+            <a class="shot" href="https://morty00933.github.io/forecaster/#production">
+              <img loading="lazy" src="production.png" alt="Недельный план выпуска, партии и остатки" />
+            </a>
+            <h3>План выпуска</h3>
+            <div class="stack">Forecaster · Производственное планирование</div>
+            <p>Перевёл потребность в целые партии. В расчёте видно, сколько товара
+              уже есть на складе, сколько нужно выпустить и что останется к началу следующего дня.</p>
+            <div class="links">
+              <a href="https://morty00933.github.io/forecaster/#production">Открыть план</a>
+              <a href="https://github.com/Morty00933/forecaster/blob/main/docs/production.md">Правила расчёта</a>
+            </div>
+          </article>
+          <article id="speech" data-group="backend">
+            <a class="shot diagram" href="speech.svg">
+              <img loading="lazy" src="speech.svg" alt="Пример разметки времени и реплик" />
+            </a>
+            <h3>Speech-to-Text</h3>
+            <div class="stack">Python · Celery · Redis</div>
+            <p>
+              Вынес расшифровку аудио в фоновую задачу. Прогресс передаётся
+              через Redis. Для записей встреч можно включить разделение реплик
+              по говорящим.
+            </p>
+            <div class="links">
+              <a
+                href="https://github.com/Morty00933/speech-to-text/blob/main/services/worker/tasks.py"
+                >Обработка записи</a
+              ><a
+                href="https://github.com/Morty00933/speech-to-text"
+                aria-label="Speech-to-Text на GitHub"
+                >GitHub</a
+              >
+            </div>
+          </article>
+          <article id="support" data-group="backend fullstack">
+            <a class="shot diagram" href="ticket.svg">
+              <img loading="lazy" src="ticket.svg" alt="Пример обращения и ответа модели" />
+            </a>
+            <h3>LLM Support Agent</h3>
+            <div class="stack">React · TypeScript · FastAPI</div>
+            <p>
+              Оператор видит историю обращения и сам решает, когда запросить ответ
+              локальной модели. При переходе между обращениями текст из предыдущего
+              диалога не попадает в новый.
+            </p>
+            <div class="links">
+              <a
+                href="https://github.com/Morty00933/llm-support-agent/blob/main/frontend/src/pages/TicketDetail.tsx"
+                >Карточка обращения</a
+              ><a
+                href="https://github.com/Morty00933/llm-support-agent"
+                aria-label="LLM Support Agent на GitHub"
+                >GitHub</a
+              >
+            </div>
+          </article>
+          <article id="fraud" data-group="backend">
+            <a class="shot diagram" href="stream.svg">
+              <img loading="lazy" src="stream.svg" alt="Иллюстрация аномальной операции в потоке" />
+            </a>
+            <h3>Kafka Fraud Detection</h3>
+            <div class="stack">Redpanda · Python · scikit-learn</div>
+            <p>
+              Реализовал поиск необычных транзакций в потоке событий. Модель
+              Isolation Forest переобучается на последних операциях, чтобы
+              учитывать изменения в данных.
+            </p>
+            <div class="links">
+              <a
+                href="https://github.com/Morty00933/Kafka-Fraud-Detection/blob/main/services/detector/model_iforest.py"
+                >Детектор аномалий</a
+              ><a
+                href="https://github.com/Morty00933/Kafka-Fraud-Detection"
+                aria-label="Kafka Fraud Detection на GitHub"
+                >GitHub</a
+              >
+            </div>
+          </article>
+          <article id="churn" data-group="other">
+            <a class="shot diagram" href="churn.svg">
+              <img loading="lazy" src="churn.svg" alt="Пример выбора порога риска оттока" />
+            </a>
+            <h3>Churn Radar</h3>
+            <div class="stack">Python · scikit-learn · MLflow</div>
+            <p>
+              Сравниваю модели прогноза оттока клиентов интернет-магазина.
+              Проверяю ROC AUC и F1 на обучающей и отложенной выборках, чтобы
+              заметить переобучение.
+            </p>
+            <div class="links">
+              <a
+                href="https://github.com/Morty00933/E-Comm-Churn-Radar/blob/main/src/models/trainer.py"
+                >Обучение и оценка</a
+              ><a
+                href="https://github.com/Morty00933/E-Comm-Churn-Radar"
+                aria-label="Churn Radar на GitHub"
+                >GitHub</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="wrap" id="cases">
+        <h2>Разборы решений</h2>
+        <details id="accuracy" open>
+          <summary>Когда точность 91,18% лучше, чем 92,01%?</summary>
+          <p>
+            На учебных данных Forecaster сравнил 39 624 пары «товар и неделя».
+            Для общего плана допустил отклонение объёма до 5% в обе стороны.
+            Выберите модель и посмотрите, как меняются ошибки.
+          </p>
+          <div class="choice">
+            <button aria-pressed="true">Ансамбль с LightGBM</button
+            ><button aria-pressed="false">События и дни недели</button>
+          </div>
+          <div id="result" aria-live="polite"></div>
+          <a
+            href="https://github.com/Morty00933/forecaster/blob/main/docs/choice.md"
+            >Методика и расчёт</a
+          >
+        </details>
+        <details id="versions">
+          <summary>
+            Как сохранить правки из двух вкладок без потери данных?
+          </summary>
+          <p>
+            Два прогнозиста открыли план на 389 упаковок. Первый поставил ноль из-за ремонта магазина.
+            Второй добавил заявку на 20 упаковок к старому плану. Сервер отклонил правку с кодом 409.
+            После обновления видны и сохранённый ноль, и черновик на 409 упаковок с причиной изменения.
+            Решение остаётся за прогнозистом.
+          </p>
+          <div class="evidence">
+            <a href="conflict.png"><img src="conflict.png" loading="lazy" alt="Отклонённая правка на 409 упаковок" />1. Конфликт версий</a>
+            <a href="draft.png"><img src="draft.png" loading="lazy" alt="Черновик и история сохранённой правки" />2. Сверка с черновиком</a>
+          </div>
+          <p>Снимки сделаны в локальном редакторе на React и FastAPI. В нём проверка версии
+            и запись правки выполняются в одной транзакции SQLite. Демо на GitHub Pages работает без этого сервера.</p>
+          <div class="links">
+            <a href="https://github.com/Morty00933/forecaster/tree/main/review">Как запустить</a>
+            <a href="https://github.com/Morty00933/forecaster/blob/main/review/test_api.py">Тест одновременной записи</a>
+          </div>
+        </details>
+        <details id="batches">
+          <summary>Сколько партий выпустить на два дня?</summary>
+          <p>Из дневного плана вычитаю доступный остаток и округляю недостающее количество
+            до целой партии. Остаток понедельника переходит на вторник. Измените значения в упаковках.</p>
+          <form id="batch-form">
+            <label>Начальный запас<input type="number" name="stock" value="10" min="0" max="1000000" required /></label>
+            <label>Размер партии<input type="number" name="size" value="12" min="1" max="1000000" required /></label>
+            <label>План на пн<input type="number" name="mon" value="27" min="0" max="1000000" required /></label>
+            <label>План на вт<input type="number" name="tue" value="5" min="0" max="1000000" required /></label>
+            <button type="reset">Сбросить</button>
+          </form>
+          <div id="batch-result" aria-live="polite"></div>
+          <p>В этом примере выпуск доступен сразу, ограничений по мощности нет. В автозаказе отдельно учитываю срок и дневной лимит.</p>
+          <div class="links">
+            <a href="https://morty00933.github.io/forecaster/#production">План на неделю</a>
+            <a href="https://github.com/Morty00933/forecaster/blob/main/bakery/operations.js">Код расчёта</a>
+            <a href="https://github.com/Morty00933/Morty00933/blob/main/planning.md">Требования и приёмка</a>
+          </div>
+        </details>
+        <details id="indexing">
+          <summary>Что вернёт API, если очередь недоступна?</summary>
+          <p>В RAG Chatbot пользователь может дождаться обработки в интерфейсе или поставить файл
+            в очередь через API. Для фоновой загрузки проверяю три исхода.</p>
+          <div class="events">
+            <div><b>202</b><span>Задача принята. По номеру можно проверить статус. Число фрагментов появится после успешной индексации.</span></div>
+            <div><b>400</b><span>Файл пустой или содержит недопустимые данные. До очереди он не дойдёт.</span></div>
+            <div><b>503</b><span>Очередь недоступна. API возвращает ошибку без внутренних параметров соединения.</span></div>
+          </div>
+          <p>У статуса PENDING есть ограничение. Celery может вернуть его и для неизвестного номера задачи.
+            Поэтому сам по себе этот статус не подтверждает приём документа.</p>
+          <div class="links">
+            <a href="https://github.com/Morty00933/rag_chatbot_2/blob/main/backend/server/api/routers/ingest.py">Обработчик FastAPI</a>
+            <a href="https://github.com/Morty00933/rag_chatbot_2/blob/main/backend/tests/test_jobs.py">Тесты сбоев</a>
+          </div>
+        </details>
+        <details id="episodes">
+          <summary>Как отличить четыре эпизода от семи кадров?</summary>
+          <p>
+            Слежу за маской и шапочкой отдельно. Повторный сигнал на соседнем
+            кадре продлевает эпизод. Если человек вышел из кадра, следующая
+            отметка начинает новый эпизод. Тест проверяет границы событий,
+            точность распознавания нужно измерять отдельно.
+          </p>
+          <a
+            href="https://github.com/Morty00933/ppe-review/blob/main/tests/episodes.cjs"
+            >Тест на семи кадрах</a
+          >
+        </details>
+      </section>
       <section class="wrap" id="achievements">
         <h2>Профессиональные достижения</h2>
         <div class="award" id="kaggle">
@@ -91,7 +398,8 @@
             <h3>Серебряная медаль Kaggle</h3>
             <p>March Machine Learning Mania 2026</p>
             <p><strong>60-е место из 3 462 команд</strong> · топ-1,73%</p>
-            <a href="kaggle-march-mania-2026.png">Открыть сертификат</a>
+            <a href="kaggle-march-mania-2026.png">Сертификат</a>
+            <a href="https://github.com/Morty00933/march-ml-mania-2026">Модели и код</a>
           </div>
           <a href="kaggle-march-mania-2026.png" tabindex="-1" aria-hidden="true">
             <img src="kaggle-march-mania-2026.png" width="4800" height="2960"
@@ -124,235 +432,6 @@
             </p>
           </div>
         </div>
-      </section>
-      <section class="wrap" id="projects">
-        <div class="heading">
-          <h2>Проекты <span id="count" aria-live="polite">8</span></h2>
-          <div class="filters" aria-label="Фильтр проектов" role="group">
-            <button aria-pressed="true" data-filter="all">Все</button
-            ><button data-filter="backend">Backend</button
-            ><button data-filter="fullstack">Fullstack</button
-            ><button data-filter="data">Аналитика</button>
-          </div>
-        </div>
-        <div class="cards">
-          <article data-group="backend fullstack data">
-            <a class="shot" href="https://morty00933.github.io/forecaster/#lab"
-              ><img
-                src="forecaster.png"
-                alt="График заказов и план по дням в Forecaster"
-            /></a>
-            <h3>Forecaster</h3>
-            <div class="stack">Python · FastAPI · React · TypeScript</div>
-            <p>
-              Сравнение прогнозов на 52 недели для 762 вымышленных товаров.
-              Прогнозист видит ошибку модели, меняет объём заказа и рассчитывает
-              пополнение с учётом остатков.
-            </p>
-            <div class="links">
-              <a href="https://morty00933.github.io/forecaster/#lab"
-                >Открыть демо</a
-              ><a href="https://github.com/Morty00933/forecaster">Код</a
-              ><button id="watch">Видео · 15 с</button>
-            </div>
-          </article>
-          <article data-group="backend fullstack">
-            <a class="shot diagram" href="rag.svg"
-              ><img src="rag.svg" alt="Схема обработки документа в RAG Chatbot"
-            /></a>
-            <h3>RAG Chatbot</h3>
-            <div class="stack">FastAPI · Celery · Redis · Qdrant</div>
-            <p>
-              Поиск по документам с цитатами из источников. Для больших загрузок
-              вынес индексацию в фоновую задачу. Её статус можно проверить
-              отдельным запросом.
-            </p>
-            <div class="links">
-              <a href="https://github.com/Morty00933/rag_chatbot_2"
-                >Код и запуск</a
-              ><a
-                href="https://github.com/Morty00933/rag_chatbot_2/blob/main/backend/tests/test_jobs.py"
-                >Тесты API</a
-              >
-            </div>
-          </article>
-          <article data-group="fullstack">
-            <a
-              class="shot"
-              href="https://morty00933.github.io/ppe-review/#archive"
-              ><img
-                loading="lazy"
-                src="ppe.png"
-                alt="Окно проверки средств индивидуальной защиты"
-            /></a>
-            <h3>PPE Review</h3>
-            <div class="stack">Python · JavaScript · Qwen3-VL</div>
-            <p>
-              Проверка масок и шапочек на видео. В демо можно разметить учебную
-              запись и проверить журнал. Локальная версия автоматически
-              объединяет сигналы с соседних кадров в эпизоды.
-            </p>
-            <div class="links">
-              <a href="https://morty00933.github.io/ppe-review/#archive"
-                >Открыть демо</a
-              ><a href="https://github.com/Morty00933/ppe-review">Код</a>
-            </div>
-          </article>
-          <article data-group="data">
-            <a class="shot" href="https://morty00933.github.io/demand-lab/"
-              ><img
-                loading="lazy"
-                src="demand.png"
-                alt="Сравнение прогноза и факта в Demand Lab"
-            /></a>
-            <h3>Demand Lab</h3>
-            <div class="stack">Python · LightGBM · Временные ряды</div>
-            <p>
-              Набор экспериментов на синтетических данных. Сравниваю прогноз со
-              сглаживанием, проверяю влияние акций и считаю, на сколько дней
-              хватит запаса.
-            </p>
-            <div class="links">
-              <a href="https://morty00933.github.io/demand-lab/">Открыть демо</a
-              ><a href="https://github.com/Morty00933/demand-lab">Код</a>
-            </div>
-          </article>
-          <article data-group="backend">
-            <a class="shot diagram" href="speech.svg">
-              <img loading="lazy" src="speech.svg" alt="Пример разметки времени и реплик" />
-            </a>
-            <h3>Speech-to-Text</h3>
-            <div class="stack">Python · Celery · Redis</div>
-            <p>
-              Вынес расшифровку аудио в фоновую задачу. Прогресс передаётся
-              через Redis. Для записей встреч можно включить разделение реплик
-              по говорящим.
-            </p>
-            <div class="links">
-              <a
-                href="https://github.com/Morty00933/speech-to-text/blob/main/services/worker/tasks.py"
-                >Обработка записи</a
-              ><a
-                href="https://github.com/Morty00933/speech-to-text"
-                aria-label="Speech-to-Text на GitHub"
-                >GitHub</a
-              >
-            </div>
-          </article>
-          <article data-group="backend fullstack">
-            <a class="shot diagram" href="ticket.svg">
-              <img loading="lazy" src="ticket.svg" alt="Пример обращения и ответа модели" />
-            </a>
-            <h3>LLM Support Agent</h3>
-            <div class="stack">React · TypeScript · FastAPI</div>
-            <p>
-              Оператор видит историю обращения и сам решает, когда запросить ответ
-              локальной модели. При переходе между обращениями текст из предыдущего
-              диалога не попадает в новый.
-            </p>
-            <div class="links">
-              <a
-                href="https://github.com/Morty00933/llm-support-agent/blob/main/frontend/src/pages/TicketDetail.tsx"
-                >Карточка обращения</a
-              ><a
-                href="https://github.com/Morty00933/llm-support-agent"
-                aria-label="LLM Support Agent на GitHub"
-                >GitHub</a
-              >
-            </div>
-          </article>
-          <article data-group="backend data">
-            <a class="shot diagram" href="stream.svg">
-              <img loading="lazy" src="stream.svg" alt="Иллюстрация аномальной операции в потоке" />
-            </a>
-            <h3>Kafka Fraud Detection</h3>
-            <div class="stack">Redpanda · Python · scikit-learn</div>
-            <p>
-              Реализовал поиск необычных транзакций в потоке событий. Модель
-              Isolation Forest переобучается на последних операциях, чтобы
-              учитывать изменения в данных.
-            </p>
-            <div class="links">
-              <a
-                href="https://github.com/Morty00933/Kafka-Fraud-Detection/blob/main/services/detector/model_iforest.py"
-                >Детектор аномалий</a
-              ><a
-                href="https://github.com/Morty00933/Kafka-Fraud-Detection"
-                aria-label="Kafka Fraud Detection на GitHub"
-                >GitHub</a
-              >
-            </div>
-          </article>
-          <article data-group="data">
-            <a class="shot diagram" href="churn.svg">
-              <img loading="lazy" src="churn.svg" alt="Пример выбора порога риска оттока" />
-            </a>
-            <h3>Churn Radar</h3>
-            <div class="stack">Python · scikit-learn · MLflow</div>
-            <p>
-              Сравниваю модели прогноза оттока клиентов интернет-магазина.
-              Проверяю ROC AUC и F1 на обучающей и отложенной выборках, чтобы
-              заметить переобучение.
-            </p>
-            <div class="links">
-              <a
-                href="https://github.com/Morty00933/E-Comm-Churn-Radar/blob/main/src/models/trainer.py"
-                >Обучение и оценка</a
-              ><a
-                href="https://github.com/Morty00933/E-Comm-Churn-Radar"
-                aria-label="Churn Radar на GitHub"
-                >GitHub</a
-              >
-            </div>
-          </article>
-        </div>
-      </section>
-      <section class="wrap" id="cases">
-        <h2>Разборы решений</h2>
-        <details open>
-          <summary>Когда точность 91,18% лучше, чем 92,01%?</summary>
-          <p>
-            На учебных данных Forecaster сравнил 39 624 пары «товар и неделя».
-            Для общего плана допустил отклонение объёма до 5% в обе стороны.
-            Выберите модель и посмотрите, как меняются ошибки.
-          </p>
-          <div class="choice">
-            <button aria-pressed="true">Ансамбль с LightGBM</button
-            ><button aria-pressed="false">События и дни недели</button>
-          </div>
-          <div id="result" aria-live="polite"></div>
-          <a
-            href="https://github.com/Morty00933/forecaster/blob/main/docs/choice.md"
-            >Методика и расчёт</a
-          >
-        </details>
-        <details>
-          <summary>
-            Как сохранить правки из двух вкладок без потери данных?
-          </summary>
-          <p>
-            Обе вкладки открыли план на 389 упаковок. В первой прогнозист
-            изменил план на ноль. Если вторая попытается сохранить свою правку
-            поверх первой, API вернёт ошибку 409. Версию проверяю и записываю в
-            одной транзакции. Исходный прогноз модели хранится отдельно.
-          </p>
-          <a href="https://github.com/Morty00933/forecaster/tree/main/review"
-            >Редактор и тест конкурентной записи</a
-          >
-        </details>
-        <details>
-          <summary>Как отличить четыре эпизода от семи кадров?</summary>
-          <p>
-            Слежу за маской и шапочкой отдельно. Повторный сигнал на соседнем
-            кадре продлевает эпизод. Если человек вышел из кадра, следующая
-            отметка начинает новый эпизод. Тест проверяет границы событий,
-            точность распознавания нужно измерять отдельно.
-          </p>
-          <a
-            href="https://github.com/Morty00933/ppe-review/blob/main/tests/episodes.cjs"
-            >Тест на семи кадрах</a
-          >
-        </details>
       </section>
       <section class="wrap bio" id="about">
         <h2>Обо мне</h2>
@@ -403,6 +482,6 @@
         <button id="next" aria-label="Следующий экран">→</button>
       </div>
     </dialog>
-    <script src="app.js"></script>
+    <script src="app.js?v=4"></script>
   </body>
 </html>

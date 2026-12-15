@@ -1,14 +1,17 @@
 # Albert Salmanov
 
-[Русский](README.md) · [Portfolio](https://morty00933.github.io/Morty00933/) · Full-stack developer working with Python, forecasting and applied machine learning.
+[Русский](README.md) · [Portfolio](https://morty00933.github.io/Morty00933/) · Kazan, Russia · [Email](mailto:albertsa00933@gmail.com)
 
-I build tools for planners and operators, from data preparation and model evaluation to web interfaces.
+I build Python services and React applications for planners. My work covers demand forecasting, manual order adjustments, replenishment and production scheduling.
 
-[**Kaggle silver medal**](docs/kaggle-march-mania-2026.png) · March Machine Learning Mania 2026 · 60th out of 3,462 teams (top 1.73%).
+| Portfolio | Example | Evidence |
+| --- | --- | --- |
+| [Python backend](https://morty00933.github.io/Morty00933/?role=backend#projects) | Queue document indexing jobs with FastAPI, Celery and Redis. | [API failure tests](https://github.com/Morty00933/rag_chatbot_2/blob/main/backend/tests/test_jobs.py) |
+| [Full-stack development](https://morty00933.github.io/Morty00933/?role=fullstack#projects) | Keep a user's draft when another planner saves a conflicting edit. | [React and TypeScript editor](https://github.com/Morty00933/forecaster/tree/main/review) |
+| [Demand forecasting](https://morty00933.github.io/Morty00933/?role=data#projects) | Compare forecast bias and peak errors across 39,624 synthetic product-weeks. | [Model selection](https://github.com/Morty00933/forecaster/blob/main/docs/choice.md) |
+| [Planning systems analysis](https://morty00933.github.io/Morty00933/?role=planning#projects) | Specify batch rounding, stock carryover and replenishment constraints. | [Acceptance criteria](planning.md) · [Batch calculator](https://morty00933.github.io/Morty00933/?role=planning#batches) |
 
-- **Python backend** — [document indexing with FastAPI, Celery, Redis and Qdrant](https://github.com/Morty00933/rag_chatbot_2).
-- **Full-stack** — [a weekly plan editor with concurrent update checks](https://github.com/Morty00933/forecaster/tree/main/review) using React, TypeScript and SQLite.
-- **Demand planning** — [how forecast bias changed my model choice](https://github.com/Morty00933/forecaster/blob/main/docs/choice.md) across 39,624 synthetic product-weeks.
+[**Kaggle silver medal**](docs/kaggle-march-mania-2026.png) · [March Machine Learning Mania 2026](https://github.com/Morty00933/march-ml-mania-2026) · 60th out of 3,462 teams (top 1.73%).
 
 | Project | Try it | Implementation |
 | --- | --- | --- |

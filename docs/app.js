@@ -2,34 +2,146 @@ const all = (selector) => [...document.querySelectorAll(selector)];
 const select = (buttons, active) =>
   buttons.forEach((b) => b.setAttribute("aria-pressed", b === active));
 const filters = all("[data-filter]");
+const cards = document.querySelector(".cards");
+const projects = [...cards.children];
+const cases = all("#cases details");
+const heading = document.querySelector(".role");
+const intro = document.querySelector("#intro");
+const forecast = document.querySelector("#forecast p");
+const roles = {
+  all: {
+    title: heading.textContent, intro: intro.textContent.trim(),
+    example: "accuracy", description: forecast.textContent.trim(),
+  },
+  backend: {
+    title: "Python Backend-разработчик",
+    intro: "Создаю API на FastAPI, выношу долгие операции в Celery и проверяю, что произойдёт при сбое очереди или одновременной записи.",
+    note: "Как клиент узнаёт о сбое при индексации документа и когда можно запросить результат.",
+    example: "indexing", action: "Разобрать ответы API", first: ["rag", "speech"],
+    description: "В редакторе плана на FastAPI и SQLite проверяю версию при записи. Если два пользователя правят один день, сервер сохраняет первую правку и сообщает второму о конфликте.",
+  },
+  fullstack: {
+    title: "Fullstack-разработчик",
+    intro: "Разрабатываю интерфейсы на React и TypeScript и серверную часть на Python. Связываю действия пользователя с проверками API и историей изменений.",
+    note: "Две вкладки, один план и две разные правки. Показываю, как редактор сохраняет черновик при конфликте версий.",
+    example: "versions", action: "Посмотреть редактор", first: ["forecast", "ppe"],
+    description: "Прогнозист выбирает модель и меняет план на конкретный день. Для совместной работы сделал отдельный редактор на React и FastAPI с историей правок и проверкой версии.",
+  },
+  data: {
+    title: "Аналитик по прогнозированию и планированию спроса",
+    intro: "Сравниваю прогнозы продаж и заказов с фактом по товарам и неделям. Проверяю смещение, промоакции и ошибки на пиках спроса.",
+    note: "Как выбрать модель на 52 недели, если одна точнее на пиках, а другая лучше оценивает общий объём заказов.",
+    example: "accuracy", action: "Сравнить модели", first: ["forecast", "demand"],
+    description: "На 762 вымышленных товарах сравниваю по 39 вариантов прогноза отдельно для продаж и заказов. В годовом отчёте можно проверить точность и смещение по неделям.",
+    related: "planning",
+  },
+  planning: {
+    title: "Аналитик систем планирования",
+    intro: "Перевожу правила пополнения и производства в требования к системе. Проверяю на контрольных примерах сроки поставки, размер партии и переходящие остатки.",
+    note: "Как из плана заказов получить выпуск в целых партиях и учесть остаток на следующий день.",
+    example: "batches", action: "Рассчитать выпуск", first: ["supply", "production"],
+    description: "Разделил прогноз заказов, план выпуска и пополнение по продажам. В рабочем плане можно уточнить объём на день и проверить, как изменится потребность в выпуске.",
+    related: "data",
+  },
+};
+
 function filter(button) {
   select(filters, button);
   const key = button.dataset.filter;
-  const cards = document.querySelector(".cards");
-  const projects = [...cards.children];
-  const first = key === "backend" ? "RAG Chatbot" : "Forecaster";
-  const rank = (item) => item.querySelector("h3").textContent === first ? 0 : 1;
-  projects.sort((a, b) => rank(a) - rank(b));
-  cards.append(...projects);
-  all("article[data-group]").forEach((item) => {
+  const role = roles[key];
+  const first = role.first || [];
+  const rank = (item) => first.includes(item.id) ? first.indexOf(item.id) : first.length;
+  cards.append(...[...projects].sort((a, b) => rank(a) - rank(b)));
+  projects.forEach((item) => {
     item.hidden = key !== "all" && !item.dataset.group.split(" ").includes(key);
   });
   document.querySelector("#count").textContent = projects.filter((p) => !p.hidden).length;
+  heading.textContent = role.title;
+  intro.textContent = role.intro;
+  document.title = "Альберт Сальманов — " + role.title;
+  forecast.textContent = role.description;
+  const annual = key === "data" || key === "all";
+  all("#forecast a").forEach((a) => {
+    if (a.hostname === "morty00933.github.io") a.hash = annual ? "lab" : "plan";
+  });
+  const image = document.querySelector("#forecast img");
+  image.src = key === "data" ? "annual.png" : "forecaster.png";
+  image.alt = key === "data" ? "Годовое сравнение прогнозов" : "График заказов и план по дням в Forecaster";
+  const focus = document.querySelector("#focus");
+  focus.hidden = key === "all";
+  if (!focus.hidden) {
+    document.querySelector("#focus-title").textContent = role.title;
+    document.querySelector("#focus-note").textContent = role.note;
+    const link = document.querySelector("#focus-link");
+    link.href = "#" + role.example;
+    link.textContent = role.action;
+    const related = document.querySelector("#related");
+    related.hidden = !role.related;
+    if (role.related) {
+      related.href = "?role=" + role.related + "#projects";
+      related.textContent = roles[role.related].title + " →";
+    }
+  }
+  const main = document.getElementById(role.example);
+  document.querySelector("#cases").append(main, ...cases.filter((item) => item !== main));
+  cases.forEach((item) => { item.open = item === main; });
 }
-filters.forEach((b) => {
-  b.onclick = () => {
-    filter(b);
+function openCase() {
+  const target = cases.find((item) => "#" + item.id === location.hash);
+  if (target) target.open = true;
+}
+let active;
+function restore() {
+  const key = new URLSearchParams(location.search).get("role");
+  const button = filters.find((b) => b.dataset.filter === key) || filters[0];
+  if (active !== button) filter(button);
+  active = button;
+  openCase();
+}
+filters.forEach((button) => {
+  button.onclick = () => {
     const url = new URL(location.href);
-    if (b.dataset.filter === "all") url.searchParams.delete("role");
-    else url.searchParams.set("role", b.dataset.filter);
+    if (button.dataset.filter === "all") url.searchParams.delete("role");
+    else url.searchParams.set("role", button.dataset.filter);
     url.hash = "projects";
-    history.replaceState(null, "", url);
+    if (url.href !== location.href) history.pushState(null, "", url);
+    restore();
+    document.querySelector("#projects").scrollIntoView({ behavior: "instant" });
   };
 });
-const initial = filters.find(
-  (b) => b.dataset.filter === new URLSearchParams(location.search).get("role"),
-);
-filter(initial || filters[0]);
+window.addEventListener("popstate", restore);
+window.addEventListener("hashchange", openCase);
+document.querySelector("#focus-link").onclick = (event) => {
+  document.getElementById(event.currentTarget.hash.slice(1)).open = true;
+};
+
+const batchForm = document.querySelector("#batch-form");
+function calculateBatch() {
+  const result = document.querySelector("#batch-result");
+  if (!batchForm.checkValidity()) {
+    result.textContent = "Введите целые числа от 0 до 1 000 000. Размер партии — от 1.";
+    return;
+  }
+  const value = (name) => batchForm.elements.namedItem(name).valueAsNumber;
+  const size = value("size");
+  let stock = value("stock");
+  const days = [["Пн", value("mon")], ["Вт", value("tue")]];
+  const lines = days.map(([day, plan]) => {
+    const before = stock;
+    const batches = Math.ceil(Math.max(0, plan - stock) / size);
+    const made = batches * size;
+    stock += made - plan;
+    return `<tr><th scope="row">${day}</th><td>${batches}</td><td>${made}</td>
+      <td>${before} + ${made} − ${plan} = <strong>${stock}</strong></td></tr>`;
+  });
+  result.innerHTML = `<table><thead><tr><th>День</th><th>Партий</th><th>Выпуск</th>
+    <th>Остаток к вечеру</th></tr></thead><tbody>${lines.join("")}</tbody></table>`;
+}
+batchForm.oninput = calculateBatch;
+batchForm.onsubmit = (event) => event.preventDefault();
+batchForm.onreset = () => requestAnimationFrame(calculateBatch);
+calculateBatch();
+
 const options = all(".choice button");
 const rows = [
   [
@@ -90,7 +202,7 @@ for (const project of all(".cards article")) {
   const img = shot.querySelector("img");
   const name = project.querySelector("h3").textContent;
   const images = [[img.getAttribute("src"), img.alt]];
-  if (name === "Forecaster") {
+  if (project.id === "forecast") {
     images.push(["annual.png", "Годовой прогноз"], ["supply.png", "Пополнение"],
       ["production.png", "План производства"]);
   }
@@ -124,3 +236,5 @@ gallery.onkeydown = (event) => {
 gallery.onclick = (event) => {
   if (event.target === gallery) gallery.close();
 };
+
+restore();
