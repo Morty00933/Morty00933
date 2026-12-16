@@ -11,17 +11,23 @@ const forecast = document.querySelector("#forecast p");
 const roles = {
   all: {
     title: heading.textContent, intro: intro.textContent.trim(),
+    headline: ["Разработка и аналитика", "систем планирования"],
+    result: ["kaggle", "Kaggle · Серебро", "60 из 3 462 команд"],
     example: "accuracy", description: forecast.textContent.trim(),
   },
   backend: {
     title: "Python Backend-разработчик",
+    headline: ["Python Backend", "API и фоновые задачи"],
+    result: ["sql", "12,7 с → 0,8 с", "Запрос остатков в SQL Server"],
     intro: "Создаю API на FastAPI, выношу долгие операции в Celery и проверяю, что произойдёт при сбое очереди или одновременной записи.",
     note: "Как клиент узнаёт о сбое при индексации документа и когда можно запросить результат.",
-    example: "indexing", action: "Разобрать ответы API", first: ["rag", "speech"],
+    example: "indexing", action: "Разобрать ответы API", first: ["rag", "forecast", "speech"],
     description: "В редакторе плана на FastAPI и SQLite проверяю версию при записи. Если два пользователя правят один день, сервер сохраняет первую правку и сообщает второму о конфликте.",
   },
   fullstack: {
     title: "Fullstack-разработчик",
+    headline: ["Fullstack-разработчик", "Python, React и TypeScript"],
+    result: ["workplace", "2 сервиса", "Планирование заказов"],
     intro: "Разрабатываю интерфейсы на React и TypeScript и серверную часть на Python. Связываю действия пользователя с проверками API и историей изменений.",
     note: "Две вкладки, один план и две разные правки. Показываю, как редактор сохраняет черновик при конфликте версий.",
     example: "versions", action: "Посмотреть редактор", first: ["forecast", "ppe"],
@@ -29,6 +35,8 @@ const roles = {
   },
   data: {
     title: "Аналитик по прогнозированию и планированию спроса",
+    headline: ["Прогнозирование спроса", "и планирование заказов"],
+    result: ["precision", "FA 60–62% → 70–71%", "17 недель истории"],
     intro: "Сравниваю прогнозы продаж и заказов с фактом по товарам и неделям. Проверяю смещение, промоакции и ошибки на пиках спроса.",
     note: "Как выбрать модель на 52 недели, если одна точнее на пиках, а другая лучше оценивает общий объём заказов.",
     example: "accuracy", action: "Сравнить модели", first: ["forecast", "demand"],
@@ -37,6 +45,8 @@ const roles = {
   },
   planning: {
     title: "Аналитик систем планирования",
+    headline: ["Аналитик систем", "планирования"],
+    result: ["production-result", "120 дней", "Моделирование выпуска"],
     intro: "Перевожу правила пополнения и производства в требования к системе. Проверяю на контрольных примерах сроки поставки, размер партии и переходящие остатки.",
     note: "Как из плана заказов получить выпуск в целых партиях и учесть остаток на следующий день.",
     example: "batches", action: "Рассчитать выпуск", first: ["supply", "production"],
@@ -48,8 +58,8 @@ const roles = {
 const featured = document.querySelector("#featured");
 const screenButton = featured.querySelector(".screen");
 const blurbs = {
-  forecast: "План заказов с историей правок и проверкой версий.",
-  rag: "Поиск по документам. От загрузки файла до ответа со ссылкой на источник.",
+  forecast: "Правки плана по дням. Проверка версий доступна в локальном редакторе.",
+  rag: "Поиск по документам с фрагментами текста для проверки ответа.",
   ppe: "Проверка видео с камер. Несколько кадров одного нарушения объединяются в эпизод.",
   demand: "Четыре модели прогноза заказов. Разбор ошибок по дням, календарь акций и недельный профиль.",
   supply: "Расчёт заказа с учётом остатков, ожидаемых поставок и размера упаковки.",
@@ -66,14 +76,14 @@ function feature(index) {
   const id = item.id;
   const key = document.querySelector('[data-filter][aria-pressed="true"]').dataset.filter;
   const example = {
-    forecast: key === "data" || key === "all" ? "accuracy" : "versions",
+    forecast: key === "planning" ? "batches" : key === "data" || key === "all" ? "accuracy" : "versions",
     production: "batches", rag: "indexing", ppe: "episodes",
   }[id];
   const number = (n) => String(n).padStart(2, "0");
   all(".counter").forEach((el) => { el.textContent = number(position + 1) + " / " + number(selection.length); });
   featured.querySelector("h2").textContent = item.querySelector("h3").textContent;
-  featured.querySelector("p").textContent = id === "forecast" && key === "data"
-    ? "39 вариантов прогноза заказов на 52 недели. Сравнение точности и ошибок на пиках."
+  featured.querySelector("p").textContent = id === "forecast" && (key === "data" || key === "all")
+    ? "39 вариантов прогноза заказов на 52 недели. Сравнение на учебных данных."
     : blurbs[id];
   featured.querySelector(".stack").textContent = item.querySelector(".stack").textContent;
   const img = item.querySelector("img");
@@ -118,6 +128,18 @@ function filter(button) {
   select(filters, button);
   const key = button.dataset.filter;
   const role = roles[key];
+  const [line, subline] = role.headline;
+  const subtitle = document.createElement("span");
+  subtitle.textContent = subline;
+  document.querySelector("h1").replaceChildren(line, document.createElement("br"), subtitle);
+  const [anchor, metric, context] = role.result;
+  const highlight = document.querySelector("#highlight");
+  highlight.href = "#" + anchor;
+  highlight.querySelector("strong").textContent = metric;
+  highlight.querySelector("span").textContent = context;
+  const resume = document.querySelector("#resume");
+  resume.href = "Albert-Salmanov" + (key === "all" ? "" : "-" + key) + ".pdf";
+  resume.setAttribute("aria-label", "Скачать резюме в PDF · " + role.title);
   const first = role.first || [];
   const rank = (item) => first.includes(item.id) ? first.indexOf(item.id) : first.length;
   cards.append(...[...projects].sort((a, b) => rank(a) - rank(b)));
@@ -134,8 +156,8 @@ function filter(button) {
     if (a.hostname === "morty00933.github.io") a.hash = annual ? "lab" : "plan";
   });
   const image = document.querySelector("#forecast img");
-  image.src = key === "data" ? "annual.png" : "forecaster.png";
-  image.alt = key === "data" ? "Годовое сравнение прогнозов" : "График заказов и план по дням в Forecaster";
+  image.src = annual ? "annual.png" : "forecaster.png";
+  image.alt = annual ? "Годовое сравнение прогнозов" : "График заказов и план по дням в Forecaster";
   const focus = document.querySelector("#focus");
   focus.hidden = key === "all";
   if (!focus.hidden) {
@@ -163,7 +185,7 @@ function openCase() {
 let active;
 function restore() {
   const key = new URLSearchParams(location.search).get("role");
-  const button = filters.find((b) => b.dataset.filter === key) || filters.find((b) => b.dataset.filter === "fullstack");
+  const button = filters.find((b) => b.dataset.filter === key) || filters.find((b) => b.dataset.filter === "all");
   if (active !== button) filter(button);
   active = button;
   openCase();

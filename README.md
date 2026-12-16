@@ -2,7 +2,9 @@
 
 [English](README.en.md) · [Портфолио](https://morty00933.github.io/Morty00933/) · Казань · [Telegram](https://t.me/MortySA) · [Электронная почта](mailto:albertsa00933@gmail.com)
 
-Разрабатываю сервисы на Python и интерфейсы на React. В планировании спроса занимаюсь двумя вопросами. Сколько товара закажут? И сколько нужно произвести, если известны остатки, сроки поставки и размер партии?
+Разрабатываю сервисы на Python и интерфейсы на React для розницы и производства. Веду ежедневный прогноз заказов примерно для 600 товаров. На учебных данных показываю, как из прогноза получить план выпуска и рассчитать пополнение.
+
+Резюме в PDF · [Python Backend](docs/Albert-Salmanov-backend.pdf) · [Fullstack](docs/Albert-Salmanov-fullstack.pdf) · [Прогнозирование](docs/Albert-Salmanov-data.pdf) · [Системы планирования](docs/Albert-Salmanov-planning.pdf)
 
 | Подборки в портфолио | Пример работы | Как проверить |
 | --- | --- | --- |
@@ -55,7 +57,7 @@
 | --- | --- |
 | [Speech-to-Text](https://github.com/Morty00933/speech-to-text) | Расшифровка аудио с Faster-Whisper. Фоновая обработка в Celery, отслеживание прогресса и опциональное разделение по говорящим. |
 | [Kafka Fraud Detection](https://github.com/Morty00933/Kafka-Fraud-Detection) | Поиск аномальных транзакций в потоке событий Redpanda. Isolation Forest переобучается на скользящем окне. |
-| [LLM Support Agent](https://github.com/Morty00933/llm-support-agent) | Работа с обращениями и перепиской операторов. Сервер на FastAPI, обмен сообщениями через WebSocket, интерфейс на React и TypeScript. |
+| [LLM Support Agent](https://github.com/Morty00933/llm-support-agent) | Оператор читает историю обращения и запрашивает черновик ответа у локальной модели. FastAPI, React и TypeScript. |
 | [Churn Radar](https://github.com/Morty00933/E-Comm-Churn-Radar) | Прогноз оттока клиентов интернет-магазина. Подготовка признаков, обучение моделей и запись экспериментов в MLflow. |
 
 ## Образование и системное программирование

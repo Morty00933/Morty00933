@@ -4,6 +4,8 @@
 
 I build Python services and React applications for planners. My work covers demand forecasting, manual order adjustments, replenishment and production scheduling.
 
+Résumés in Russian (PDF) · [Python Backend](docs/Albert-Salmanov-backend.pdf) · [Fullstack](docs/Albert-Salmanov-fullstack.pdf) · [Demand forecasting](docs/Albert-Salmanov-data.pdf) · [Planning systems](docs/Albert-Salmanov-planning.pdf)
+
 | Portfolio | Example | Evidence |
 | --- | --- | --- |
 | [Python backend](https://morty00933.github.io/Morty00933/?role=backend#projects) | Queue document indexing jobs with FastAPI, Celery and Redis. | [API failure tests](https://github.com/Morty00933/rag_chatbot_2/blob/main/backend/tests/test_jobs.py) |

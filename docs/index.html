@@ -10,7 +10,7 @@
     />
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="oswald.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="style.css?v=6" />
+    <link rel="stylesheet" href="style.css?v=7" />
   </head>
   <body>
     <header id="home">
@@ -23,7 +23,7 @@
         </button>
         <nav id="nav" aria-label="Навигация">
           <a href="#projects">Проекты</a><a href="#cases">Разборы</a>
-          <a href="#achievements">Опыт</a><a href="#about">Обо мне</a>
+          <a href="#achievements">Достижения</a><a href="#about">Опыт</a>
           <a href="https://github.com/Morty00933">GitHub ↗</a>
           <a class="btn" href="#contact">Связаться ↓</a>
         </nav>
@@ -33,14 +33,14 @@
       <div class="hero wrap">
         <h1>Разработка и аналитика<br><span>систем планирования</span></h1>
         <div class="distinction">
-          <a href="#kaggle"><strong>Kaggle · Серебро</strong>60 из 3 462 команд</a>
-          <a href="Albert-Salmanov.pdf" download>Скачать резюме ↓</a>
+          <a id="highlight" href="#kaggle"><strong>Kaggle · Серебро</strong><span>60 из 3 462 команд</span></a>
+          <a id="resume" href="Albert-Salmanov.pdf" download>Скачать резюме ↓</a>
         </div>
       </div>
       <section class="wrap" id="projects" aria-label="Проекты по направлениям">
         <div class="filters" aria-label="Направление" role="group">
           <button data-filter="backend">Python Backend</button>
-          <button data-filter="fullstack" aria-pressed="true">Fullstack</button>
+          <button data-filter="fullstack">Fullstack</button>
           <button data-filter="data">Прогнозирование</button>
           <button data-filter="planning">Системы планирования</button>
         </div>
@@ -105,7 +105,7 @@
             <h3>RAG Chatbot</h3>
             <div class="stack">FastAPI · Celery · Redis · Qdrant</div>
             <p>
-              Поиск по документам с цитатами из источников. Для больших загрузок
+              Поиск по документам с фрагментами исходного текста. Для больших загрузок
               вынес индексацию в фоновую задачу. Её статус можно проверить
               отдельным запросом.
             </p>
@@ -136,8 +136,8 @@
             </p>
             <div class="links">
               <a href="https://morty00933.github.io/ppe-review/#archive"
-                >Открыть демо</a
-              ><a href="https://github.com/Morty00933/ppe-review">Код</a
+                >Открыть учебную запись</a
+              ><a href="https://github.com/Morty00933/ppe-review">Код и локальная модель</a
               ><button data-tour="ppe-tour.mp4" data-summary="Отметка на видео, проверка маски, решение оператора и выгрузка журнала" aria-haspopup="dialog">Видео · 24 с</button>
             </div>
           </article>
@@ -216,9 +216,8 @@
             <h3>LLM Support Agent</h3>
             <div class="stack">React · TypeScript · FastAPI</div>
             <p>
-              Оператор видит историю обращения и сам решает, когда запросить ответ
-              локальной модели. При переходе между обращениями текст из предыдущего
-              диалога не попадает в новый.
+              Оператор открывает переписку и запрашивает черновик ответа у локальной
+              модели. История обращения загружается через HTTP.
             </p>
             <div class="links">
               <a
@@ -382,7 +381,7 @@
           </a>
         </div>
         <div class="outcomes">
-          <div>
+          <div id="sql">
             <h3>Скорость запроса к SQL Server</h3>
             <p class="measure"><span>12,7 с</span> <strong>0,8 с</strong></p>
             <p>
@@ -398,7 +397,7 @@
               строк. После изменений сверил содержимое листов.
             </p>
           </div>
-          <div>
+          <div id="precision">
             <h3>Точность прогноза заказов</h3>
             <p class="measure"><span>60–62%</span> <strong>70–71%</strong></p>
             <p>
@@ -406,22 +405,37 @@
               по товарам и неделям на 17 неделях исторических данных.
             </p>
           </div>
+          <div id="production-result">
+            <h3>Планирование производства</h3>
+            <p class="measure"><strong>120 дней</strong> истории</p>
+            <p>Сравнил два способа загрузки производственных камер на истории за 120 дней.
+              При одинаковых ограничениях мощности оптимизатор дал примерно вдвое меньше
+              дней с дефицитом. Это результат моделирования.</p>
+          </div>
+          <div id="video-result">
+            <h3>Обработка видео</h3>
+            <p class="measure"><span>512 с</span> <strong>243 с</strong></p>
+            <p>Ускорил анализ шести контрольных эпизодов. На тех же 185 изображениях
+              итоговые оценки совпали. Замер относится к обработке записей.</p>
+          </div>
+          <div id="workplace">
+            <h3>Рабочее место прогнозиста</h3>
+            <p class="measure"><strong>2 сервиса</strong></p>
+            <p>В двух сервисах планирования реализовал выбор прогноза, ручные правки
+              и подтверждение плана. В отчёте разделил заказы и фактические отгрузки.</p>
+          </div>
         </div>
       </section>
       <section class="wrap bio" id="about">
-        <h2>Обо мне</h2>
+        <h2>Опыт и образование</h2>
         <div>
-          <p>
-            Я из Казани, выпускник ИВМиИТ-ВМК и Школы 21. Работаю на стыке
-            разработки и планирования спроса. Больше всего интересуют задачи,
-            где за прогнозом следует конкретное решение — например, сколько
-            товара заказать к началу недели.
-          </p>
-          <p>
-            В работе с данными использую Python и SQL, для веб-приложений —
-            FastAPI, React и TypeScript. В портфолио показываю решения на
-            учебных примерах.
-          </p>
+          <p><strong>С апреля 2026 · ML-инженер по прогнозированию спроса</strong><br>
+            Развиваю сервисы планирования для розницы и производства. Поддерживаю ежедневный
+            прогноз заказов на 14 дней примерно для 600 товаров. Публичные демо работают на учебных данных.</p>
+          <p><strong>Ноябрь 2024 — август 2025 · Разработчик на Unity</strong><br>
+            Программировал игровые механики и взаимодействия объектов на C#.</p>
+          <p>Казань · КФУ, информационные системы и технологии, бакалавриат, 2025.
+            Школа 21 и летняя школа системных аналитиков.</p>
         </div>
       </section>
     </main>
@@ -455,6 +469,6 @@
         <button id="next" aria-label="Следующий экран">→</button>
       </div>
     </dialog>
-    <script src="app.js?v=8"></script>
+    <script src="app.js?v=9"></script>
   </body>
 </html>
