@@ -30,5 +30,17 @@ for (const [key, hash] of Object.entries(catalogues)) {
     assert.ok(Math.abs(comparison.delta-(models[selected].fa-baseline)) < 1e-10);
     assert.equal(comparison.valid,2000);
     assert.ok(comparison.low > 0 && comparison.high > comparison.low);
+    const r = scores[key].routing;
+    assert.equal(r.split, 26);
+    assert.equal(r.model, key === "orders" ? 23 : 30);
+    assert.equal(r.count, key === "orders" ? 15 : 24);
+    for (const x of [r.individual, r.common, r.baseline]) {
+      assert.equal(x.coverage, 1);
+      assert.ok([x.fa, x.bias, x.peak_error].every(Number.isFinite));
+    }
+    assert.equal(r.individual.fa > r.common.fa, key === "orders");
+    assert.equal(r.individual.bias < -.05, key === "orders");
+    assert.ok(r.common.peak_error < r.individual.peak_error);
+    assert.ok(r.baseline.fa < r.individual.fa);
   });
 }

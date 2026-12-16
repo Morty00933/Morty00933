@@ -15,6 +15,22 @@ from vendor.forecast_evaluation import evaluate, compare
 from vendor.forecast_math import weekly
 
 
+def routing(history, fact, baseline):
+    models = np.stack([values for _, _, values in history])
+    split = 26
+    loss = np.abs(models[:, :, :split] - fact[:, :split]).sum(axis=2)
+    common = int(loss.sum(axis=1).argmin())
+    indices = loss.argmin(axis=0)
+
+    def score(forecast):
+        result = evaluate(fact[:, split:], forecast[:, split:])
+        return {key: result[key] for key in ("fa", "bias", "peak_error", "coverage")}
+
+    return dict(split=split, count=int(np.unique(indices).size), model=common,
+                common=score(models[common]), baseline=score(baseline),
+                individual=score(models[indices, np.arange(len(indices))]))
+
+
 def experiment(studio, target):
     history, weight, baseline, _, _ = calculate(studio, CUT, target)
     fact = weekly(studio.actual if target == "orders"
@@ -32,6 +48,7 @@ def experiment(studio, target):
     winner = max((i for i, row in enumerate(rows) if row["passed"]),
                  key=lambda i: rows[i]["fa"])
     return dict(models=rows, weight=round(weight, 4), selected=winner,
+                routing=routing(history, fact, baseline),
                 start=stamps(CUT, 1, 1)[0], end=stamps(CUT+363, 1, 1)[0],
                 baseline=evaluate(fact, baseline)["fa"],
                 comparison=compare(fact, history[winner][2], baseline))

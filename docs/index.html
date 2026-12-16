@@ -71,6 +71,13 @@
             </div>
           </div>
           <details>
+            <summary>Одна модель на весь ассортимент или своя для каждого товара?</summary>
+            <p>По первым 26 неделям выбрал один метод для всех товаров и отдельно лучший для каждого SKU. Критерий один — минимальная сумма абсолютных ошибок. Сравнил прогнозы на оставшихся 26 неделях, по 19 812 наблюдений для заказов и продаж.</p>
+            <p id="route-comparison"></p>
+            <p id="route-verdict"></p>
+            <div class="links"><a href="https://morty00933.github.io/forecaster/#lab">Повторить в Forecaster ↗</a></div>
+          </details>
+          <details>
             <summary>Как проверял прогноз и почему выбрал эту модель</summary>
             <p id="method"></p>
             <p>Для каждого товара взял 104 недели истории. Следующие 52 недели, с 30 декабря 2024 по 28 декабря 2025, оставил для сравнения. Проверил все 39 624 пары «товар и неделя» отдельно для заказов и продаж.</p>
@@ -571,8 +578,8 @@
       </div>
     </dialog>
     <script src="schedules.js?v=1"></script>
-    <script src="scores.js?v=1"></script>
-    <script src="models.js?v=1"></script>
+    <script src="scores.js?v=2"></script>
+    <script src="models.js?v=2"></script>
     <script src="planning.js?v=1"></script>
     <script src="app.js?v=12"></script>
   </body>

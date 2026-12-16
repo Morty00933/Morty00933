@@ -103,6 +103,17 @@
       ". Для плана выбрал ансамбль со смещением " + signed(data.models[36].bias) + ". На пиках у него выше ошибка." :
       "Лучший результат даёт расчёт на точку с сезонным числом магазинов и планом акций. При постоянном числе точек ошибка на пиках ниже, но годовой прогноз менее точен.";
     $("decision").textContent = reason;
+    const r = data.routing;
+    $("route-comparison").textContent = (orders ? "Заказы" : "Продажи") +
+      ". У повтора прошлого года FA " + pct(r.baseline.fa) + ". Общая модель «" +
+      data.models[r.model].name + "» дала " + pct(r.common.fa) +
+      ". Разных моделей при подборе по товарам — " + r.count + ". Их общая FA составила " +
+      pct(r.individual.fa) + ", смещение " + signed(r.individual.bias) + ".";
+    $("route-verdict").textContent = orders
+      ? "Подбор немного улучшил точность, но недооценка объёма осталась за пределом 5%. Ошибка на пиках выросла с " +
+        pct(r.common.peak_error) + " до " + pct(r.individual.peak_error) + ". Для плана заказов такой вариант пока не подходит."
+      : "Для продаж оставил бы общую модель. Она точнее и лучше ловит пики. Ошибка на пиках составила " +
+        pct(r.common.peak_error) + " против " + pct(r.individual.peak_error) + " при подборе по товарам.";
     $("method").textContent = "У повтора прошлого года FA " + pct(data.baseline) +
       ". Выигрыш выбранного варианта " + number(100*c.delta) + " п. п. (95% интервал от " + number(100*c.low) + " до " + number(100*c.high) + " п. п.).";
   }
