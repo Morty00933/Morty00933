@@ -1,0 +1,79 @@
+body.plan-page .wrap { max-width:1200px }
+#factory { font-size:16px }
+#factory h1 { font-size:clamp(35px,4.2vw,52px); margin:0 }
+#factory h2 { font-size:clamp(28px,3vw,34px); margin:0 }
+#factory h3 { font-size:24px; margin:0 }
+#factory p { margin:10px 0 16px; max-width:88ch }
+#factory .line { display:flex; flex-wrap:wrap; align-items:center; gap:9px 14px }
+#factory .between, #factory .title { margin:28px 0 14px; justify-content:space-between }
+#factory .config, #factory form.line, #repairs .line { align-items:end }
+#factory .config { padding:15px 0; border-block:1px solid var(--line) }
+#factory label, #factory .caption, #factory th, #factory #actuals { font-size:14px; font-weight:normal; color:var(--soft) }
+#factory label { display:grid; gap:4px }
+#factory :is(input,select,button) { font:15px/1.35 Arial,sans-serif; color:var(--text); background:var(--panel); border:1px solid var(--line); padding:7px 12px; min-height:40px; border-radius:5px; max-width:100% }
+#factory input[type=number] { width:104px }
+#factory input:disabled { opacity:.63 }
+#factory button:hover:not(:disabled), #factory button[aria-expanded=true] { border-color:var(--mint); color:var(--mint) }
+#factory button:disabled { opacity:.45; cursor:default }
+#factory button.solid, #factory .policies button[aria-pressed=true] { background:var(--mint); color:#102219; border-color:var(--mint); font-weight:bold }
+#factory button.solid:hover, #factory .policies button[aria-pressed=true]:hover { color:#102219; background:#c7ffe6 }
+#factory .policies { gap:5px }
+#factory #notice, #factory #upload-error, #edit-error { color:#ffc084; margin-top:10px }
+#factory :is(#notice,#upload-error,#edit-error):empty { display:none }
+#factory .scroll { overflow:auto }
+#factory table { width:100%; border-spacing:0; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap }
+#factory :is(th,td) { padding:10px }
+#factory :is(th,td):first-child { text-align:left }
+#factory .active { background:#17322a; color:var(--mint) }
+#factory .warn { color:#ffc084 }
+#factory .ledger { max-height:360px; margin-bottom:28px }
+#factory .ledger th { position:sticky; top:0; background:#171a1c }
+#factory .ledger button { font-size:14px; padding:4px 10px; min-height:32px }
+#metrics { display:grid; grid-template-columns:repeat(4,1fr); margin:18px 0; gap:12px }
+#metrics > div { color:var(--soft); border-left:2px solid var(--line); padding:0 12px; font-size:14px }
+#metrics strong { display:block; font:500 clamp(21px,2.4vw,31px)/1.4 var(--display); color:var(--text) }
+#factory #period { font:15px var(--mono); gap:8px }
+#factory .key { font-size:14px; color:var(--soft); gap:12px }
+.key span:before { content:""; display:inline-block; width:10px; height:10px; margin-right:5px; border-radius:2px }
+.key :nth-child(1):before { background:#9cccff }
+.key :nth-child(2):before { background:var(--mint) }
+.key :nth-child(3):before { background:#ceb9ff }
+.key :nth-child(4):before { background:#90999f }
+.key :nth-child(5):before { background:#fdb789 }
+#timeline { display:grid; min-width:calc(102px + var(--days)*65px); grid-template-columns:102px repeat(var(--days), minmax(61px,1fr)); gap:4px; padding-bottom:6px; align-items:stretch }
+#timeline .day { font:14px/1.5 var(--mono); padding:3px; text-align:center; color:var(--soft) }
+#timeline .day b { display:block; font-weight:normal; color:var(--text) }
+#timeline .weekend { background:#202427 }
+#timeline .room { display:grid; align-content:center; padding:6px 8px; position:sticky; left:0; z-index:2; background:#141719; font-size:15px }
+#timeline .room small { color:var(--soft) }
+#timeline .cell { min-height:55px; border-radius:4px; background:#202326 }
+#timeline .cell.weekend { background:#26292c }
+#timeline .cell.target { outline:2px solid var(--mint); outline-offset:-2px }
+#timeline .repair, #timeline .change { display:grid; align-content:center; text-align:center; font-size:12px; z-index:1; border-radius:4px }
+#timeline .repair { color:#ffd2a5; background:repeating-linear-gradient(130deg,#482f25 0 6px,#56362a 6px 12px) }
+#timeline .change { background:#33373c; color:#d5dde5 }
+#factory #timeline button { color:#c2dfff; background:#223957; z-index:1; font-weight:bold; padding:6px 0; cursor:grab; border:0 }
+#factory #timeline button small { display:block; font-weight:normal; font-size:12px; overflow-wrap:anywhere }
+#factory #timeline .job1 { color:var(--mint); background:#184332 }
+#factory #timeline .job2 { color:#e4d7ff; background:#403357 }
+#factory #timeline button:is([aria-pressed=true],:hover,:focus-visible) { outline:2px solid currentColor; outline-offset:-2px }
+#factory #editor, #rules { padding:18px; border:1px solid var(--line); border-radius:6px; margin-top:16px }
+#factory #editor .between { margin-top:0 }
+#record, #repairs > div { margin:12px 0 }
+#weekly { border-top:1px solid var(--line); padding-top:36px }
+#weekly h2 { margin-bottom:16px }
+@media (max-width:760px) {
+  #metrics { grid-template-columns:repeat(2,1fr) }
+  #factory { font-size:15px }
+  #factory .line { gap:9px }
+  #factory .policies button, #factory .key { font-size:13px }
+  #factory .policies button { padding:6px }
+  #factory .config { display:grid; grid-template-columns:1fr 1fr }
+  #factory .config input { width:100%; min-width:0 }
+  #factory .config label { min-width:0 }
+  #factory #editor, #rules { padding:10px }
+  #timeline { min-width:calc(77px + var(--days)*65px); grid-template-columns:77px repeat(var(--days), minmax(61px,1fr)) }
+  #timeline .room { font-size:13px; padding:3px }
+  #factory input[type=number] { width:86px }
+  #factory #period { font-size:14px }
+}

@@ -14,7 +14,9 @@ I compared 52-week order and sales forecasts separately on 762 synthetic product
 
 **[Production Planning · interactive Gantt chart](https://morty00933.github.io/Morty00933/production-planning.html)**
 
-Move maintenance to Wednesday and compare short jobs first with a [CP-SAT schedule](planning/schedule.py). The [tests](planning/test_schedule.py) cover 396 synthetic scenarios.
+Reschedule batches across up to four chambers over 7–120 days and compare shortfalls. The separate [five-day example](https://morty00933.github.io/Morty00933/production-planning.html#weekly) compares short jobs first with a [CP-SAT schedule](planning/schedule.py) across 396 synthetic scenarios.
+
+**Interactive demos** · [Model Lab](https://morty00933.github.io/forecaster/#lab) · [Kaggle calibration](https://morty00933.github.io/Morty00933/kaggle.html) · [Document search](https://morty00933.github.io/Morty00933/rag-demo/) · [Fraud monitor](https://morty00933.github.io/Morty00933/fraud-demo/) · [Speech studio](https://morty00933.github.io/Morty00933/speech-demo/)
 
 Résumés in Russian (PDF) · [Python Backend](docs/Albert-Salmanov-backend.pdf) · [Fullstack](docs/Albert-Salmanov-fullstack.pdf) · [Demand forecasting](docs/Albert-Salmanov-data.pdf) · [Planning systems](docs/Albert-Salmanov-planning.pdf)
 

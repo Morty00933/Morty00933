@@ -14,7 +14,9 @@
 
 **[Production Planning · диаграмма Ганта](https://morty00933.github.io/Morty00933/production-planning.html)**
 
-Перенеси ремонт камеры на среду и сравни два способа размещения партий. [Модель OR-Tools CP-SAT](planning/schedule.py) и [проверки 396 расписаний](planning/test_schedule.py) доступны вместе с [условиями задачи](planning.md#schedule).
+Сравни загрузку 2–4 камер на горизонте до 120 дней. Перенеси партию, укажи факт и проверь дефицит. Для [пятидневного примера](https://morty00933.github.io/Morty00933/production-planning.html#weekly) отдельно рассчитал оптимум [OR-Tools CP-SAT](planning/schedule.py) и проверил [396 расписаний](planning/test_schedule.py).
+
+**Интерактивные демо** · [Model Lab](https://morty00933.github.io/forecaster/#lab) · [Калибровка на Kaggle](https://morty00933.github.io/Morty00933/kaggle.html) · [Поиск в документах](https://morty00933.github.io/Morty00933/rag-demo/) · [Антифрод](https://morty00933.github.io/Morty00933/fraud-demo/) · [Расшифровка аудио](https://morty00933.github.io/Morty00933/speech-demo/)
 
 Резюме в PDF · [Python Backend](docs/Albert-Salmanov-backend.pdf) · [Fullstack](docs/Albert-Salmanov-fullstack.pdf) · [Прогнозирование](docs/Albert-Salmanov-data.pdf) · [Системы планирования](docs/Albert-Salmanov-planning.pdf)
 

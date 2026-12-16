@@ -62,7 +62,7 @@
               <p id="math-note">Медианы за 4–52 недели, сезонность, тренд, дни недели, календарь событий и комбинации этих расчётов.</p>
               <p id="decision"></p>
               <div class="links">
-                <a href="https://morty00933.github.io/forecaster/#lab">Открыть Forecaster ↗</a>
+                <a href="https://morty00933.github.io/forecaster/#lab">Лаборатория моделей ↗</a>
                 <a href="https://github.com/Morty00933/Morty00933/tree/main/experiments">Как повторить</a>
               </div>
             </div>
@@ -132,20 +132,20 @@
             <h3>Forecaster</h3>
             <div class="stack">Python · FastAPI · React · TypeScript</div>
             <p>
-              Сравнение прогнозов на 52 недели для 762 вымышленных товаров.
-              Прогнозист видит ошибку модели, меняет объём заказа и рассчитывает
-              пополнение с учётом остатков.
+              Сравните CatBoost с сезонной моделью, соберите свой ансамбль
+              и проверьте его на 52 неделях. Для каждого из 762 учебных товаров
+              можно подобрать отдельную модель.
             </p>
             <div class="links">
               <a href="https://morty00933.github.io/forecaster/#lab"
-                >Открыть демо</a
+                >Сравнить модели</a
               ><a href="https://github.com/Morty00933/forecaster">Код</a
               ><button id="watch" data-tour="tour.mp4?v=6" data-summary="Правка плана, три режима, сравнение моделей и пополнение" aria-haspopup="dialog">Видео · 24 с</button>
             </div>
           </article>
           <article id="rag" data-group="backend fullstack">
-            <a class="shot diagram" href="rag.svg"
-              ><img src="rag.svg" alt="Схема обработки документа в RAG Chatbot"
+            <a class="shot" href="rag-demo/"
+              ><img src="rag-demo/preview.png" alt="RAG Chatbot · вопрос и цитата из документа"
             /></a>
             <h3>RAG Chatbot</h3>
             <div class="stack">FastAPI · Celery · Redis · Qdrant</div>
@@ -155,12 +155,13 @@
               отдельным запросом.
             </p>
             <div class="links">
+              <a href="rag-demo/">Попробовать поиск</a>
               <a href="https://github.com/Morty00933/rag_chatbot_2"
                 >Код и запуск</a
               ><a
                 href="https://github.com/Morty00933/rag_chatbot_2/blob/main/backend/tests/test_jobs.py"
-                >Тесты API</a
-              >
+                >Тесты API</a>
+              <button data-tour="rag-demo/tour.mp4" data-summary="Поиск по документам, ответ и проверка источника в браузерном демо" aria-haspopup="dialog">Видео · 24 с</button>
             </div>
           </article>
           <article id="ppe" data-group="fullstack">
@@ -225,7 +226,7 @@
             </a>
             <h3>Production Planning</h3>
             <div class="stack">Python · OR-Tools CP-SAT · Диаграмма Ганта</div>
-            <p>Планирую загрузку двух термокамер на неделю. Сравните, сколько партий успеет производство, если перенести ремонт или изменить очерёдность.</p>
+            <p>Планирую загрузку 2–4 термокамер на 7–120 дней. Сравниваю очередность партий, переналадки и дефицит. Для пятидневной задачи отдельно проверяю оптимум CP-SAT.</p>
             <div class="links">
               <a href="production-planning.html">Открыть диаграмму Ганта</a>
               <a href="https://morty00933.github.io/forecaster/#production">План выпуска в Forecaster</a>
@@ -233,7 +234,7 @@
             </div>
           </article>
           <article id="speech" data-group="backend">
-            <a class="shot diagram" href="speech.svg">
+            <a class="shot" href="speech-demo/">
               <img loading="lazy" src="speech.svg" alt="Пример разметки времени и реплик" />
             </a>
             <h3>Speech-to-Text</h3>
@@ -244,8 +245,8 @@
               по говорящим.
             </p>
             <div class="links">
-              <a
-                href="https://github.com/Morty00933/speech-to-text/blob/main/services/worker/tasks.py"
+              <a href="speech-demo/">Открыть студию</a>
+              <a href="https://github.com/Morty00933/speech-to-text/blob/main/services/worker/tasks.py"
                 >Обработка записи</a
               ><a
                 href="https://github.com/Morty00933/speech-to-text"
@@ -276,7 +277,7 @@
             </div>
           </article>
           <article id="fraud" data-group="backend">
-            <a class="shot diagram" href="stream.svg">
+            <a class="shot" href="fraud-demo/">
               <img loading="lazy" src="stream.svg" alt="Иллюстрация аномальной операции в потоке" />
             </a>
             <h3>Kafka Fraud Detection</h3>
@@ -287,8 +288,8 @@
               учитывать изменения в данных.
             </p>
             <div class="links">
-              <a
-                href="https://github.com/Morty00933/Kafka-Fraud-Detection/blob/main/services/detector/model_iforest.py"
+              <a href="fraud-demo/">Открыть монитор</a>
+              <a href="https://github.com/Morty00933/Kafka-Fraud-Detection/blob/main/services/detector/model_iforest.py"
                 >Детектор аномалий</a
               ><a
                 href="https://github.com/Morty00933/Kafka-Fraud-Detection"
@@ -449,7 +450,9 @@
           <div>
             <h3>Серебряная медаль Kaggle</h3>
             <p>March Machine Learning Mania 2026</p>
+              <p>XGBoost, LightGBM, CatBoost, MLP, Bradley–Terry и Elo. Проверка по сезонам и калибровка вероятностей.</p>
             <p><strong>60-е место из 3 462 команд</strong> · топ-1,73%</p>
+              <a href="kaggle.html">Эксперимент с Brier Score →</a>
             <a href="kaggle-march-mania-2026.png">Сертификат</a>
             <a href="https://github.com/Morty00933/march-ml-mania-2026">Модели и код</a>
           </div>
@@ -571,6 +574,6 @@
     <script src="scores.js?v=1"></script>
     <script src="models.js?v=1"></script>
     <script src="planning.js?v=1"></script>
-    <script src="app.js?v=11"></script>
+    <script src="app.js?v=12"></script>
   </body>
 </html>
