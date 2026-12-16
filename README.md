@@ -2,9 +2,19 @@
 
 [English](README.en.md) · [Портфолио](https://morty00933.github.io/Morty00933/) · Казань · [Telegram](https://t.me/MortySA) · [Электронная почта](mailto:albertsa00933@gmail.com)
 
-Разрабатываю сервисы на Python и интерфейсы на React для розницы и производства. Веду ежедневный прогноз заказов примерно для 600 товаров. Для планирования загрузки термокамер применяю OR-Tools CP-SAT.
+Разрабатываю сервисы на Python и интерфейсы на React для розницы и производства. Веду ежедневный прогноз заказов примерно для 600 товаров.
 
-В [учебном примере](https://morty00933.github.io/Morty00933/?role=planning#schedule) можно перенести ремонт камеры на другой день и увидеть, как это повлияет на выпуск. [Модель](planning/schedule.py) и [проверки 396 расписаний](planning/test_schedule.py) доступны вместе с [условиями задачи](planning.md#schedule).
+**[Модели и эксперименты в Forecaster](https://morty00933.github.io/Morty00933/?role=data#projects)**
+
+На 762 учебных товарах сравнил прогнозы заказов и продаж на 52 недели. Для каждой задачи проверил 33 математических варианта и 6 вариантов с ML.
+
+- [Машинное обучение](https://github.com/Morty00933/forecast-ml) — CatBoost, LightGBM, Ridge, ансамбль с прошлым годом, прогноз по категориям и выбор метода по активности. Отдельно проверил AutoGluon, Chronos и NHITS на восьми рядах.
+- [Математика](https://github.com/Morty00933/forecast-math) — медианы по дням недели, тренд, сезонные профили, перенос акций и расчёт продаж на магазин.
+- [Выбор модели](experiments/) — календарная модель дала точность 92,01%, но занизила заказы на 6,51%. Для годового плана выбрал ансамбль LightGBM с прошлым годом. При точности 91,18% его смещение составило −0,89%.
+
+**[Production Planning · диаграмма Ганта](https://morty00933.github.io/Morty00933/production-planning.html)**
+
+Перенеси ремонт камеры на среду и сравни два способа размещения партий. [Модель OR-Tools CP-SAT](planning/schedule.py) и [проверки 396 расписаний](planning/test_schedule.py) доступны вместе с [условиями задачи](planning.md#schedule).
 
 Резюме в PDF · [Python Backend](docs/Albert-Salmanov-backend.pdf) · [Fullstack](docs/Albert-Salmanov-fullstack.pdf) · [Прогнозирование](docs/Albert-Salmanov-data.pdf) · [Системы планирования](docs/Albert-Salmanov-planning.pdf)
 

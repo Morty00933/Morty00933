@@ -4,7 +4,17 @@
 
 I build Python services and React applications for planners. My work covers demand forecasting, manual order adjustments, replenishment and production scheduling.
 
-Try the [production scheduling demo](https://morty00933.github.io/Morty00933/?role=planning#schedule). Move maintenance by a day to see which batches will be ready on Friday. The [CP-SAT model](planning/schedule.py) and [tests](planning/test_schedule.py) cover 396 synthetic scenarios.
+**[Forecasting experiments](https://morty00933.github.io/Morty00933/?role=data#projects)**
+
+I compared 52-week order and sales forecasts separately on 762 synthetic products. Each target has 33 mathematical variants and six ML approaches.
+
+- [ML](https://github.com/Morty00933/forecast-ml) includes CatBoost, LightGBM, Ridge, a blend with last year, category allocation and activity-based routing. A separate eight-series experiment covers AutoGluon, Chronos and NHITS.
+- [Mathematical models](https://github.com/Morty00933/forecast-math) cover weekday medians, trends, seasonal profiles, shifted promotions and per-store sales.
+- [Model selection](experiments/) illustrates a trade-off. A calendar model reached 92.01% accuracy but underestimated orders by 6.51%. I chose a LightGBM blend with 91.18% accuracy and −0.89% bias for annual planning.
+
+**[Production Planning · interactive Gantt chart](https://morty00933.github.io/Morty00933/production-planning.html)**
+
+Move maintenance to Wednesday and compare short jobs first with a [CP-SAT schedule](planning/schedule.py). The [tests](planning/test_schedule.py) cover 396 synthetic scenarios.
 
 Résumés in Russian (PDF) · [Python Backend](docs/Albert-Salmanov-backend.pdf) · [Fullstack](docs/Albert-Salmanov-fullstack.pdf) · [Demand forecasting](docs/Albert-Salmanov-data.pdf) · [Planning systems](docs/Albert-Salmanov-planning.pdf)
 

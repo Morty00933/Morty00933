@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="Arial, sans-serif">
+  <title>График при ремонте в среду. Две партии Б и пять А.</title>
+  <defs>
+    <pattern id="repair" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <rect width="14" height="14" fill="#482f25"/><rect width="7" height="14" fill="#56362a"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="560" fill="#131619"/>
+  <g fill="#95f2c7" font-size="21" font-family="monospace">
+    <text x="50" y="61">PRODUCTION PLANNING</text><text x="950" y="61" text-anchor="end">OR-Tools CP-SAT</text>
+  </g>
+  <text fill="white" font-size="43" font-weight="bold" x="48" y="137">Загрузка термокамер</text>
+  <g font-size="24" fill="#b6bcc0" text-anchor="middle">
+    <text x="246" y="212">Пн</text><text x="403" y="212">Вт</text><text x="560" y="212">Ср</text>
+    <text x="717" y="212">Чт</text><text x="874" y="212">Пт</text>
+    <text x="99" y="212">Камера</text><text x="99" y="294">№ 1</text><text x="99" y="400">№ 2</text>
+  </g>
+  <rect x="172" y="236" width="305" height="96" rx="8" fill="#184332"/>
+  <rect x="486" y="236" width="148" height="96" rx="8" fill="url(#repair)"/>
+  <rect x="643" y="236" width="305" height="96" rx="8" fill="#184332"/>
+  <g fill="#223957">
+    <rect x="172" y="342" width="148" height="96" rx="8"/><rect x="329" y="342" width="148" height="96" rx="8"/>
+    <rect x="486" y="342" width="148" height="96" rx="8"/><rect x="643" y="342" width="148" height="96" rx="8"/>
+    <rect x="800" y="342" width="148" height="96" rx="8"/>
+  </g>
+  <g font-size="29" font-weight="bold" text-anchor="middle">
+    <text fill="#95f2c7" x="324" y="294">Б1</text><text fill="#ffd2a5" x="560" y="294" font-size="24">Ремонт</text><text fill="#95f2c7" x="795" y="294">Б2</text>
+    <g fill="#bfdbff">
+      <text x="246" y="400">А1</text><text x="403" y="400">А2</text><text x="560" y="400">А3</text>
+      <text x="717" y="400">А4</text><text x="874" y="400">А5</text>
+    </g>
+  </g>
+  <text x="50" y="510" fill="#f6f7f7" font-size="26">Готово к пятнице</text>
+  <text x="310" y="510" fill="#bfdbff" font-size="26">А  5 / 6</text><text x="455" y="510" fill="#95f2c7" font-size="26">Б  2 / 2</text>
+  <text x="950" y="510" text-anchor="end" fill="#b6bcc0" font-size="24">9 из 9 камеродней</text>
+</svg>

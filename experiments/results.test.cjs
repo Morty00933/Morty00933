@@ -1,0 +1,34 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { readFileSync } = require("node:fs");
+const { join } = require("node:path");
+const { runInNewContext } = require("node:vm");
+const { createHash } = require("node:crypto");
+
+const scores = runInNewContext(readFileSync(join(__dirname, "../docs/scores.js"), "utf8") + ";scores");
+// Explanation text in models.js follows the model order in Forecaster.
+const catalogues = {
+  orders: "5bff2d45eda6089ec208452942353d3aa832a8e467b172fad3ad222ab3542ced",
+  sales: "e97fd44695d43451a3fdb70d0d71b04792c00358922cc2f9589bd331de29cda3"
+};
+for (const [key, hash] of Object.entries(catalogues)) {
+  test(key + " — catalogue, coverage gates, selection and comparison", () => {
+    const { models, start, end, selected, comparison, baseline } = scores[key];
+    assert.equal(start,"2024-12-30");
+    assert.equal(end,"2025-12-28");
+    assert.equal(models.length,39);
+    assert.equal(createHash("sha256").update(models.map(m => m.name).join("|")).digest("hex"),hash);
+    models.forEach((m,i) => {
+      assert.equal(m.family,i < 33 ? "Математика" : "ML");
+      assert.ok([m.fa,m.bias,m.peak_error,m.mae].every(Number.isFinite));
+      assert.ok(m.fa >= 0 && m.fa <= 1 && m.peak_error >= 0 && m.mae >= 0);
+      assert.equal(m.passed, m.fa >= .9 && Math.abs(m.bias) <= .05);
+      if (m.same) assert.equal(models.find(other => other.name === m.same).fa,m.fa);
+    });
+    assert.equal(models[selected],models.filter(m => m.passed).sort((a,b) => b.fa-a.fa)[0]);
+    assert.equal(selected,key === "orders" ? 36 : 30);
+    assert.ok(Math.abs(comparison.delta-(models[selected].fa-baseline)) < 1e-10);
+    assert.equal(comparison.valid,2000);
+    assert.ok(comparison.low > 0 && comparison.high > comparison.low);
+  });
+}

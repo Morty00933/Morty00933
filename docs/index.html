@@ -10,7 +10,8 @@
     />
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="oswald.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="style.css?v=8" />
+    <link rel="stylesheet" href="style.css?v=9" />
+    <link rel="stylesheet" href="lab.css?v=1" />
   </head>
   <body>
     <header id="home">
@@ -44,6 +45,50 @@
           <button data-filter="data">Прогнозирование</button>
           <button data-filter="planning">Системы планирования</button>
         </div>
+        <section id="models" aria-labelledby="model-title">
+          <div class="lab-head">
+            <h2 id="model-title">Эксперименты с прогнозом</h2>
+            <div class="switcher" aria-label="Что прогнозируем" role="group">
+              <button data-target="orders" aria-pressed="true">Заказы</button>
+              <button data-target="sales" aria-pressed="false">Продажи</button>
+            </div>
+          </div>
+          <div class="lab-grid">
+            <div class="lab-story">
+              <div class="lab-caption">Forecaster · 762 учебных товара · 52 недели</div>
+              <h3>Машинное обучение <small>06</small></h3>
+              <p>CatBoost, LightGBM, Ridge, ансамбль с прошлым годом, прогноз по категориям и выбор модели по активности товара.</p>
+              <h3>Математика <small>33</small></h3>
+              <p id="math-note">Медианы за 4–52 недели, сезонность, тренд, дни недели, календарь событий и комбинации этих расчётов.</p>
+              <p id="decision"></p>
+              <div class="links">
+                <a href="https://morty00933.github.io/forecaster/#lab">Открыть Forecaster ↗</a>
+                <a href="https://github.com/Morty00933/Morty00933/tree/main/experiments">Как повторить</a>
+              </div>
+            </div>
+            <div id="results">
+              <p>Для сравнения нужен файл с результатами. <a href="https://github.com/Morty00933/forecaster/blob/main/docs/choice.md">Посмотреть разбор на GitHub ↗</a></p>
+            </div>
+          </div>
+          <details>
+            <summary>Как проверял прогноз и почему выбрал эту модель</summary>
+            <p id="method"></p>
+            <p>Для каждого товара взял 104 недели истории. Следующие 52 недели, с 30 декабря 2024 по 28 декабря 2025, оставил для сравнения. Проверил все 39 624 пары «товар и неделя» отдельно для заказов и продаж.</p>
+            <p>FA — 100% минус сумма абсолютных ошибок, делённая на общий факт в процентах, с нижней границей 0%. Смещение показывает избыток или дефицит объёма. В столбце «Пики» та же относительная абсолютная ошибка только за недели максимального спроса каждого товара. Чем меньше, тем лучше.</p>
+            <p>Среди вариантов с FA от 90%, смещением в пределах ±5% и полным покрытием выбрал самый точный. Сравнил его с повтором прошлого года по блокам из четырёх недель, 2 000 повторов. Модель выбрана на этом же периоде, поэтому интервал описывает эксперимент и требует проверки на новых данных.</p>
+            <div class="links">
+              <a href="https://github.com/Morty00933/forecast-math">Математика</a>
+              <a href="https://github.com/Morty00933/forecast-ml">ML</a>
+              <a href="https://github.com/Morty00933/forecast-evaluation">Метрики</a>
+            </div>
+          </details>
+          <details>
+            <summary>Отдельный эксперимент · AutoGluon, Chronos и NHITS</summary>
+            <p>На восьми учебных рядах сравнил подходы на другом объёме истории. После 156 недель обучения прогнозировал 52 недели. Средняя абсолютная ошибка в упаковках за неделю составила 3,86 у AutoGluon, 3,88 у Chronos Bolt Tiny и 4,01 у NHITS.</p>
+            <p>AutoGluon сравнивал SeasonalNaive, Theta и DirectTabular. Chronos использовал готовые веса, NHITS обучал 100 шагов. Из-за разницы в данных эти результаты вынес за пределы основного сравнения.</p>
+            <div class="links"><a href="https://github.com/Morty00933/forecast-ml">Код и результаты эксперимента ↗</a></div>
+          </details>
+        </section>
         <div id="featured" hidden aria-label="Избранные проекты" role="region">
           <div class="summary" aria-live="polite">
             <div class="counter"></div>
@@ -175,15 +220,15 @@
             </div>
           </article>
           <article id="production" data-group="planning">
-            <a class="shot" href="https://morty00933.github.io/forecaster/#production">
-              <img loading="lazy" src="production.png" alt="Недельный план выпуска, партии и остатки" />
+            <a class="shot" href="production-planning.html">
+              <img loading="lazy" src="gantt.svg" alt="Диаграмма Ганта при ремонте в среду. Две партии Б и пять А" />
             </a>
-            <h3>План выпуска</h3>
-            <div class="stack">Forecaster · Производственное планирование</div>
-            <p>Перевёл потребность в целые партии. В расчёте видно, сколько товара
-              уже есть на складе, сколько нужно выпустить и что останется к началу следующего дня.</p>
+            <h3>Production Planning</h3>
+            <div class="stack">Python · OR-Tools CP-SAT · Диаграмма Ганта</div>
+            <p>Планирую загрузку двух термокамер на неделю. Сравните, сколько партий успеет производство, если перенести ремонт или изменить очерёдность.</p>
             <div class="links">
-              <a href="https://morty00933.github.io/forecaster/#production">Открыть план</a>
+              <a href="production-planning.html">Открыть диаграмму Ганта</a>
+              <a href="https://morty00933.github.io/forecaster/#production">План выпуска в Forecaster</a>
               <a href="https://github.com/Morty00933/forecaster/blob/main/docs/production.md">Правила расчёта</a>
             </div>
           </article>
@@ -281,7 +326,7 @@
         <details id="accuracy" open>
           <summary>Когда точность 91,18% лучше, чем 92,01%?</summary>
           <p>
-            На учебных данных Forecaster сравнил 39 624 пары «товар и неделя».
+            Для прогноза заказов в Forecaster сравнил 39 624 пары «товар и неделя» на учебных данных.
             Для общего плана допустил отклонение объёма до 5% в обе стороны.
             Выберите модель и посмотрите, как меняются ошибки.
           </p>
@@ -319,7 +364,7 @@
         <details id="schedule">
           <summary>Успеют ли две камеры выполнить заказ к пятнице?</summary>
           <p>Партию А можно приготовить за день в любой камере. Для Б нужны два дня подряд
-            в первой камере. Сначала ставим в план партии Б, затем заполняем свободные дни партиями А.</p>
+            в первой камере. CP-SAT отдаёт приоритет Б. Второй способ сначала размещает короткие партии А.</p>
           <form id="schedule-form">
             <label>Партий А<input type="number" min="0" max="10" value="6" name="short" required /></label>
             <label>Партий Б<input type="number" min="0" max="5" value="2" name="long" required /></label>
@@ -330,12 +375,20 @@
             </select></label>
             <button type="reset">Сбросить</button>
           </form>
+          <div class="plan-head">
+            <h3>Диаграмма Ганта</h3>
+            <div class="switcher" role="group" aria-label="Правило планирования">
+              <button data-policy="cp" aria-pressed="true">CP-SAT</button>
+              <button data-policy="quick" aria-pressed="false">Сначала короткие</button>
+            </div>
+          </div>
           <div id="schedule-output" aria-live="polite"></div>
           <p>Перенесите ремонт со вторника на среду. Сравните, сколько двухдневных партий поместится
             при том же числе рабочих дней.</p>
           <p class="schedule-source">Учебные данные. Для 396 вариантов заранее рассчитал расписания
             в Python с помощью OR-Tools CP-SAT. Сайт показывает готовый план для выбранных условий.</p>
           <div class="links">
+            <a href="production-planning.html">Открыть на отдельной странице</a>
             <a href="https://github.com/Morty00933/Morty00933/blob/main/planning/schedule.py">Модель на Python</a>
             <a href="https://github.com/Morty00933/Morty00933/blob/main/planning/test_schedule.py">Проверка расписаний</a>
             <a href="#batches">Расчёт объёма выпуска</a>
@@ -515,6 +568,9 @@
       </div>
     </dialog>
     <script src="schedules.js?v=1"></script>
-    <script src="app.js?v=10"></script>
+    <script src="scores.js?v=1"></script>
+    <script src="models.js?v=1"></script>
+    <script src="planning.js?v=1"></script>
+    <script src="app.js?v=11"></script>
   </body>
 </html>

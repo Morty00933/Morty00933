@@ -37,7 +37,7 @@ const roles = {
     title: "Аналитик по прогнозированию и планированию спроса",
     headline: ["Прогнозирование спроса", "и планирование заказов"],
     result: ["precision", "Около +4 п. п.", "Недельная точность · 708 товаров"],
-    intro: "Сравниваю прогнозы продаж и заказов с фактом по товарам и неделям. Проверяю смещение, промоакции и ошибки на пиках спроса.",
+    intro: "Сравниваю CatBoost, LightGBM и Ridge с календарными моделями и медианами. Проверяю, какой прогноз точнее на пиках и где теряется объём за год.",
     note: "Как выбрать модель на 52 недели, если одна точнее на пиках, а другая лучше оценивает общий объём заказов.",
     example: "accuracy", action: "Сравнить модели", first: ["forecast", "demand"],
     description: "На 762 вымышленных товарах сравниваю по 39 вариантов прогноза отдельно для продаж и заказов. В годовом отчёте можно проверить точность и смещение по неделям.",
@@ -63,7 +63,7 @@ const blurbs = {
   ppe: "Проверка видео с камер. Несколько кадров одного нарушения объединяются в эпизод.",
   demand: "Четыре модели прогноза заказов. Разбор ошибок по дням, календарь акций и недельный профиль.",
   supply: "Расчёт заказа с учётом остатков, ожидаемых поставок и размера упаковки.",
-  production: "План на неделю с округлением до целых партий и переносом остатков.",
+  production: "Перенесите ремонт камеры и сравните два расписания на диаграмме Ганта.",
   speech: "Фоновая обработка аудиозаписей с разбивкой по времени и репликам.",
   support: "Карточка обращения с черновиком ответа для оператора.",
   fraud: "Поиск аномальных операций в потоке событий.",
@@ -83,7 +83,7 @@ function feature(index) {
   all(".counter").forEach((el) => { el.textContent = number(position + 1) + " / " + number(selection.length); });
   featured.querySelector("h2").textContent = item.querySelector("h3").textContent;
   featured.querySelector("p").textContent = id === "forecast" && (key === "data" || key === "all")
-    ? "39 вариантов прогноза заказов на 52 недели. Сравнение на учебных данных."
+    ? "Проверьте прогноз на конкретном товаре. На графике можно сравнить модели с фактом и найти недели, когда они пропустили пик."
     : blurbs[id];
   featured.querySelector(".stack").textContent = item.querySelector(".stack").textContent;
   const img = item.querySelector("img");
@@ -152,6 +152,9 @@ function filter(button) {
   document.title = "Альберт Сальманов — " + role.title;
   forecast.textContent = role.description;
   const annual = key === "data" || key === "all";
+  document.querySelector("#models").hidden = !annual;
+  document.querySelector("#forecast .stack").textContent = annual
+    ? "CatBoost · LightGBM · Ridge · Календарные модели" : "Python · FastAPI · React · TypeScript";
   all("#forecast a").forEach((a) => {
     if (a.hostname === "morty00933.github.io") a.hash = annual ? "lab" : "plan";
   });
@@ -233,38 +236,6 @@ batchForm.onsubmit = (event) => event.preventDefault();
 batchForm.onreset = () => requestAnimationFrame(calculateBatch);
 calculateBatch();
 
-const scheduler = document.querySelector("#schedule-form");
-function renderSchedule() {
-  const out = document.querySelector("#schedule-output");
-  if (!scheduler.checkValidity()) {
-    out.textContent = "Укажите целое число партий А от 0 до 10 и Б от 0 до 5.";
-    return;
-  }
-  const { short, long, repair } = scheduler.elements;
-  const a = short.valueAsNumber, b = long.valueAsNumber;
-  const plan = typeof schedules !== "undefined" && schedules[[a, b, repair.value].join("-")];
-  if (!plan) {
-    out.textContent = "Не удалось загрузить расписание. Обновите страницу.";
-    return;
-  }
-  const cells = { A: "А", B: "Б 1/2", b: "Б 2/2", X: "Ремонт", ".": "—" };
-  const done = (code) => [...plan.join("")].filter((c) => c === code).length;
-  const missed = [a - done("A"), b - done("B")];
-  const deficit = missed.map((n, i) => n ? ["А", "Б"][i] + " — " + n : "").filter(Boolean);
-  const summary = a + b === 0 ? "Заказ пуст. Выпуск не требуется."
-    : deficit.length ? "Не успеем к пятнице. Осталось партий " + deficit.join(", ") + "."
-    : "Все партии будут готовы к пятнице.";
-  const body = plan.map((row, i) => '<tr><th scope="row">№ ' + (i + 1) + '</th>'
-    + [...row].map(c => '<td class="slot-' + c + '">' + cells[c] + '</td>').join("") + '</tr>');
-  out.innerHTML = '<table aria-label="Загрузка камер по дням"><thead><tr><th>Камера</th>'
-    + "<th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th></tr></thead><tbody>"
-    + body.join("") + '</tbody></table><p><strong>Выпуск ' + (done("A") + done("B"))
-    + ' из ' + (a + b) + '.</strong> ' + summary + '</p>';
-}
-scheduler.oninput = renderSchedule;
-scheduler.onsubmit = (e) => e.preventDefault();
-scheduler.onreset = () => requestAnimationFrame(renderSchedule);
-renderSchedule();
 
 const options = all(".choice button");
 const rows = [

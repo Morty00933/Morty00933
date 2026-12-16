@@ -87,6 +87,7 @@ h1 span { color: #aeb4b9 }
 article { display: flex; flex-direction: column; border-bottom: 1px solid var(--line); padding-bottom: 28px }
 .shot { margin-bottom: 23px }
 .shot img { background: white; aspect-ratio: 1320/850; object-fit: contain; border-radius: 7px }
+.screen img[src="gantt.svg"], .shot img[src="gantt.svg"] { background: #131619 }
 .shot.diagram { cursor: zoom-in }
 article .stack { margin-top: 9px }
 article .links { margin-top: auto }
@@ -118,12 +119,6 @@ td, th { padding: 9px 3px; border-bottom: 1px solid var(--line) }
 #schedule-form input { width: 100px }
 #schedule-form button { padding: 9px; color: var(--mint) }
 #schedule-output { margin-top: 20px; min-height: 120px }
-#schedule-output table { width: min(100%,810px); table-layout: fixed; border-spacing: 3px; font-size: clamp(11px, 2.8vw, 16px) }
-#schedule-output td, #schedule-output th { text-align: center; padding: 12px 0; border: 0 }
-#schedule-output td { background: var(--panel); border-radius: 3px }
-#schedule-output .slot-A { color: #b6d6ff; background: #223145 }
-#schedule-output .slot-B, #schedule-output .slot-b { color: var(--mint); background: #18392e }
-#schedule-output .slot-X { color: #ffd2a5; background: #452c22 }
 .schedule-source { color: var(--soft); font-size: 15px }
 .award { align-items: center; background: var(--panel); padding: 26px; border-radius: 8px; grid-template-columns: 1fr minmax(240px,30%) }
 .award a + a { margin-left: 18px }

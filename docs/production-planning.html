@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Production Planning · Альберт Сальманов</title>
+  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="lab.css?v=1">
+</head>
+<body class="plan-page">
+  <main class="wrap">
+    <div class="bar"><a href="./?role=planning#projects">← Портфолио</a><span>Production Planning</span></div>
+    <h1>Загрузка термокамер</h1>
+    <p>Пять дней до отгрузки. Партия А занимает любую камеру на день. Приоритетная Б требует двух дней подряд в первой камере. Попробуй перенести ремонт со вторника на среду.</p>
+    <form id="schedule-form">
+      <label>Партий А<input type="number" min="0" max="10" value="6" name="short" required /></label>
+      <label>Партий Б<input type="number" min="0" max="5" value="2" name="long" required /></label>
+      <label>Ремонт камеры 1<select name="repair">
+        <option value="0">Без ремонта</option><option value="1">Понедельник</option>
+        <option value="2" selected>Вторник</option><option value="3">Среда</option>
+        <option value="4">Четверг</option><option value="5">Пятница</option>
+      </select></label>
+      <button type="reset">Сбросить</button>
+    </form>
+    <div class="plan-head">
+      <h3>Диаграмма Ганта</h3>
+      <div class="switcher" role="group" aria-label="Правило планирования">
+        <button data-policy="cp" aria-pressed="true">CP-SAT</button>
+        <button data-policy="quick" aria-pressed="false">Сначала короткие</button>
+      </div>
+    </div>
+    <div id="schedule-output" aria-live="polite"></div>
+    <details open>
+      <summary>Как устроено сравнение</summary>
+      <p>CP-SAT в первую очередь размещает максимум Б, затем А. При равном выпуске выбирает план с меньшей суммой дней завершения. Второй способ заполняет свободные камеры партиями А по порядку, начиная с первой камеры. Потом ищет окна для Б.</p>
+      <p>Камеро-дни показывают занятые дни из доступных за вычетом ремонта. Один двухдневный цикл занимает два таких дня. Пропущенные партии показаны отдельно.</p>
+      <p>Учебная модель. Все 396 расписаний CP-SAT рассчитаны заранее в Python. Сравнительный план строится в браузере.</p>
+      <div class="links"><a href="https://github.com/Morty00933/Morty00933/blob/main/planning/schedule.py">Модель на Python ↗</a>
+        <a href="https://github.com/Morty00933/Morty00933/blob/main/planning.md#schedule">Условия и проверка ↗</a>
+        <a href="./?role=data#models">Прогноз спроса →</a></div>
+    </details>
+  </main>
+  <script src="schedules.js?v=1"></script>
+  <script src="planning.js?v=1"></script>
+</body>
+</html>
