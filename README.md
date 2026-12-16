@@ -2,7 +2,9 @@
 
 [English](README.en.md) · [Портфолио](https://morty00933.github.io/Morty00933/) · Казань · [Telegram](https://t.me/MortySA) · [Электронная почта](mailto:albertsa00933@gmail.com)
 
-Разрабатываю сервисы на Python и интерфейсы на React для розницы и производства. Веду ежедневный прогноз заказов примерно для 600 товаров. На учебных данных показываю, как из прогноза получить план выпуска и рассчитать пополнение.
+Разрабатываю сервисы на Python и интерфейсы на React для розницы и производства. Веду ежедневный прогноз заказов примерно для 600 товаров. Для планирования загрузки термокамер применяю OR-Tools CP-SAT.
+
+В [учебном примере](https://morty00933.github.io/Morty00933/?role=planning#schedule) можно перенести ремонт камеры на другой день и увидеть, как это повлияет на выпуск. [Модель](planning/schedule.py) и [проверки 396 расписаний](planning/test_schedule.py) доступны вместе с [условиями задачи](planning.md#schedule).
 
 Резюме в PDF · [Python Backend](docs/Albert-Salmanov-backend.pdf) · [Fullstack](docs/Albert-Salmanov-fullstack.pdf) · [Прогнозирование](docs/Albert-Salmanov-data.pdf) · [Системы планирования](docs/Albert-Salmanov-planning.pdf)
 

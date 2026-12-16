@@ -4,6 +4,8 @@
 
 I build Python services and React applications for planners. My work covers demand forecasting, manual order adjustments, replenishment and production scheduling.
 
+Try the [production scheduling demo](https://morty00933.github.io/Morty00933/?role=planning#schedule). Move maintenance by a day to see which batches will be ready on Friday. The [CP-SAT model](planning/schedule.py) and [tests](planning/test_schedule.py) cover 396 synthetic scenarios.
+
 Résumés in Russian (PDF) · [Python Backend](docs/Albert-Salmanov-backend.pdf) · [Fullstack](docs/Albert-Salmanov-fullstack.pdf) · [Demand forecasting](docs/Albert-Salmanov-data.pdf) · [Planning systems](docs/Albert-Salmanov-planning.pdf)
 
 | Portfolio | Example | Evidence |

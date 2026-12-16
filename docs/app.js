@@ -18,7 +18,7 @@ const roles = {
   backend: {
     title: "Python Backend-разработчик",
     headline: ["Python Backend", "API и фоновые задачи"],
-    result: ["sql", "12,7 с → 0,8 с", "Запрос остатков в SQL Server"],
+    result: ["sql", "23 с → 582 мс", "Остатки за неделю · SQL Server"],
     intro: "Создаю API на FastAPI, выношу долгие операции в Celery и проверяю, что произойдёт при сбое очереди или одновременной записи.",
     note: "Как клиент узнаёт о сбое при индексации документа и когда можно запросить результат.",
     example: "indexing", action: "Разобрать ответы API", first: ["rag", "forecast", "speech"],
@@ -27,7 +27,7 @@ const roles = {
   fullstack: {
     title: "Fullstack-разработчик",
     headline: ["Fullstack-разработчик", "Python, React и TypeScript"],
-    result: ["workplace", "2 сервиса", "Планирование заказов"],
+    result: ["workplace", "868 карточек за 5,3 с", "Пакетный прогрев данных"],
     intro: "Разрабатываю интерфейсы на React и TypeScript и серверную часть на Python. Связываю действия пользователя с проверками API и историей изменений.",
     note: "Две вкладки, один план и две разные правки. Показываю, как редактор сохраняет черновик при конфликте версий.",
     example: "versions", action: "Посмотреть редактор", first: ["forecast", "ppe"],
@@ -36,7 +36,7 @@ const roles = {
   data: {
     title: "Аналитик по прогнозированию и планированию спроса",
     headline: ["Прогнозирование спроса", "и планирование заказов"],
-    result: ["precision", "FA 60–62% → 70–71%", "17 недель истории"],
+    result: ["precision", "Около +4 п. п.", "Недельная точность · 708 товаров"],
     intro: "Сравниваю прогнозы продаж и заказов с фактом по товарам и неделям. Проверяю смещение, промоакции и ошибки на пиках спроса.",
     note: "Как выбрать модель на 52 недели, если одна точнее на пиках, а другая лучше оценивает общий объём заказов.",
     example: "accuracy", action: "Сравнить модели", first: ["forecast", "demand"],
@@ -46,10 +46,10 @@ const roles = {
   planning: {
     title: "Аналитик систем планирования",
     headline: ["Аналитик систем", "планирования"],
-    result: ["production-result", "120 дней", "Моделирование выпуска"],
+    result: ["production-result", "План на 120 дней", "Загрузка термокамер · CP-SAT"],
     intro: "Перевожу правила пополнения и производства в требования к системе. Проверяю на контрольных примерах сроки поставки, размер партии и переходящие остатки.",
-    note: "Как из плана заказов получить выпуск в целых партиях и учесть остаток на следующий день.",
-    example: "batches", action: "Рассчитать выпуск", first: ["supply", "production"],
+    note: "Две камеры, пять дней, один ремонт. Как выбрать день остановки, чтобы выполнить приоритетные заказы?",
+    example: "schedule", action: "Составить расписание", first: ["production", "supply"],
     description: "Разделил прогноз заказов, план выпуска и пополнение по продажам. В рабочем плане можно уточнить объём на день и проверить, как изменится потребность в выпуске.",
     related: "data",
   },
@@ -77,7 +77,7 @@ function feature(index) {
   const key = document.querySelector('[data-filter][aria-pressed="true"]').dataset.filter;
   const example = {
     forecast: key === "planning" ? "batches" : key === "data" || key === "all" ? "accuracy" : "versions",
-    production: "batches", rag: "indexing", ppe: "episodes",
+    production: key === "planning" ? "schedule" : "batches", rag: "indexing", ppe: "episodes",
   }[id];
   const number = (n) => String(n).padStart(2, "0");
   all(".counter").forEach((el) => { el.textContent = number(position + 1) + " / " + number(selection.length); });
@@ -232,6 +232,39 @@ batchForm.oninput = calculateBatch;
 batchForm.onsubmit = (event) => event.preventDefault();
 batchForm.onreset = () => requestAnimationFrame(calculateBatch);
 calculateBatch();
+
+const scheduler = document.querySelector("#schedule-form");
+function renderSchedule() {
+  const out = document.querySelector("#schedule-output");
+  if (!scheduler.checkValidity()) {
+    out.textContent = "Укажите целое число партий А от 0 до 10 и Б от 0 до 5.";
+    return;
+  }
+  const { short, long, repair } = scheduler.elements;
+  const a = short.valueAsNumber, b = long.valueAsNumber;
+  const plan = typeof schedules !== "undefined" && schedules[[a, b, repair.value].join("-")];
+  if (!plan) {
+    out.textContent = "Не удалось загрузить расписание. Обновите страницу.";
+    return;
+  }
+  const cells = { A: "А", B: "Б 1/2", b: "Б 2/2", X: "Ремонт", ".": "—" };
+  const done = (code) => [...plan.join("")].filter((c) => c === code).length;
+  const missed = [a - done("A"), b - done("B")];
+  const deficit = missed.map((n, i) => n ? ["А", "Б"][i] + " — " + n : "").filter(Boolean);
+  const summary = a + b === 0 ? "Заказ пуст. Выпуск не требуется."
+    : deficit.length ? "Не успеем к пятнице. Осталось партий " + deficit.join(", ") + "."
+    : "Все партии будут готовы к пятнице.";
+  const body = plan.map((row, i) => '<tr><th scope="row">№ ' + (i + 1) + '</th>'
+    + [...row].map(c => '<td class="slot-' + c + '">' + cells[c] + '</td>').join("") + '</tr>');
+  out.innerHTML = '<table aria-label="Загрузка камер по дням"><thead><tr><th>Камера</th>'
+    + "<th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th></tr></thead><tbody>"
+    + body.join("") + '</tbody></table><p><strong>Выпуск ' + (done("A") + done("B"))
+    + ' из ' + (a + b) + '.</strong> ' + summary + '</p>';
+}
+scheduler.oninput = renderSchedule;
+scheduler.onsubmit = (e) => e.preventDefault();
+scheduler.onreset = () => requestAnimationFrame(renderSchedule);
+renderSchedule();
 
 const options = all(".choice button");
 const rows = [

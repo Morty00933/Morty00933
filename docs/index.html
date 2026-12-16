@@ -10,7 +10,7 @@
     />
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="oswald.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="style.css?v=7" />
+    <link rel="stylesheet" href="style.css?v=8" />
   </head>
   <body>
     <header id="home">
@@ -316,6 +316,31 @@
             <a href="https://github.com/Morty00933/forecaster/blob/main/review/test_api.py">Тест одновременной записи</a>
           </div>
         </details>
+        <details id="schedule">
+          <summary>Успеют ли две камеры выполнить заказ к пятнице?</summary>
+          <p>Партию А можно приготовить за день в любой камере. Для Б нужны два дня подряд
+            в первой камере. Сначала ставим в план партии Б, затем заполняем свободные дни партиями А.</p>
+          <form id="schedule-form">
+            <label>Партий А<input type="number" min="0" max="10" value="6" name="short" required /></label>
+            <label>Партий Б<input type="number" min="0" max="5" value="2" name="long" required /></label>
+            <label>Ремонт камеры 1<select name="repair">
+              <option value="0">Без ремонта</option><option value="1">Понедельник</option>
+              <option value="2" selected>Вторник</option><option value="3">Среда</option>
+              <option value="4">Четверг</option><option value="5">Пятница</option>
+            </select></label>
+            <button type="reset">Сбросить</button>
+          </form>
+          <div id="schedule-output" aria-live="polite"></div>
+          <p>Перенесите ремонт со вторника на среду. Сравните, сколько двухдневных партий поместится
+            при том же числе рабочих дней.</p>
+          <p class="schedule-source">Учебные данные. Для 396 вариантов заранее рассчитал расписания
+            в Python с помощью OR-Tools CP-SAT. Сайт показывает готовый план для выбранных условий.</p>
+          <div class="links">
+            <a href="https://github.com/Morty00933/Morty00933/blob/main/planning/schedule.py">Модель на Python</a>
+            <a href="https://github.com/Morty00933/Morty00933/blob/main/planning/test_schedule.py">Проверка расписаний</a>
+            <a href="#batches">Расчёт объёма выпуска</a>
+          </div>
+        </details>
         <details id="batches">
           <summary>Сколько партий выпустить на два дня?</summary>
           <p>Из дневного плана вычитаю доступный остаток и округляю недостающее количество
@@ -383,10 +408,10 @@
         <div class="outcomes">
           <div id="sql">
             <h3>Скорость запроса к SQL Server</h3>
-            <p class="measure"><span>12,7 с</span> <strong>0,8 с</strong></p>
+            <p class="measure"><span>23 с</span> <strong>582 мс</strong></p>
             <p>
-              Оптимизировал запрос остатков по торговым точкам. В контрольном
-              замере он выполнился почти в 16 раз быстрее.
+              Изменил фильтр по дате в таблице на 396 млн строк. Так ускорилась выборка
+              остатков за неделю. За 13 месяцев время сократилось с 14,8 до 11,1 с.
             </p>
           </div>
           <div>
@@ -399,18 +424,18 @@
           </div>
           <div id="precision">
             <h3>Точность прогноза заказов</h3>
-            <p class="measure"><span>60–62%</span> <strong>70–71%</strong></p>
+            <p class="measure"><strong>≈ +4 п. п.</strong></p>
             <p>
-              Доработал учёт промоакций в годовых моделях. Сравнил точность FA
-              по товарам и неделям на 17 неделях исторических данных.
+              Отделил обычный спрос от прироста в дни акций. На истории 708 товаров
+              выросла недельная точность, а завышение в дни без акций снизилось с 14% почти до нуля.
             </p>
           </div>
           <div id="production-result">
             <h3>Планирование производства</h3>
-            <p class="measure"><strong>120 дней</strong> истории</p>
-            <p>Сравнил два способа загрузки производственных камер на истории за 120 дней.
-              При одинаковых ограничениях мощности оптимизатор дал примерно вдвое меньше
-              дней с дефицитом. Это результат моделирования.</p>
+            <p class="measure"><strong>120 дней</strong></p>
+            <p>В OR-Tools CP-SAT составил план загрузки термокамер на 120 дней.
+              На контрольном запуске все 100 задействованных камеродней уложились
+              в заданный диапазон загрузки. Проверил запись 323 строк без дублей.</p>
           </div>
           <div id="video-result">
             <h3>Обработка видео</h3>
@@ -420,9 +445,29 @@
           </div>
           <div id="workplace">
             <h3>Рабочее место прогнозиста</h3>
-            <p class="measure"><strong>2 сервиса</strong></p>
-            <p>В двух сервисах планирования реализовал выбор прогноза, ручные правки
-              и подтверждение плана. В отчёте разделил заказы и фактические отгрузки.</p>
+            <p class="measure"><strong>868 карточек</strong> за 5,3 с</p>
+            <p>Перевёл подготовку данных на пакетную обработку. Измерил время прогрева
+              карточек в контрольном запуске, для 16 товаров сверил значения с источником.</p>
+          </div>
+          <div>
+            <h3>Покрытие прогноза</h3>
+            <p class="measure"><span>77,1%</span> <strong>99,8%</strong></p>
+            <p>Для редких заказов добавил расчёт по более длинной истории.
+              На контрольной выборке прогноз получили 1 697 из 1 700 пар «клиент — товар».
+              У трёх пар не хватило истории.</p>
+          </div>
+          <div>
+            <h3>Проверка языковой модели</h3>
+            <p class="measure"><strong>416 наблюдений</strong></p>
+            <p>По неделям ошибка WAPE у языковой модели составила 12,52% против 13,25%
+              у базового прогноза. По товарам и дням она уступила специализированной модели.
+              Оставил её для сравнения.</p>
+          </div>
+          <div>
+            <h3>Видеоаналитика</h3>
+            <p class="measure"><strong>6 видеопотоков</strong></p>
+            <p>Доработал восстановление зависшего потока и объединение повторных сигналов.
+              Проверял, что оператор может открыть запись нужного эпизода после разрыва связи.</p>
           </div>
         </div>
       </section>
@@ -469,6 +514,7 @@
         <button id="next" aria-label="Следующий экран">→</button>
       </div>
     </dialog>
-    <script src="app.js?v=9"></script>
+    <script src="schedules.js?v=1"></script>
+    <script src="app.js?v=10"></script>
   </body>
 </html>
