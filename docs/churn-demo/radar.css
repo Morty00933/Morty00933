@@ -1,0 +1,276 @@
+:root {
+  font: 16px/1.5 "Segoe UI", Arial, sans-serif;
+  color: #142d34;
+  background: #f8faf8;
+  --line: #d3deda;
+  --green: #006552;
+  --amber: #a5481f;
+  font-variant-numeric: tabular-nums;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+header,
+main {
+  max-width: 1220px;
+  margin: auto;
+  padding: 0 32px;
+}
+header,
+.line,
+header span,
+.assumptions,
+#metrics,
+.account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+header {
+  height: 72px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+header span {
+  font-size: 19px;
+  font-weight: 650;
+  gap: 9px;
+}
+header svg,
+a,
+.eyebrow,
+button,
+#amount,
+.helpful {
+  color: var(--green);
+}
+a {
+  text-decoration: none;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  max-width: 100%;
+  accent-color: var(--green);
+}
+button,
+select {
+  cursor: pointer;
+}
+input,
+select {
+  border: 1px solid #becdc7;
+  background: white;
+  border-radius: 4px;
+  padding: 7px;
+}
+button {
+  color: var(--green);
+  border: none;
+  background: none;
+  padding: 6px 0;
+}
+button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+button:not(:disabled):hover,
+a:hover {
+  text-decoration: underline;
+}
+.muted,
+#status {
+  color: #516967;
+  font-size: 14px;
+}
+.eyebrow {
+  font-weight: 600;
+  margin: 36px 0 6px;
+  font-size: 14px;
+}
+h1 {
+  font-size: clamp(29px, 4vw, 47px);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+h2,
+.line label {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+#status {
+  margin: 12px 0 26px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--line);
+}
+.grid > div {
+  min-width: 0;
+  padding: 26px 36px 26px 0;
+}
+.grid > div + div {
+  padding: 26px 0 26px 36px;
+  border-left: 1px solid var(--line);
+}
+#threshold {
+  width: 100%;
+  margin: 16px 0 0;
+  padding: 0;
+}
+#level,
+#metrics strong,
+#amount {
+  font-size: clamp(21px, 2.2vw, 32px);
+  line-height: 1.3;
+  font-weight: 600;
+}
+#metrics {
+  margin: 22px 0 10px;
+  font-size: 14px;
+  gap: 6px;
+}
+#metrics strong {
+  display: block;
+}
+#plot {
+  height: 6px;
+  gap: 0;
+  overflow: hidden;
+  border-radius: 3px;
+}
+#plot i {
+  height: 100%;
+  background: #167761;
+}
+#plot i:nth-child(2) {
+  background: #d3844e;
+}
+#plot i:last-child {
+  background: #dce4e1;
+}
+.assumptions {
+  margin: 20px 0;
+  font-size: 14px;
+}
+.assumptions label {
+  flex: 1;
+  min-width: 0;
+}
+.assumptions input {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  font-size: 17px;
+}
+p,
+#amount {
+  margin-top: 12px;
+}
+#clients {
+  margin: 15px 0;
+}
+.account {
+  width: 100%;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  color: inherit;
+  padding: 10px;
+  font-size: 14px;
+}
+.account span:last-child {
+  text-align: right;
+}
+.account[aria-pressed="true"] {
+  background: #e2f1e9;
+  box-shadow: inset 3px 0 #147562;
+}
+.contribution {
+  margin: 20px 0;
+  font-size: 14px;
+}
+.track {
+  margin-top: 6px;
+  position: relative;
+  background: #e6eeea;
+  height: 8px;
+}
+.track:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  height: 14px;
+  top: -3px;
+  border-left: 1px solid #546b67;
+}
+.track i {
+  position: absolute;
+  height: 8px;
+}
+.harmful {
+  color: var(--amber);
+}
+details {
+  border-top: 1px solid var(--line);
+  padding: 24px 0 60px;
+}
+details p {
+  max-width: 850px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+@media (max-width: 850px) {
+  header,
+  main {
+    padding-inline: 18px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .grid > div,
+  .grid > div + div {
+    padding: 22px 0;
+    border-left: none;
+  }
+  .grid > div + div {
+    border-top: 1px solid var(--line);
+  }
+}
+@media (max-width: 470px) {
+  header {
+    font-size: 12px;
+  }
+  header span {
+    font-size: 15px;
+  }
+  .line {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .assumptions {
+    font-size: 13px;
+    gap: 6px;
+  }
+  #metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .account {
+    font-size: 13px;
+    gap: 5px;
+  }
+}

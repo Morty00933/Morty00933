@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Студия расшифровки · Speech to Text</title>
   <link rel="stylesheet" href="studio.css">
-
 </head>
 <body>
 <header>
@@ -33,6 +32,16 @@
         <label><input name="diarization" type="checkbox"> Разделить голоса</label>
         <button type="submit" class="primary" id="submit" disabled>Распознать</button>
       </div>
+    </div>
+    <div id="offline" hidden>
+      <div class="actions">
+        <label>Язык записи
+          <select id="lang"><option value="ru">Русский</option><option value="en">English</option></select>
+        </label>
+        <button type="button" class="primary" id="recognize" disabled>Распознать в браузере</button>
+        <button type="button" id="stop" hidden>Остановить</button>
+      </div>
+      <small id="requirements">Первый запуск скачает Whisper tiny и библиотеку с Hugging Face и jsDelivr. Веса ≈ 41 МБ. До 5 минут и 32 МБ.</small>
     </div>
     <div class="row" id="statusLine">
       <small id="status" role="status">Загрузка примера…</small>

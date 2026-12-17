@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PPE Review · Turning signals into reviewable events — Albert Salmanov</title>
+  <meta name="description" content="A model can flag the same mask or hairnet issue repeatedly. I group consecutive signals and retain the frame timestamps so a reviewer can check each event.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="PPE Review · Turning signals into reviewable events">
+  <meta property="og:description" content="A model can flag the same mask or hairnet issue repeatedly. I group consecutive signals and retain the frame timestamps so a reviewer can check each event.">
+  <meta property="og:url" content="https://morty00933.github.io/Morty00933/cases/ppe-en.html">
+  <meta property="og:image" content="https://morty00933.github.io/Morty00933/ppe.png">
+  <meta property="og:image:alt" content="PPE Review">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://morty00933.github.io/Morty00933/cases/ppe-en.html">
+  <link rel="alternate" hreflang="ru" href="https://morty00933.github.io/Morty00933/cases/ppe.html">
+  <link rel="alternate" hreflang="en" href="https://morty00933.github.io/Morty00933/cases/ppe-en.html">
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../style.css?v=10">
+  <link rel="stylesheet" href="../stories.css">
+</head>
+<body class="study">
+  <a class="skip" href="#story">Skip to content</a>
+  <header class="bar wrap">
+    <a class="brand" href="../en.html"><b aria-hidden="true">AS</b>Albert Salmanov</a>
+    <a class="locale" href="ppe.html" hreflang="ru" lang="ru">RU</a>
+    <a class="back" href="../en.html#ppe">← Portfolio</a>
+  </header>
+  <main class="wrap" id="story">
+    <div class="opening">
+      <div>
+        <div class="eyebrow">04 / 07 · PPE Review</div>
+        <h1>Turning signals into reviewable events</h1>
+        <p>A model can flag the same mask or hairnet issue repeatedly. I group consecutive signals and retain the frame timestamps so a reviewer can check each event.</p>
+        <div class="cta"><a class="btn" href="https://morty00933.github.io/ppe-review/#archive">Open demo ↗</a><a href="https://github.com/Morty00933/ppe-review">Source ↗</a></div>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="../ppe.png" aria-label="PPE Review · 24-second walkthrough" src="../ppe-tour.mp4"></video>
+        <figcaption>24-second walkthrough · Demo interface in Russian</figcaption>
+      </figure>
+    </div>
+    <section aria-labelledby="flow-title">
+      <h2 id="flow-title">Data flow · Local system</h2>
+      <ol class="flow">
+        <li><span aria-hidden="true">01</span><strong>Recording</strong>Select a video and sample interval</li>
+        <li><span aria-hidden="true">02</span><strong>Local model</strong>Qwen3-VL checks each sampled frame</li>
+        <li><span aria-hidden="true">03</span><strong>Grouping</strong>Independent mask and hairnet sequences</li>
+        <li><span aria-hidden="true">04</span><strong>Review</strong>Frame, operator decision and CSV log</li>
+      </ol>
+    </section>
+    <section class="decision"><h2>Four flags become two events</h2><p>Mask flags at 0 and 3 seconds and hairnet flags at 3 and 6 seconds form two sequences. Their boundaries indicate sampled frames.</p></section>
+    <section class="decision"><h2>Unclear frames</h2><p>An obscured face at 9 seconds breaks the sequence. A later violation begins another event. This avoids claiming continuous violations during unseen intervals.</p></section>
+    <section class="decision"><h2>Measurement limits</h2><p>Ambiguous human labels are excluded from evaluation. If a model returns unclear on a labelled violation, the violation counts as missed. Field accuracy requires separate annotated videos.</p></section>
+    <section class="decision trial"><h2>Try it</h2><div><p>Open the sample recording, mark a frame, submit a review decision and verify it in the log. Automatic analysis runs in the local stack.</p>
+      <div class="links"><a href="https://morty00933.github.io/ppe-review/#archive">Open demo ↗</a><a href="https://github.com/Morty00933/ppe-review/blob/main/tests/episodes.cjs">Tests ↗</a></div>
+    </div></section>
+  </main>
+  <footer><div class="wrap"><a href="demand-en.html">Next project · Demand Lab →</a></div></footer>
+</body>
+</html>

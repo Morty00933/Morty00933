@@ -12,6 +12,8 @@
 - [Математика](https://github.com/Morty00933/forecast-math) — медианы по дням недели, тренд, сезонные профили, перенос акций и расчёт продаж на магазин.
 - [Выбор модели](experiments/) — календарная модель дала точность 92,01%, но занизила заказы на 6,51%. Для годового плана выбрал ансамбль LightGBM с прошлым годом. При точности 91,18% его смещение составило −0,89%.
 
+**Архитектура и решения** · [Прогноз](https://morty00933.github.io/Morty00933/cases/forecaster.html) · [Загрузка камер](https://morty00933.github.io/Morty00933/cases/production.html) · [Индексация документов](https://morty00933.github.io/Morty00933/cases/rag.html) · [Контроль СИЗ](https://morty00933.github.io/Morty00933/cases/ppe.html)
+
 **[Production Planning · диаграмма Ганта](https://morty00933.github.io/Morty00933/production-planning.html)**
 
 Сравни загрузку 2–4 камер на горизонте до 120 дней. Перенеси партию, укажи факт и проверь дефицит. Для [пятидневного примера](https://morty00933.github.io/Morty00933/production-planning.html#weekly) отдельно рассчитал оптимум [OR-Tools CP-SAT](planning/schedule.py) и проверил [396 расписаний](planning/test_schedule.py).

@@ -31,6 +31,15 @@ p { color: var(--soft); margin: 14px 0 20px; text-wrap: pretty }
 .bar, .brand, nav, .cta, .arrows, .links, .heading, .pager, #gallery form, .choice { display: flex; align-items: center }
 .bar, .heading, #gallery form { justify-content: space-between }
 .bar { min-height: 78px; border-bottom: 1px solid var(--line); position: relative }
+.skip { position: fixed; top: 8px; left: 8px; padding: 10px 15px; background: var(--mint); color: var(--bg); z-index: 3; transform: translateY(-180%) }
+.skip:focus { transform: none; color: var(--bg) }
+.locale { color: var(--mint); font: 16px var(--mono); display: grid; place-items: center; min-width: 42px; min-height: 44px; margin-right: auto; margin-left: 12px }
+.locale:hover { text-decoration: underline }
+#batch-result, .lab-table { overflow-x: auto }
+.arrows, .bar { flex-wrap: wrap }
+.bar { column-gap: 6px }
+.summary, .profile > *, #results { min-width: 0 }
+.summary h2, #intro, .links > *, .profile h2, .bio, .heading, h1, .lab-table td { overflow-wrap: anywhere }
 .brand { font-size: 21px }
 .brand b { font-size: 38px; line-height: .96; padding-right: 28px; margin-right: 28px; border-right: 1px solid #838a8d }
 nav { gap: clamp(20px, 2.4vw, 38px); font-size: 16px }
@@ -186,8 +195,8 @@ body:has(dialog[open]) { overflow: hidden }
 @media (max-width: 740px) {
   body { font-size: 16px }
   .bar { min-height: 56px }
-  .brand { font-size: 18px }
-  .brand b { font-size: 29px }
+  .brand { font-size: 17px }
+  .brand b { font-size: 29px; margin-right: 10px; padding-right: 10px }
   .hero, .profile, .cards, .award, .bio, .evidence { grid-template-columns: minmax(0,1fr); gap: 20px }
   .hero { padding: 16px 0 10px; gap: 14px }
   h1 { font-size: clamp(26px,8.15vw,49px) }
@@ -195,8 +204,8 @@ body:has(dialog[open]) { overflow: hidden }
   .distinction a:first-child, .distinction a:last-child { font-size: 14px }
   .distinction strong { display: inline; font: bold 14px Arial,sans-serif }
   .distinction strong::after { content: " — " }
-  .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6px }
-  .filters button { min-height: 42px; font-size: clamp(12px,3.54vw,16px); border-bottom-width: 3px }
+  .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 6px }
+  .filters button { min-height: 48px; font-size: clamp(14px,3.54vw,16px); white-space: normal; overflow-wrap: anywhere; border-bottom-width: 3px }
   #featured { grid-template-columns: minmax(0,1fr); grid-template-areas: "info" "image" "actions" "controls"; grid-template-rows: auto; margin: 10px -2.5% 0; padding: 15px; gap: 13px }
   .summary h2 { font-size: 34px; margin: 0 0 8px }
   .summary p { max-width: none; margin-bottom: 8px; line-height: 1.3 }
@@ -209,8 +218,8 @@ body:has(dialog[open]) { overflow: hidden }
   .arrows button[aria-label="Следующий проект"] { order: 2 }
   .arrows .counter { display: block; font-size: 15px }
   .profile { margin: 36px 0 }
-  .heading { align-items: start }
-  .heading button { font-size: 14px; margin-top: 7px }
+  .heading { align-items: start; flex-wrap: wrap }
+  .heading button { font-size: 14px; min-height: 40px }
   .heading h2 { font-size: 25px }
   .cards { gap: 34px }
   .profile h2, .profile h3, h3 { font-size: 24px }
@@ -222,6 +231,16 @@ body:has(dialog[open]) { overflow: hidden }
   .metrics b { font-size: 18px }
   #batch-form { grid-template-columns: repeat(2,minmax(0,1fr)) }
   #batch-result, .pager { font-size: 13px }
-  .links { gap: 10px 16px }
   dialog { padding: 9px }
+  .links { gap: 0 16px }
+  .links > *, .cta a { display:inline-flex; align-items:center; min-height:44px }
+  .award a + a { margin-left: 0 }
+  #projects { scroll-margin-top: 8px }
+  .locale { margin-left: auto; margin-right: 0 }
+  .profile a, .bio a { display: inline-flex; align-items: center; min-height: 44px }
+  .evidence, .bio, .award { overflow-wrap: anywhere }
+  #batch-form input { width: 100%; min-width: 0 }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important }
 }

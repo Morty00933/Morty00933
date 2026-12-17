@@ -26,15 +26,28 @@
           <label>Горизонт, дн.<input name="days" type="number" min="7" max="120" required value="28"></label>
           <label>Камеры<input name="rooms" type="number" min="2" max="4" required value="3"></label>
           <label>Переналадка, дн.<input name="setup" type="number" min="0" max="3" required value="1"></label>
-          <button type="button" id="more" aria-controls="rules" aria-expanded="false">Заказы и ремонт</button>
+          <button type="button" id="more" aria-controls="rules" aria-expanded="false">Заказы, ресурсы и ремонт</button>
           <button class="solid">Пересчитать</button>
         </div>
         <div id="rules" hidden>
           <p>Потребность задана на каждую полную неделю. Отгрузка в конце седьмого дня. Для продукта Б подходят камеры 1 и 2. Приоритет 1 — высший.</p>
           <div class="scroll"><table>
-            <thead><tr><th>Товар</th><th>Нужно, уп.</th><th>Запас, уп.</th><th>Партия, уп.</th><th>Цикл, дн.</th><th>Приоритет</th></tr></thead>
+            <thead><tr><th>Товар</th><th>Нужно, уп.</th><th>Запас, уп.</th><th>Партия, уп.</th><th>Цикл, дн.</th><th>Приоритет</th><th>кг на партию</th></tr></thead>
             <tbody id="products"></tbody>
           </table></div>
+          <div class="line between"><h3>Доступно на день</h3></div>
+          <div class="line">
+            <label>Бригад<input name="crews" type="number" min="0" max="4" required value="4"></label>
+            <label>Загрузочных постов<input name="starts" type="number" min="0" max="4" required value="4"></label>
+            <label>Свежего сырья, кг<input name="material" type="number" min="0" max="40000" required value="240"></label>
+          </div>
+          <p class="caption">Бригада занята весь цикл и переналадку. Один пост запускает одну партию в день. Сырьё поступает ежедневно и списывается при старте. Остатки сырья на завтра не переходят.</p>
+          <div class="line between"><h3>Условные затраты</h3></div>
+          <div class="line">
+            <label>Цикл, ₽ за камеродень<input name="runRate" type="number" min="0" max="99999" required value="1500"></label>
+            <label>Наладка, ₽ за камеродень<input name="setupRate" type="number" min="0" max="99999" required value="2000"></label>
+            <label>Дефицит, ₽ за упаковку<input name="lostRate" type="number" min="0" max="99999" required value="100"></label>
+          </div>
           <div class="line between"><h3>Ремонт</h3><button type="button" id="add-repair">+ Добавить</button></div>
           <div id="repairs"></div>
           <button class="solid">Применить условия</button>
@@ -46,10 +59,12 @@
         <div class="line policies" aria-label="Сценарий" role="group">
           <button data-mode="priority">По приоритету</button>
           <button data-mode="short">Короткие первыми</button>
+          <button data-mode="cost">По затратам</button>
           <button data-mode="manual">Мой план</button>
         </div>
       </div>
       <div id="metrics" aria-live="polite"></div>
+      <p class="caption" id="resource-summary"></p>
       <div class="line between">
         <div id="period" class="line">
           <button id="prev" aria-label="Назад на неделю">←</button>
@@ -78,9 +93,17 @@
       </div>
       <div class="line between"><h3>Сравнение сценариев</h3><button id="copy">Взять за основу</button></div>
       <div class="scroll"><table>
-        <thead><tr><th>Сценарий</th><th>Партий</th><th>Выпуск, уп.</th><th>Наладка, дн.</th><th>Дефицит, уп.</th></tr></thead>
+        <thead><tr><th>Сценарий</th><th>Партий</th><th>Выпуск, уп.</th><th>Наладка, дн.</th><th>Дефицит, уп.</th><th>Затраты, ₽</th></tr></thead>
         <tbody id="comparison"></tbody>
       </table></div>
+      <p class="caption" id="cost-summary"></p>
+      <details>
+        <summary>Загрузка ресурсов по дням</summary>
+        <div class="scroll ledger"><table>
+          <thead><tr><th>Дата</th><th>Бригады</th><th>Посты</th><th>Сырьё, кг</th></tr></thead>
+          <tbody id="usage"></tbody>
+        </table></div>
+      </details>
       <div class="line between"><h3>Заказы и выпуск</h3><button id="download">Скачать CSV ↓</button></div>
       <p id="actuals"></p>
       <div class="scroll ledger"><table>
@@ -101,6 +124,7 @@
       </details>
       <details>
         <summary>Как устроен расчёт</summary>
+        <p>Режим «По затратам» выбирает дешевейший из двух основных планов и перестановок очереди товаров внутри каждой даты. При равной сумме выбирается меньший дефицит. Сроки и лимиты обязательны. Сравнение учитывает только указанные ставки за цикл, наладку и недопоставку. Низкий штраф за дефицит может ухудшить обслуживание.</p>
         <p>Для каждого срока вычитаю доступный запас и округляю потребность вверх до целых партий. Сначала размещаю заказы с ближайшей отгрузкой. Внутри даты сравниваю два правила очереди. Первое учитывает приоритет, второе ставит вперёд короткие циклы. Обе эвристики ищут самое раннее завершение в конце очереди камеры. Оптимальность не гарантируется.</p>
         <p>Непрерывный цикл занимает одну камеру. При смене товара перед запуском требуется переналадка. Камеры работают каждый календарный день, кроме ремонта. Загрузка включает выпуск и наладку. Дефицит считаю в день отгрузки, остатки переходят дальше. Факт доступен в ручном плане и не меняет прогнозный баланс.</p>
         <p>Правки и факт сохраняются в копии «Мой план». Чтобы начать с другого сценария, выбери его и нажми «Взять за основу». При пересчёте условий ручные правки и отметки факта сбрасываются после подтверждения.</p>
@@ -141,7 +165,7 @@
   </main>
   <script src="schedules.js?v=1"></script>
   <script src="planning.js?v=1"></script>
-  <script src="production-engine.js?v=1"></script>
-  <script src="production-ui.js?v=1"></script>
+  <script src="production-engine.js?v=2"></script>
+  <script src="production-ui.js?v=2"></script>
 </body>
 </html>

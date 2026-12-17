@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Speech-to-Text · Как найти реплику в записи — Альберт Сальманов</title>
+  <meta name="description" content="После расшифровки встречи удобно перейти из текста к нужной секунде записи. Для этого сохраняю временные границы фрагмента на всём пути от распознавания до субтитров.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Speech-to-Text · Как найти реплику в записи">
+  <meta property="og:description" content="После расшифровки встречи удобно перейти из текста к нужной секунде записи. Для этого сохраняю временные границы фрагмента на всём пути от распознавания до субтитров.">
+  <meta property="og:url" content="https://morty00933.github.io/Morty00933/cases/speech.html">
+  <link rel="canonical" href="https://morty00933.github.io/Morty00933/cases/speech.html">
+  <link rel="alternate" hreflang="ru" href="https://morty00933.github.io/Morty00933/cases/speech.html">
+  <link rel="alternate" hreflang="en" href="https://morty00933.github.io/Morty00933/cases/speech-en.html">
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../style.css?v=10">
+  <link rel="stylesheet" href="../stories.css">
+</head>
+<body class="study">
+  <a class="skip" href="#story">Перейти к разбору</a>
+  <header class="bar wrap">
+    <a class="brand" href="../"><b aria-hidden="true">AS</b>Альберт Сальманов</a>
+    <a class="locale" href="speech-en.html" hreflang="en" lang="en">EN</a>
+    <a class="back" href="../#speech">← Портфолио</a>
+  </header>
+  <main class="wrap" id="story">
+    <div class="opening">
+      <div>
+        <div class="eyebrow">06 / 07 · Speech-to-Text</div>
+        <h1>Как найти реплику в записи</h1>
+        <p>После расшифровки встречи удобно перейти из текста к нужной секунде записи. Для этого сохраняю временные границы фрагмента на всём пути от распознавания до субтитров.</p>
+        <div class="cta"><a class="btn" href="../speech-demo/">Открыть демо ↗</a><a href="https://github.com/Morty00933/speech-to-text">Код ↗</a></div>
+      </div>
+      <figure>
+        <img src="../speech.svg" alt="Speech-to-Text">
+        <figcaption>Учебный пример</figcaption>
+      </figure>
+    </div>
+    <section aria-labelledby="flow-title">
+      <h2 id="flow-title">Путь данных · Локальная версия</h2>
+      <ol class="flow">
+        <li><span aria-hidden="true">01</span><strong>Запись</strong>Загрузка через Nginx и API</li>
+        <li><span aria-hidden="true">02</span><strong>Задание</strong>Celery запускает обработку, Redis передаёт прогресс</li>
+        <li><span aria-hidden="true">03</span><strong>Обработка</strong>Распознавание, при необходимости разделение голосов</li>
+        <li><span aria-hidden="true">04</span><strong>Студия</strong>Поиск, переход к фрагменту и экспорт</li>
+      </ol>
+    </section>
+    <section class="decision"><h2>Почему расшифровка идёт в фоне</h2><p>После отправки записи браузер узнаёт состояние задания по номеру. За результатом обращается отдельно. При наличии только текста доступны поиск и копирование. Для синхронизации с аудио нужны временные отметки.</p></section>
+    <section class="decision"><h2>Округление на границе минуты</h2><p>59,9998 секунды округляются до 60 000 миллисекунд. В SRT это 00:01:00,000. В WebVTT разделитель меняется на точку. Проверяю также перенос на следующий час.</p></section>
+    <section class="decision"><h2>Что измеряет пример</h2><p>Готовая расшифровка позволяет проверить интерфейс. Для измерения качества распознавания нужна ручная эталонная расшифровка. Модель браузера загружается отдельно от примера.</p></section>
+    <section class="decision trial"><h2>Как проверить</h2><div><p>Найди слово maintenance в учебном разговоре. Нажми на реплику и сравни начало фрагмента со временем в выгруженном SRT.</p>
+      <div class="links"><a href="../speech-demo/">Открыть демо ↗</a><a href="https://github.com/Morty00933/speech-to-text/blob/main/tests/unit/test_postprocessor.py">Тесты ↗</a></div>
+    </div></section>
+  </main>
+  <footer><div class="wrap"><a href="fraud.html">Следующий проект · Kafka Fraud Detection →</a></div></footer>
+</body>
+</html>

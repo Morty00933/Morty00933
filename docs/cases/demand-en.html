@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demand Lab · What happens if a promotion is cancelled? — Albert Salmanov</title>
+  <meta name="description" content="I keep historical orders fixed and remove only future promotions. This isolates the forecast’s response to the calendar.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Demand Lab · What happens if a promotion is cancelled?">
+  <meta property="og:description" content="I keep historical orders fixed and remove only future promotions. This isolates the forecast’s response to the calendar.">
+  <meta property="og:url" content="https://morty00933.github.io/Morty00933/cases/demand-en.html">
+  <meta property="og:image" content="https://morty00933.github.io/Morty00933/demand-models.png">
+  <meta property="og:image:alt" content="Demand Lab">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://morty00933.github.io/Morty00933/cases/demand-en.html">
+  <link rel="alternate" hreflang="ru" href="https://morty00933.github.io/Morty00933/cases/demand.html">
+  <link rel="alternate" hreflang="en" href="https://morty00933.github.io/Morty00933/cases/demand-en.html">
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../style.css?v=10">
+  <link rel="stylesheet" href="../stories.css">
+</head>
+<body class="study">
+  <a class="skip" href="#story">Skip to content</a>
+  <header class="bar wrap">
+    <a class="brand" href="../en.html"><b aria-hidden="true">AS</b>Albert Salmanov</a>
+    <a class="locale" href="demand.html" hreflang="ru" lang="ru">RU</a>
+    <a class="back" href="../en.html#demand">← Portfolio</a>
+  </header>
+  <main class="wrap" id="story">
+    <div class="opening">
+      <div>
+        <div class="eyebrow">05 / 07 · Demand Lab</div>
+        <h1>What happens if a promotion is cancelled?</h1>
+        <p>I keep historical orders fixed and remove only future promotions. This isolates the forecast’s response to the calendar.</p>
+        <div class="cta"><a class="btn" href="https://morty00933.github.io/demand-lab/#models">Open demo ↗</a><a href="https://github.com/Morty00933/demand-lab">Source ↗</a></div>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="../demand-models.png" aria-label="Demand Lab · 24-second walkthrough" src="../demand-tour.mp4"></video>
+        <figcaption>24-second walkthrough · Demo interface in Russian</figcaption>
+      </figure>
+    </div>
+    <section aria-labelledby="flow-title">
+      <h2 id="flow-title">Data flow</h2>
+      <ol class="flow">
+        <li><span aria-hidden="true">01</span><strong>History</strong>Three synthetic products and their campaigns</li>
+        <li><span aria-hidden="true">02</span><strong>Cutoff</strong>Four successive 14-day windows</li>
+        <li><span aria-hidden="true">03</span><strong>Methods</strong>LightGBM, smoothing, repetition and mean</li>
+        <li><span aria-hidden="true">04</span><strong>Review</strong>Daily errors and a no-promotion scenario</li>
+      </ol>
+    </section>
+    <section class="decision"><h2>A fair weekly baseline</h2><p>At each cutoff I repeat the last seven observed days twice. Week two must never use actual orders from week one. A second baseline uses each weekday’s mean over four weeks.</p></section>
+    <section class="decision"><h2>Guarding against leakage</h2><p>A regression test changes orders after the cutoff. Every prediction must remain unchanged. The only future inputs are known dates and scheduled campaigns.</p></section>
+    <section class="decision"><h2>Interpreting the difference</h2><p>Clearing future campaign flags in LightGBM measures sensitivity to the feature. Causal uplift would require additional evidence.</p></section>
+    <section class="decision trial"><h2>Try it</h2><div><p>Find the day with the largest error, check the promotion calendar and compare the same date without the campaign.</p>
+      <div class="links"><a href="https://morty00933.github.io/demand-lab/#models">Open demo ↗</a><a href="https://github.com/Morty00933/demand-lab/blob/main/tests/test_lab.py">Tests ↗</a></div>
+    </div></section>
+  </main>
+  <footer><div class="wrap"><a href="speech-en.html">Next project · Speech-to-Text →</a></div></footer>
+</body>
+</html>

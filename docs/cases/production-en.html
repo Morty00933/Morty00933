@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Production Planning · Scheduling batches across chambers — Albert Salmanov</title>
+  <meta name="description" content="A full week of available materials can conceal a shortage on dispatch day. I check inventory for each product at each daily deadline, with production rounded to whole batches.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Production Planning · Scheduling batches across chambers">
+  <meta property="og:description" content="A full week of available materials can conceal a shortage on dispatch day. I check inventory for each product at each daily deadline, with production rounded to whole batches.">
+  <meta property="og:url" content="https://morty00933.github.io/Morty00933/cases/production-en.html">
+  <link rel="canonical" href="https://morty00933.github.io/Morty00933/cases/production-en.html">
+  <link rel="alternate" hreflang="ru" href="https://morty00933.github.io/Morty00933/cases/production.html">
+  <link rel="alternate" hreflang="en" href="https://morty00933.github.io/Morty00933/cases/production-en.html">
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../style.css?v=10">
+  <link rel="stylesheet" href="../stories.css">
+</head>
+<body class="study">
+  <a class="skip" href="#story">Skip to content</a>
+  <header class="bar wrap">
+    <a class="brand" href="../en.html"><b aria-hidden="true">AS</b>Albert Salmanov</a>
+    <a class="locale" href="production.html" hreflang="ru" lang="ru">RU</a>
+    <a class="back" href="../en.html#production">← Portfolio</a>
+  </header>
+  <main class="wrap" id="story">
+    <div class="opening">
+      <div>
+        <div class="eyebrow">02 / 07 · Production Planning</div>
+        <h1>Scheduling batches across chambers</h1>
+        <p>A full week of available materials can conceal a shortage on dispatch day. I check inventory for each product at each daily deadline, with production rounded to whole batches.</p>
+        <div class="cta"><a class="btn" href="../production-planning.html">Open demo ↗</a><a href="https://github.com/Morty00933/Morty00933">Source ↗</a></div>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="../gantt.svg" aria-label="Production Planning · 24-second walkthrough" src="../production-tour.mp4"></video>
+        <figcaption>24-second walkthrough · Demo interface in Russian</figcaption>
+      </figure>
+    </div>
+    <section aria-labelledby="flow-title">
+      <h2 id="flow-title">Data flow</h2>
+      <ol class="flow">
+        <li><span aria-hidden="true">01</span><strong>Demand</strong>Orders, opening stock and batch size</li>
+        <li><span aria-hidden="true">02</span><strong>Resources</strong>Chambers, crews, loading stations and materials</li>
+        <li><span aria-hidden="true">03</span><strong>Schedule</strong>Cycles, repairs, changeovers and due dates</li>
+        <li><span aria-hidden="true">04</span><strong>Outcome</strong>Gantt chart, daily shortfall and costs</li>
+      </ol>
+    </section>
+    <section class="decision"><h2>Why sequence matters</h2><p>Monday needs 27 packs, Tuesday another five. Opening stock is ten and batches contain twelve. Two batches leave 10 + 24 − 27 = 7 packs on Monday. Tuesday needs no production and closes with two.</p></section>
+    <section class="decision"><h2>Comparing costs</h2><p>I add chamber use, changeovers and a penalty for shortages. I compare feasible sequences over 7–120 days. This heuristic offers no proof of global optimality. A separate five-day case uses OR-Tools CP-SAT across 396 scenarios.</p></section>
+    <section class="decision"><h2>Actual production</h2><p>An empty quantity leaves the batch unreported. Zero confirms that nothing was produced. Recording 93 against a plan of 120 gives a variance of −27.</p></section>
+    <section class="decision trial"><h2>Try it</h2><div><p>Load the sample CSV. A one-day cycle leaves two packs. Increase it to two days and find the first missed dispatch.</p>
+      <div class="links"><a href="../production-planning.html">Open demo ↗</a><a href="https://github.com/Morty00933/Morty00933/blob/main/planning/production.test.cjs">Tests ↗</a></div>
+    </div></section>
+  </main>
+  <footer><div class="wrap"><a href="rag-en.html">Next project · RAG Chatbot →</a></div></footer>
+</body>
+</html>

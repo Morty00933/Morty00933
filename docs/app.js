@@ -59,12 +59,12 @@ const featured = document.querySelector("#featured");
 const screenButton = featured.querySelector(".screen");
 const blurbs = {
   forecast: "Правки плана по дням. Проверка версий доступна в локальном редакторе.",
-  rag: "Задайте вопрос и откройте цитату из документа. В демо работает поиск по словам, в локальной версии доступны Qdrant и языковая модель.",
+  rag: "Задайте вопрос и проверьте цитату в документе. На компьютере с поддержкой модели можно дополнительно запустить генерацию в браузере.",
   ppe: "Проверка видео с камер. Несколько кадров одного нарушения объединяются в эпизод.",
   demand: "Четыре модели прогноза заказов. Разбор ошибок по дням, календарь акций и недельный профиль.",
   supply: "Расчёт заказа с учётом остатков, ожидаемых поставок и размера упаковки.",
   production: "Сравните приоритет заказов и коротких партий, перенесите выпуск на графике и проверьте дефицит. Горизонт до 120 дней.",
-  speech: "Найдите фразу в расшифровке, прослушайте нужный фрагмент и выгрузите субтитры.",
+  speech: "Попробуйте распознать запись в браузере или откройте готовый пример. Нажмите на реплику и выгрузите субтитры.",
   support: "Карточка обращения с черновиком ответа для оператора.",
   fraud: "Измените порог Isolation Forest и проверьте, какие из 120 учебных транзакций попадут на проверку.",
   churn: "Оценка риска оттока клиентов и выбор порога для работы с группой риска.",
@@ -75,10 +75,6 @@ function feature(index) {
   const item = selection[position];
   const id = item.id;
   const key = document.querySelector('[data-filter][aria-pressed="true"]').dataset.filter;
-  const example = {
-    forecast: key === "planning" ? "batches" : key === "data" || key === "all" ? "accuracy" : "versions",
-    production: key === "planning" ? "schedule" : "batches", rag: "indexing", ppe: "episodes",
-  }[id];
   const number = (n) => String(n).padStart(2, "0");
   all(".counter").forEach((el) => { el.textContent = number(position + 1) + " / " + number(selection.length); });
   featured.querySelector("h2").textContent = item.querySelector("h3").textContent;
@@ -98,10 +94,11 @@ function feature(index) {
   watch.onclick = tour ? () => watchTour(tour) : null;
   const [main, more] = all("#featured .cta a");
   const [first, second] = item.querySelectorAll(".links a");
+  const study = item.querySelector('a[href^="cases/"]');
   main.href = first.href;
   main.textContent = first.textContent.trim() + " ↗";
-  more.href = example ? "#" + example : second.href;
-  more.textContent = example ? "Разбор проекта" : second.textContent.trim() + " ↗";
+  more.href = (study || second).href;
+  more.textContent = study ? "Архитектура" : second.textContent.trim() + " ↗";
   featured.hidden = false;
 }
 const [backward, forward] = all(".arrows button");
@@ -151,13 +148,14 @@ function filter(button) {
   intro.textContent = role.intro;
   document.title = "Альберт Сальманов — " + role.title;
   forecast.textContent = role.description;
-  const annual = key === "data" || key === "all";
+  const { annual, href, label } = portfolioRoute(key);
+  document.querySelector("#language").href = "en.html?role=" + key + "#projects";
   document.querySelector("#models").hidden = !annual;
   document.querySelector("#forecast .stack").textContent = annual
     ? "CatBoost · LightGBM · Ridge · Календарные модели" : "Python · FastAPI · React · TypeScript";
-  all("#forecast a").forEach((a) => {
-    if (a.hostname === "morty00933.github.io") a.hash = annual ? "lab" : "plan";
-  });
+  const link = document.querySelector("#forecast .links a");
+  link.href = document.querySelector("#forecast .shot").href = href;
+  link.textContent = label;
   const image = document.querySelector("#forecast img");
   image.src = annual ? "annual.png" : "forecaster.png";
   image.alt = annual ? "Годовое сравнение прогнозов" : "График заказов и план по дням в Forecaster";
@@ -337,7 +335,8 @@ for (const project of all(".cards article")) {
     };
   } else {
     const button = document.createElement("button");
-    button.textContent = images.length > 1 ? "Экраны · " + images.length : "Скриншот";
+    button.textContent = images.length > 1 ? "Экраны · " + images.length : img.src.endsWith(".svg") ? "Схема" : "Скриншот";
+    button.setAttribute("aria-label", button.textContent + " · " + name);
     button.setAttribute("aria-haspopup", "dialog");
     button.dataset.gallery = project.id;
     button.onclick = openGallery;

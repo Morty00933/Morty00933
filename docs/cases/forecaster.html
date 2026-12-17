@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forecaster · Как выбрать прогноз заказов на год — Альберт Сальманов</title>
+  <meta name="description" content="Для 762 учебных товаров я сравнил 33 математических варианта и 6 вариантов ML. Вопрос для планировщика простой. Сколько объёма он потеряет, если возьмёт самый точный прогноз?">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Forecaster · Как выбрать прогноз заказов на год">
+  <meta property="og:description" content="Для 762 учебных товаров я сравнил 33 математических варианта и 6 вариантов ML. Вопрос для планировщика простой. Сколько объёма он потеряет, если возьмёт самый точный прогноз?">
+  <meta property="og:url" content="https://morty00933.github.io/Morty00933/cases/forecaster.html">
+  <meta property="og:image" content="https://morty00933.github.io/Morty00933/annual.png">
+  <meta property="og:image:alt" content="Forecaster">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://morty00933.github.io/Morty00933/cases/forecaster.html">
+  <link rel="alternate" hreflang="ru" href="https://morty00933.github.io/Morty00933/cases/forecaster.html">
+  <link rel="alternate" hreflang="en" href="https://morty00933.github.io/Morty00933/cases/forecaster-en.html">
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../style.css?v=10">
+  <link rel="stylesheet" href="../stories.css">
+</head>
+<body class="study">
+  <a class="skip" href="#story">Перейти к разбору</a>
+  <header class="bar wrap">
+    <a class="brand" href="../"><b aria-hidden="true">AS</b>Альберт Сальманов</a>
+    <a class="locale" href="forecaster-en.html" hreflang="en" lang="en">EN</a>
+    <a class="back" href="../#forecast">← Портфолио</a>
+  </header>
+  <main class="wrap" id="story">
+    <div class="opening">
+      <div>
+        <div class="eyebrow">01 / 07 · Forecaster</div>
+        <h1>Как выбрать прогноз заказов на год</h1>
+        <p>Для 762 учебных товаров я сравнил 33 математических варианта и 6 вариантов ML. Вопрос для планировщика простой. Сколько объёма он потеряет, если возьмёт самый точный прогноз?</p>
+        <div class="cta"><a class="btn" href="https://morty00933.github.io/forecaster/#lab">Открыть демо ↗</a><a href="https://github.com/Morty00933/forecaster">Код ↗</a></div>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="../annual.png" aria-label="Forecaster · Видеообзор за 24 секунды" src="../tour.mp4?v=7"></video>
+        <figcaption>Видеообзор за 24 секунды · Учебный пример</figcaption>
+      </figure>
+    </div>
+    <section aria-labelledby="flow-title">
+      <h2 id="flow-title">Путь данных</h2>
+      <ol class="flow">
+        <li><span aria-hidden="true">01</span><strong>История</strong>104 недели до среза, события и группы товаров</li>
+        <li><span aria-hidden="true">02</span><strong>Расчёт</strong>Календарные модели, CatBoost, LightGBM и Ridge</li>
+        <li><span aria-hidden="true">03</span><strong>Проверка</strong>39 624 пары «товар и неделя» на каждый вариант</li>
+        <li><span aria-hidden="true">04</span><strong>Решение</strong>Сравнение с прошлым годом и проверка смещения</li>
+      </ol>
+    </section>
+    <section class="decision"><h2>Почему выбрал ансамбль</h2><p>Календарная модель с событиями дала FA 92,01%, но занизила заказы на 6,51%. Это 651 упаковка на каждые 10 000. Я ограничил допустимое отклонение пятью процентами. Смесь 95% LightGBM и 5% повтора прошлого года дала FA 91,18% и смещение −0,89%.</p></section>
+    <section class="decision"><h2>Что потерял на пиках</h2><p>Ошибка на пиках выросла с 12,44% до 21,40%. За пик принял каждую неделю максимального заказа конкретного товара. Для планирования загрузки модель стоит отдельно проверить на новых сезонных пиках. Выбор на этих же данных остаётся экспериментом.</p></section>
+    <section class="decision"><h2>Как сохраняю ручную правку</h2><p>В отдельном локальном редакторе React отправляет версию плана. FastAPI сверяет её внутри транзакции SQLite. Если коллега успел изменить план, ответ 409 сохраняет возможность сравнить собственный черновик с новым значением.</p></section>
+    <section class="decision"><h2>Из чего сложилась цифра</h2><p>Для круассана с миндалём на неделю с 30 декабря 2024 года LightGBM даёт 52,3 упаковки. Вклад 15 признаков добавляет 2,3 упаковки к базовому уровню 50. В расчёте проверяю совпадение суммы SHAP с прогнозом до округления. Перенос акции исследую отдельно на календарной модели.</p></section>
+    <section class="decision trial"><h2>Как проверить</h2><div><p>Открой историю заказов и автоподбор по SKU. Выбери первые 26 недель для подбора. Оценка охватит оставшиеся 26 недель. Затем в разделе «Эксперименты» сравни годовой план с пересчётом каждые 13 недель.</p>
+      <div class="links"><a href="https://morty00933.github.io/forecaster/#lab">Открыть демо ↗</a><a href="https://github.com/Morty00933/forecaster/blob/main/review/test_api.py">Тесты ↗</a></div>
+    </div></section>
+  </main>
+  <footer><div class="wrap"><a href="production.html">Следующий проект · Production Planning →</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demand Lab · Что меняется при отмене акции — Альберт Сальманов</title>
+  <meta name="description" content="Чтобы отделить влияние календаря на прогноз от ошибки модели, я повторяю расчёт с теми же историческими заказами и отключаю только будущие акции.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Demand Lab · Что меняется при отмене акции">
+  <meta property="og:description" content="Чтобы отделить влияние календаря на прогноз от ошибки модели, я повторяю расчёт с теми же историческими заказами и отключаю только будущие акции.">
+  <meta property="og:url" content="https://morty00933.github.io/Morty00933/cases/demand.html">
+  <meta property="og:image" content="https://morty00933.github.io/Morty00933/demand-models.png">
+  <meta property="og:image:alt" content="Demand Lab">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://morty00933.github.io/Morty00933/cases/demand.html">
+  <link rel="alternate" hreflang="ru" href="https://morty00933.github.io/Morty00933/cases/demand.html">
+  <link rel="alternate" hreflang="en" href="https://morty00933.github.io/Morty00933/cases/demand-en.html">
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../style.css?v=10">
+  <link rel="stylesheet" href="../stories.css">
+</head>
+<body class="study">
+  <a class="skip" href="#story">Перейти к разбору</a>
+  <header class="bar wrap">
+    <a class="brand" href="../"><b aria-hidden="true">AS</b>Альберт Сальманов</a>
+    <a class="locale" href="demand-en.html" hreflang="en" lang="en">EN</a>
+    <a class="back" href="../#demand">← Портфолио</a>
+  </header>
+  <main class="wrap" id="story">
+    <div class="opening">
+      <div>
+        <div class="eyebrow">05 / 07 · Demand Lab</div>
+        <h1>Что меняется при отмене акции</h1>
+        <p>Чтобы отделить влияние календаря на прогноз от ошибки модели, я повторяю расчёт с теми же историческими заказами и отключаю только будущие акции.</p>
+        <div class="cta"><a class="btn" href="https://morty00933.github.io/demand-lab/#models">Открыть демо ↗</a><a href="https://github.com/Morty00933/demand-lab">Код ↗</a></div>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="../demand-models.png" aria-label="Demand Lab · Видеообзор за 24 секунды" src="../demand-tour.mp4"></video>
+        <figcaption>Видеообзор за 24 секунды · Учебный пример</figcaption>
+      </figure>
+    </div>
+    <section aria-labelledby="flow-title">
+      <h2 id="flow-title">Путь данных</h2>
+      <ol class="flow">
+        <li><span aria-hidden="true">01</span><strong>История</strong>Три синтетических товара с календарём акций</li>
+        <li><span aria-hidden="true">02</span><strong>Срез</strong>Четыре периода по 14 дней в порядке времени</li>
+        <li><span aria-hidden="true">03</span><strong>Модели</strong>LightGBM, сглаживание, повтор и среднее</li>
+        <li><span aria-hidden="true">04</span><strong>Проверка</strong>Ошибки по дням и сценарий без акций</li>
+      </ol>
+    </section>
+    <section class="decision"><h2>Честное сравнение с прошлой неделей</h2><p>Для каждой даты среза беру последние семь известных заказов. Повторяю их дважды. При расчёте второй недели нельзя подставить реальный спрос из первой. Для второй базы усредняю заказы для каждого дня недели по четырём неделям.</p></section>
+    <section class="decision"><h2>Проверка будущего факта</h2><p>В тесте меняю заказы после среза. Прогнозы должны остаться прежними. Из будущего разрешаю использовать только известный план акций и даты.</p></section>
+    <section class="decision"><h2>Как читать разницу</h2><p>Убираю будущие акции из календаря LightGBM. Разница показывает чувствительность прогноза к этому признаку. Оценивать реальный прирост от акции по такому сценарию нельзя.</p></section>
+    <section class="decision trial"><h2>Как проверить</h2><div><p>Открой разбор дня с самой большой ошибкой. Проверь календарь и сравни этот же день со сценарием без акции.</p>
+      <div class="links"><a href="https://morty00933.github.io/demand-lab/#models">Открыть демо ↗</a><a href="https://github.com/Morty00933/demand-lab/blob/main/tests/test_lab.py">Тесты ↗</a></div>
+    </div></section>
+  </main>
+  <footer><div class="wrap"><a href="speech.html">Следующий проект · Speech-to-Text →</a></div></footer>
+</body>
+</html>

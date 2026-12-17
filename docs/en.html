@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Albert Salmanov — Python engineering and demand planning</title>
+  <meta name="description" content="Python backend, React interfaces, demand forecasts and production planning. Interactive demos, code and engineering case studies by Albert Salmanov.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Albert Salmanov — Python engineering and demand planning">
+  <meta property="og:description" content="Explore production schedules, compare 52-week forecasts and trace a generated answer to its sources.">
+  <meta property="og:url" content="https://morty00933.github.io/Morty00933/en.html">
+  <meta property="og:image" content="https://morty00933.github.io/Morty00933/annual.png">
+  <meta property="og:image:alt" content="Annual model comparison in Forecaster">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://morty00933.github.io/Morty00933/en.html">
+  <link rel="alternate" hreflang="ru" href="https://morty00933.github.io/Morty00933/">
+  <link rel="alternate" hreflang="en" href="https://morty00933.github.io/Morty00933/en.html">
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" href="oswald.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="stories.css">
+</head>
+<body class="international">
+  <a class="skip" href="#projects">Skip to projects</a>
+  <header id="home">
+    <div class="wrap bar">
+      <a class="brand" href="#home"><b aria-hidden="true">AS</b>Albert Salmanov</a>
+      <a class="locale" id="language" href="./" lang="ru" hreflang="ru" aria-label="На русском">RU</a>
+      <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+        <svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M1 4h24M1 11h24M1 18h24"/>
+        </svg>
+      </button>
+      <nav id="nav" aria-label="Navigation">
+        <a href="#projects">Projects</a><a href="#results">Results</a>
+        <a href="#experience">Experience</a><a href="https://github.com/Morty00933">GitHub ↗</a>
+        <a class="btn" href="#contact">Contact ↓</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="wrap hero">
+      <div class="intro">
+        <h1>Software engineering<br><span>and demand planning</span></h1>
+        <p id="intro">I build Python services and React applications that help planners estimate orders, review exceptions and schedule production.</p>
+      </div>
+      <div class="distinction">
+        <a href="#kaggle"><strong>Kaggle · Silver</strong><span>60th of 3,462 teams</span></a>
+        <a id="resume" href="Albert-Salmanov.pdf" download>Résumé in Russian ↓</a>
+      </div>
+    </div>
+    <section id="projects" class="wrap" tabindex="-1" aria-label="Portfolio by role">
+      <div class="filters" role="group" aria-label="Choose a role">
+        <a href="?role=all#projects" data-role="all" aria-current="true">All work</a>
+        <a href="?role=backend#projects" data-role="backend">Python backend</a>
+        <a href="?role=fullstack#projects" data-role="fullstack">Full-stack</a>
+        <a href="?role=data#projects" data-role="data">Forecasting</a>
+        <a href="?role=planning#projects" data-role="planning">Planning systems</a>
+      </div>
+      <div class="profile">
+        <div><h2 id="focusTitle">Engineering decisions</h2>
+          <p id="focusText">For each case, follow the data from input to decision. Look for an edge case, a trade-off and a test that protects the result.</p></div>
+        <div><h3>Using the demos</h3>
+          <p>My examples use synthetic data. The case studies are in English. Most interactive interfaces and video walkthroughs are in Russian.</p></div>
+      </div>
+      <div class="heading"><h2>Projects <span id="count" aria-live="polite">10</span></h2></div>
+      <div class="cards">
+        <article id="forecast" data-group="backend fullstack data planning">
+          <a class="shot" href="https://morty00933.github.io/forecaster/#lab"><img loading="lazy" src="annual.png" alt="Forecaster demo"></a>
+          <h3>Forecaster</h3>
+          <div class="stack">CatBoost · LightGBM · Ridge · Python</div>
+          <p>Compare 39 order forecasts over 52 weeks for 762 synthetic products. Inspect weekly SHAP contributions for CatBoost and LightGBM, then shift a promotion and compare costs.</p>
+          <div class="links">
+            <a href="https://morty00933.github.io/forecaster/#lab">Compare models</a>
+            <a href="cases/forecaster-en.html">Architecture</a>
+            <a href="https://github.com/Morty00933/forecaster" aria-label="Forecaster on GitHub">Code ↗</a>
+          </div>
+        </article>
+        <article id="rag" data-group="backend fullstack">
+          <a class="shot" href="rag-demo/"><img loading="lazy" src="rag-demo/preview.png" alt="RAG Chatbot demo"></a>
+          <h3>RAG Chatbot</h3>
+          <div class="stack">FastAPI · Celery · Redis · Qdrant</div>
+          <p>Ask questions and verify references in the original documents. The local service indexes files in background jobs and keeps the text separate from the vector store.</p>
+          <div class="links">
+            <a href="rag-demo/">Search documents</a>
+            <a href="cases/rag-en.html">Architecture</a>
+            <a href="https://github.com/Morty00933/rag_chatbot_2" aria-label="RAG Chatbot on GitHub">Code ↗</a>
+          </div>
+        </article>
+        <article id="ppe" data-group="fullstack">
+          <a class="shot" href="https://morty00933.github.io/ppe-review/#archive"><img loading="lazy" src="ppe.png" alt="PPE Review demo"></a>
+          <h3>PPE Review</h3>
+          <div class="stack">Python · JavaScript · Qwen3-VL</div>
+          <p>Mark a frame, review an event and export the operator log. In the local application, a vision model groups potential violations for human review.</p>
+          <div class="links">
+            <a href="https://morty00933.github.io/ppe-review/#archive">Review a recording</a>
+            <a href="https://morty00933.github.io/ppe-review/#compare">Compare models</a>
+            <a href="cases/ppe-en.html">Architecture</a>
+            <a href="https://github.com/Morty00933/ppe-review" aria-label="PPE Review on GitHub">Code ↗</a>
+          </div>
+        </article>
+        <article id="demand" data-group="data planning">
+          <a class="shot" href="https://morty00933.github.io/demand-lab/"><img loading="lazy" src="demand.png" alt="Demand Lab demo"></a>
+          <h3>Demand Lab</h3>
+          <div class="stack">Python · LightGBM · Time series</div>
+          <p>Compare four forecasts in consecutive two-week windows. Find the largest error and explore how LightGBM responds to a cancelled promotion.</p>
+          <div class="links">
+            <a href="https://morty00933.github.io/demand-lab/">Explore demand</a>
+            <a href="https://morty00933.github.io/demand-lab/#import">Forecast from Excel</a>
+            <a href="cases/demand-en.html">Architecture</a>
+            <a href="https://github.com/Morty00933/demand-lab" aria-label="Demand Lab on GitHub">Code ↗</a>
+          </div>
+        </article>
+        <article id="supply" data-group="planning data">
+          <a class="shot" href="https://morty00933.github.io/forecaster/#supply"><img loading="lazy" src="supply.png" alt="Replenishment demo"></a>
+          <h3>Replenishment</h3>
+          <div class="stack">Forecaster · Inventory simulation</div>
+          <p>Adjust lead time, expected receipts, safety stock and case size. Inspect the suggested order and projected shortage by delivery date.</p>
+          <div class="links">
+            <a href="https://morty00933.github.io/forecaster/#supply">Simulate an order</a>
+            <a href="https://github.com/Morty00933/forecaster" aria-label="Replenishment on GitHub">Code ↗</a>
+          </div>
+        </article>
+        <article id="production" data-group="planning">
+          <a class="shot" href="production-planning.html"><img loading="lazy" src="gantt.svg" alt="Production Planning demo"></a>
+          <h3>Production Planning</h3>
+          <div class="stack">Python · OR-Tools CP-SAT · JavaScript</div>
+          <p>Schedule batches over 7–120 days and compare cost, capacity and missed dispatches. A separate five-day example tests 396 scenarios against a CP-SAT solution.</p>
+          <div class="links">
+            <a href="production-planning.html">Open Gantt chart</a>
+            <a href="cases/production-en.html">Architecture</a>
+            <a href="https://github.com/Morty00933/Morty00933/blob/main/planning.md" aria-label="Production Planning on GitHub">Code ↗</a>
+          </div>
+        </article>
+        <article id="speech" data-group="backend">
+          <a class="shot" href="speech-demo/"><img loading="lazy" src="speech.svg" alt="Speech-to-Text demo"></a>
+          <h3>Speech-to-Text</h3>
+          <div class="stack">Python · Redis · Celery</div>
+          <p>Navigate between a recording and time-aligned transcript. Search for a phrase and export subtitles. The local stack also supports speaker separation.</p>
+          <div class="links">
+            <a href="speech-demo/">Open studio</a>
+            <a href="cases/speech-en.html">Architecture</a>
+            <a href="https://github.com/Morty00933/speech-to-text" aria-label="Speech-to-Text on GitHub">Code ↗</a>
+          </div>
+        </article>
+        <article id="support" data-group="backend fullstack">
+          <a class="shot" href="support-demo/"><img loading="lazy" src="ticket.svg" alt="LLM Support Agent demo"></a>
+          <h3>LLM Support Agent</h3>
+          <div class="stack">React · TypeScript · FastAPI</div>
+          <p>Open a customer ticket, inspect the conversation and review a suggested reply. The operator stays responsible for the final response.</p>
+          <div class="links">
+            <a href="support-demo/">Review a ticket</a>
+            <a href="https://github.com/Morty00933/llm-support-agent" aria-label="LLM Support Agent on GitHub">Code ↗</a>
+          </div>
+        </article>
+        <article id="fraud" data-group="backend">
+          <a class="shot" href="fraud-demo/"><img loading="lazy" src="stream.svg" alt="Kafka Fraud Detection demo"></a>
+          <h3>Kafka Fraud Detection</h3>
+          <div class="stack">Redpanda · Python · scikit-learn</div>
+          <p>Replay synthetic transactions, inspect the Isolation Forest score and change the alert threshold. Check which events would need human review.</p>
+          <div class="links">
+            <a href="fraud-demo/">Open monitor</a>
+            <a href="cases/fraud-en.html">Architecture</a>
+            <a href="https://github.com/Morty00933/Kafka-Fraud-Detection" aria-label="Kafka Fraud Detection on GitHub">Code ↗</a>
+          </div>
+        </article>
+        <article id="churn" data-group="data">
+          <a class="shot" href="churn-demo/"><img loading="lazy" src="churn.svg" alt="Churn Radar demo"></a>
+          <h3>Churn Radar</h3>
+          <div class="stack">scikit-learn · MLflow · Python</div>
+          <p>Examine how different thresholds change the customer retention list. Compare training and validation scores for signs of overfitting.</p>
+          <div class="links">
+            <a href="churn-demo/">Explore thresholds</a>
+            <a href="https://github.com/Morty00933/E-Comm-Churn-Radar" aria-label="Churn Radar on GitHub">Code ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="wrap" id="results">
+      <h2>Selected results</h2>
+      <div class="award" id="kaggle">
+        <div><h3>Kaggle silver · March Machine Learning Mania 2026</h3>
+          <p>60th out of 3,462 teams. I compared team ratings with gradient boosting and a neural network, then investigated how probability calibration affected the Brier score.</p>
+          <div class="links"><a href="kaggle.html">Calibration demo</a><a href="kaggle-march-mania-2026.png">Certificate</a><a href="https://github.com/Morty00933/march-ml-mania-2026">Code ↗</a></div>
+        </div>
+        <img loading="lazy" src="kaggle-march-mania-2026.png" width="4800" height="2960" alt="Kaggle silver medal certificate">
+      </div>
+      <div class="outcomes">
+        <div><h3>Weekly stock query</h3><p class="measure"><span>23 s</span> <strong>582 ms</strong></p><p>I changed the date filter for a weekly SQL Server query on a 396-million-row table. For a 13-month window, runtime fell from 14.8 to 11.1 seconds.</p></div>
+        <div><h3>Order forecasting</h3><p class="measure"><strong>≈ +4 pp</strong></p><p>Separating regular demand from promotion uplift improved weekly forecast accuracy on 708 products. Overforecasting on regular days fell from 14% to near zero.</p></div>
+        <div><h3>Planning workspace</h3><p class="measure"><strong>868 items</strong> in 5.3 s</p><p>I batched the initial data load, measured cache warm-up in a controlled run and checked 16 product records against their sources.</p></div>
+        <div><h3>Production scheduling</h3><p class="measure"><strong>120 days</strong></p><p>I used OR-Tools CP-SAT to schedule thermal chambers. All 100 active chamber-days met the specified utilisation range in a control run.</p></div>
+        <div><h3>Video processing</h3><p class="measure"><span>512 s</span> <strong>243 s</strong></p><p>I reduced processing time for six recorded events. Final assessments matched across the same 185 images.</p></div>
+        <div><h3>Excel export</h3><p class="measure"><span>599 MB</span> <strong>192 MB</strong></p><p>I reduced peak memory use while exporting 69,675 rows, then compared worksheet contents.</p></div>
+      </div>
+    </section>
+    <section class="wrap bio" id="experience">
+      <h2>Experience and education</h2>
+      <div><p><strong>Since April 2026 · ML engineer, demand forecasting</strong><br>I maintain daily 14-day order forecasts for around 600 products and develop planning tools for retail and production teams.</p>
+        <p><strong>November 2024 – August 2025 · Unity developer</strong><br>I programmed gameplay mechanics and object interactions in C#.</p>
+        <p>Kazan, Russia · Bachelor’s degree in Information Systems and Technologies, Kazan Federal University, 2025.</p>
+      </div>
+    </section>
+  </main>
+  <footer id="contact"><div class="wrap">
+    <h2>Contact</h2>
+    <div class="links"><a href="mailto:albertsa00933@gmail.com">albertsa00933@gmail.com</a><a href="https://t.me/MortySA">Telegram</a><a href="https://github.com/Morty00933">GitHub</a></div>
+  </div></footer>
+  <script src="routes.js"></script>
+  <script src="english.js"></script>
+</body>
+</html>

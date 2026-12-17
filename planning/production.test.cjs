@@ -4,7 +4,7 @@ const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
 const { runInNewContext } = require("node:vm");
 const read = (file) => readFileSync(join(__dirname, "../docs", file), "utf8");
-const { build, schedule, assess, edit, parseForecast, iso, exportRows } = runInNewContext(
+const { build, schedule, economical, assess, edit, parseForecast, iso, exportRows } = runInNewContext(
   read("production-engine.js") + ";factory",
 );
 
@@ -181,6 +181,44 @@ test("Export preserves demand, shortage, actuals and setups even for empty sched
     assert.equal(sum(11), report.made);
     assert.equal(sum(12), report.actual);
     assert.equal(sum(13), report.setups);
+    assert.equal(sum(14), report.usage.reduce((total, d) => total + d.material, 0));
+    assert.equal(sum(18), report.cost);
+    assert.equal(sum(15) + sum(16) + sum(17), report.cost);
     assert.equal(rows.filter((row) => row[12] !== "").length, report.recorded);
   }
+});
+
+test("Limits apply to all chambers, including manual moves and setup days", () => {
+  const c = example(7);
+  c.products.forEach((p) => p.kg = p.size / 2);
+  for (const [limits, error] of [[{crews:1}, /бригад/], [{starts:1}, /поста/], [{material:95}, /сырья/]]) {
+    const m = build({ ...c, limits });
+    const first = edit(m, [], null, { room:0, start:0, order:"0-6" });
+    assert.throws(() => edit(m, first, null, { room:1, start:0, order:"0-6" }), error);
+    const other = edit(m, first, null, { room:1, start:1, order:"0-6" });
+    assert.throws(() => edit(m, other, other[1].id, { room:1, start:0 }), error);
+    if (limits.crews) assert.throws(() => edit(m, other, null, {room:0, start:2, order:"1-6"}), error);
+    const jobs = schedule(m);
+    for (const day of assess(m, jobs).usage)
+      for (const key of Object.keys(day)) assert.ok(day[key] <= m.limits[key]);
+  }
+  for (const limits of [{material:0}, {crews:0}, {starts:0}])
+    assert.equal(schedule(build({...c, limits})).length, 0);
+  assert.throws(() => build({...c, limits:{crews:-1}}), /бригады/);
+  assert.throws(() => build({...c, rates:{lost:NaN}}), /ставки/);
+});
+
+test("Cost comparison includes both ordinary queues and reacts to a different shortage rate", () => {
+  const c = example();
+  c.products.forEach((p) => p.kg = p.size / 2);
+  const compare = (rates) => {
+    const m = build({...c, limits:{material:240}, rates});
+    const p = schedule(m), s = schedule(m, true);
+    const result = assess(m, economical(m, p, s));
+    assert.ok(result.cost <= Math.min(assess(m, p).cost, assess(m, s).cost));
+    return result;
+  };
+  assert.equal(compare().cost, 130500);
+  assert.equal(compare().shortage, 90);
+  assert.ok(compare({lost:0, setup:0}).shortage > 90);
 });

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Churn Radar · Риск оттока</title>
+    <link rel="stylesheet" href="radar.css" />
+    <script defer src="radar.js"></script>
+  </head>
+  <body>
+    <header>
+      <span
+        ><svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <circle cx="12" cy="12" r="5" />
+          <path d="M12 12 22 2" />
+        </svg>
+        Churn Radar</span
+      >
+      <a href="https://github.com/Morty00933/E-Comm-Churn-Radar"
+        >Методика на GitHub ↗</a
+      >
+    </header>
+    <main>
+      <p class="eyebrow">Удержание клиентов · Учебная выборка</p>
+      <h1>Кому предложить вернуться?</h1>
+      <p id="status" role="status">Загружаем результаты LightGBM…</p>
+      <div id="lab" hidden>
+        <section class="grid">
+          <div>
+            <div class="line">
+              <label for="threshold">Порог риска</label
+              ><strong id="level"></strong>
+            </div>
+            <input type="range" min="0" max="100" step="1" id="threshold" />
+            <div class="line muted">
+              <span>Все клиенты</span><button id="reset"></button
+              ><span>100%</span>
+            </div>
+            <div id="metrics"></div>
+            <div class="line" id="plot" aria-hidden="true"></div>
+            <p id="decision"></p>
+            <p class="muted">
+              Precision — доля ушедших среди выбранных. Recall — доля найденных
+              среди всех ушедших. Проверка на тесте после смены порога служит
+              для исследования.
+            </p>
+          </div>
+          <div>
+            <h2>Экономика контакта</h2>
+            <div class="assumptions">
+              <label
+                >Контакт, ₽<input
+                  type="number"
+                  id="cost"
+                  min="0"
+                  max="100000"
+                  required
+                  value="65"
+              /></label>
+              <label
+                >Маржа, ₽<input
+                  type="number"
+                  id="margin"
+                  min="0"
+                  max="1000000"
+                  required
+                  value="1900"
+              /></label>
+              <label
+                >Удержим, %<input
+                  type="number"
+                  id="retained"
+                  min="0"
+                  max="100"
+                  required
+                  value="15"
+              /></label>
+            </div>
+            <p class="muted">
+              Какая доля найденных уходящих клиентов останется благодаря
+              контакту? Для реальной оценки нужна контрольная группа.
+            </p>
+            <div id="amount" aria-live="polite"></div>
+            <p id="math"></p>
+          </div>
+        </section>
+        <section class="grid">
+          <div>
+            <div class="line">
+              <h2>Клиенты</h2>
+              <select id="group" aria-label="Группа клиентов">
+                <option value="all">Все по риску</option>
+                <option value="chosen">Для контакта</option>
+                <option value="fp">Ложные тревоги</option>
+                <option value="fn">Пропущенные</option>
+              </select>
+            </div>
+            <p class="muted">Выбери клиента, чтобы разобрать оценку.</p>
+            <div id="clients"></div>
+            <div class="line paging">
+              <button id="prev">← Назад</button><span id="range"></span
+              ><button id="next">Далее →</button>
+            </div>
+          </div>
+          <div>
+            <h2>Что повлияло на оценку</h2>
+            <div id="reason"></div>
+            <p class="muted">
+              SHAP показывает вклад признака в логарифм шансов ухода. Вправо —
+              рост риска, влево — снижение. Это объяснение прогноза, оно не
+              доказывает причинную связь.
+            </p>
+          </div>
+        </section>
+        <details>
+          <summary>Как устроена проверка</summary>
+          <p id="method"></p>
+          <p>
+            Одна строка соответствует одному клиенту. Целевая метка
+            синтетическая. Вероятность ухода в генераторе зависит от давности
+            посещения, числа покупок и суммы расходов. У каждого клиента есть
+            случайная составляющая. Значения признаков моделируют предыдущие 60
+            дней.
+          </p>
+          <p>
+            Сумма базовой оценки и пяти вкладов SHAP даёт исходную оценку
+            LightGBM. Для перехода к вероятности применяется сигмоида. Клиент
+            попадает в группу контакта при риске не ниже порога. Прочерк в
+            метрике означает нулевой знаменатель.
+          </p>
+        </details>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,7 +1,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const fields = $("config").elements;
-  const labels = { priority: "По приоритету", short: "Короткие первыми", manual: "Мой план" };
+  const labels = { priority: "По приоритету", short: "Короткие первыми", cost: "По затратам", manual: "Мой план" };
   const demo = [
     { code: "А", need: 580, opening: 30, size: 100, length: 1, priority: 2 },
     { code: "Б", need: 380, opening: 60, size: 120, length: 2, priority: 1 },
@@ -12,8 +12,8 @@
   const shortDate = (d) => date(d).slice(5).split("-").reverse().join(".");
   const fmt = (n) => n.toLocaleString("ru-RU");
   const ratio = (value, total) => (total ? Math.round((100 * value) / total) + "%" : "—");
-  const configProperties = ["need", "opening", "size", "length", "priority"];
-  const descriptive = ["Потребность", "Запас", "Партия", "Цикл", "Приоритет"];
+  const configProperties = ["need", "opening", "size", "length", "priority", "kg"];
+  const descriptive = ["Потребность", "Запас", "Партия", "Цикл", "Приоритет", "Кг на партию"];
   const modes = [...document.querySelectorAll("[data-mode]")];
   const move = $("move").elements,
     record = $("record").elements;
@@ -95,9 +95,9 @@
         const cell = row.insertCell();
         cell.innerHTML = numberInput(
           descriptive[i] + " " + r.code,
-          r[key],
+          key === "kg" ? (file ? 1 : r.size / 2) : r[key],
           i < 2 ? 0 : 1,
-          [file ? 120 * 99999999 : 99999999, 99999999, 9999999, 7, 3][i],
+          [file ? 120 * 99999999 : 99999999, 99999999, 9999999, 7, 3, 10000][i],
           !!file && i < 3,
         );
         if (file && key === "size" && !file.size) {
@@ -127,11 +127,22 @@
       repairs,
       rooms: fields.rooms.valueAsNumber,
       setup: fields.setup.valueAsNumber,
+      limits: {
+        crews: fields.crews.valueAsNumber,
+        starts: fields.starts.valueAsNumber,
+        material: fields.material.valueAsNumber,
+      },
+      rates: {
+        cycle: fields.runRate.valueAsNumber,
+        setup: fields.setupRate.valueAsNumber,
+        lost: fields.lostRate.valueAsNumber,
+      },
     });
     if (!resetManual()) return;
     model = next;
     const priority = factory.schedule(model);
-    plans = { priority, short: factory.schedule(model, true), manual: priority };
+    const short = factory.schedule(model, true);
+    plans = { priority, short, cost: factory.economical(model, priority, short), manual: priority };
     mode = "priority";
     facts = {};
     manualChanged = dirty = fit = false;
@@ -419,11 +430,29 @@
       const row = $("comparison").insertRow();
       const report = factory.assess(model, jobs, key === "manual" ? facts : {});
       if (key === mode) row.className = "active";
-      [labels[key], jobs.length, fmt(report.made), report.setups, fmt(report.shortage)].forEach(
+      [labels[key], jobs.length, fmt(report.made), report.setups, fmt(report.shortage), fmt(report.cost)].forEach(
         (value) => (row.insertCell().textContent = value),
       );
     }
     const a = factory.assess(model, plans[mode], mode === "manual" ? facts : {});
+    const keys = ["crews", "starts", "material"];
+    const load = (value, key) => fmt(value) + " / " + fmt(model.limits[key]);
+    const [crews, starts, kg] = keys.map((key) => load(Math.max(...a.usage.map((d) => d[key])), key));
+    $("resource-summary").textContent = "Пик за день · бригады " + crews + " · посты " + starts +
+      " · сырьё " + kg + " кг. Затраты за период — " + fmt(a.cost) + " ₽.";
+    $("usage").replaceChildren();
+    a.usage.forEach((day, i) => {
+      const row = $("usage").insertRow();
+      row.insertCell().textContent = shortDate(i);
+      keys.forEach((key) => {
+        const cell = row.insertCell();
+        cell.textContent = load(day[key], key);
+        if (day[key] === model.limits[key]) cell.className = "warn";
+      });
+    });
+    $("cost-summary").textContent = labels[mode] + " · цикл " + fmt(a.busy * model.rates.cycle) +
+      " ₽ + наладка " + fmt(a.setups * model.rates.setup) + " ₽ + дефицит " +
+      fmt(a.shortage * model.rates.lost) + " ₽ = " + fmt(a.cost) + " ₽.";
     const metric = (title, val, warn = false) =>
       "<div>" + title + '<strong class="' + (warn ? "warn" : "") + '">' + val + "</strong></div>";
     $("metrics").innerHTML =

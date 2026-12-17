@@ -8,15 +8,28 @@
       name="description"
       content="Интерфейсы для планирования заказов, сервисы на Python и модели прогнозирования. Демо, код и разбор решений Альберта Сальманова."
     />
+    <link rel="canonical" href="https://morty00933.github.io/Morty00933/" />
+    <link rel="alternate" hreflang="ru" href="https://morty00933.github.io/Morty00933/" />
+    <link rel="alternate" hreflang="en" href="https://morty00933.github.io/Morty00933/en.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://morty00933.github.io/Morty00933/" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="Альберт Сальманов — разработка и планирование спроса" />
+    <meta property="og:description" content="Как я сравниваю прогнозы продаж и заказов, строю расписание производства и разрабатываю сервисы на Python и React." />
+    <meta property="og:image" content="https://morty00933.github.io/Morty00933/annual.png" />
+    <meta property="og:image:alt" content="Сравнение моделей на годовом горизонте в Forecaster" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="oswald.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="style.css?v=9" />
+    <link rel="stylesheet" href="style.css?v=10" />
     <link rel="stylesheet" href="lab.css?v=1" />
   </head>
   <body>
+    <a class="skip" href="#projects">Перейти к проектам</a>
     <header id="home">
       <div class="wrap bar">
         <a class="brand" href="#home"><b aria-hidden="true">AS</b>Альберт Сальманов</a>
+        <a class="locale" id="language" href="en.html" lang="en" hreflang="en" aria-label="English version">EN</a>
         <button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false">
           <svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M1 4h24M1 11h24M1 18h24"/>
@@ -38,7 +51,7 @@
           <a id="resume" href="Albert-Salmanov.pdf" download>Скачать резюме ↓</a>
         </div>
       </div>
-      <section class="wrap" id="projects" aria-label="Проекты по направлениям">
+      <section class="wrap" id="projects" tabindex="-1" aria-label="Проекты по направлениям">
         <div class="filters" aria-label="Направление" role="group">
           <button data-filter="backend">Python Backend</button>
           <button data-filter="fullstack">Fullstack</button>
@@ -97,7 +110,7 @@
           </details>
         </section>
         <div id="featured" hidden aria-label="Избранные проекты" role="region">
-          <div class="summary" aria-live="polite">
+          <div class="summary" aria-live="polite" aria-atomic="true">
             <div class="counter"></div>
             <h2></h2>
             <p></p>
@@ -139,15 +152,16 @@
             <h3>Forecaster</h3>
             <div class="stack">Python · FastAPI · React · TypeScript</div>
             <p>
-              Сравните CatBoost с сезонной моделью, соберите свой ансамбль
-              и проверьте его на 52 неделях. Для каждого из 762 учебных товаров
-              можно подобрать отдельную модель.
+              Сравните 39 моделей заказов на 762 учебных товарах за 52 недели.
+              Разберите прогноз CatBoost и LightGBM по признакам или перенесите
+              акцию и оцените стоимость дефицита.
             </p>
             <div class="links">
               <a href="https://morty00933.github.io/forecaster/#lab"
                 >Сравнить модели</a
               ><a href="https://github.com/Morty00933/forecaster">Код</a
-              ><button id="watch" data-tour="tour.mp4?v=6" data-summary="Правка плана, три режима, сравнение моделей и пополнение" aria-haspopup="dialog">Видео · 24 с</button>
+              ><a href="cases/forecaster.html">Архитектура</a>
+              <button id="watch" data-tour="tour.mp4?v=7" data-summary="Сравнение моделей, объяснение прогноза и сценарий акции" aria-haspopup="dialog">Видео · 24 с</button>
             </div>
           </article>
           <article id="rag" data-group="backend fullstack">
@@ -157,12 +171,13 @@
             <h3>RAG Chatbot</h3>
             <div class="stack">FastAPI · Celery · Redis · Qdrant</div>
             <p>
-              Поиск по документам с фрагментами исходного текста. Для больших загрузок
+              Сравнение поиска по документам и выбор цитаты с помощью локальной модели. Для больших загрузок
               вынес индексацию в фоновую задачу. Её статус можно проверить
               отдельным запросом.
             </p>
             <div class="links">
               <a href="rag-demo/">Попробовать поиск</a>
+              <a href="cases/rag.html">Архитектура</a>
               <a href="https://github.com/Morty00933/rag_chatbot_2"
                 >Код и запуск</a
               ><a
@@ -183,15 +198,17 @@
             <h3>PPE Review</h3>
             <div class="stack">Python · JavaScript · Qwen3-VL</div>
             <p>
-              Проверка масок и шапочек на видео. В демо можно разметить учебную
-              запись и проверить журнал. Локальная версия автоматически
-              объединяет сигналы с соседних кадров в эпизоды.
+              Проверьте маски и шапочки на учебной записи. Сравните пропуски
+              и ложные тревоги двух моделей по размеченным кадрам. Локальная
+              версия объединяет сигналы с соседних кадров в эпизоды.
             </p>
             <div class="links">
               <a href="https://morty00933.github.io/ppe-review/#archive"
                 >Открыть учебную запись</a
+              ><a href="https://morty00933.github.io/ppe-review/#compare">Сравнить модели</a
               ><a href="https://github.com/Morty00933/ppe-review">Код и локальная модель</a
-              ><button data-tour="ppe-tour.mp4" data-summary="Отметка на видео, проверка маски, решение оператора и выгрузка журнала" aria-haspopup="dialog">Видео · 24 с</button>
+              ><a href="cases/ppe.html">Архитектура</a>
+              <button data-tour="ppe-tour.mp4" data-summary="Отметка на видео, проверка маски, решение оператора и выгрузка журнала" aria-haspopup="dialog">Видео · 24 с</button>
             </div>
           </article>
           <article id="demand" data-group="data planning">
@@ -204,14 +221,16 @@
             <h3>Demand Lab</h3>
             <div class="stack">Python · LightGBM · Временные ряды</div>
             <p>
-              Сравниваю четыре модели на 56 днях синтетических данных.
-              Можно найти день с наибольшей ошибкой и посмотреть, как изменится
-              прогноз LightGBM, если убрать акцию из календаря.
+              Сравните четыре модели на 56 днях учебных данных и проверьте,
+              как LightGBM реагирует на отмену акции. Для своих заказов
+              загрузите Excel и получите прогноз на 14 дней в браузере.
             </p>
             <div class="links">
               <a href="https://morty00933.github.io/demand-lab/">Открыть демо</a
+              ><a href="https://morty00933.github.io/demand-lab/#import">Прогноз из Excel</a
               ><a href="https://github.com/Morty00933/demand-lab">Код</a
-              ><button data-tour="demand-tour.mp4" data-summary="Разбор ошибки прогноза, сравнение четырёх моделей, промо и профиль недели" aria-haspopup="dialog">Видео · 24 с</button>
+              ><a href="cases/demand.html">Архитектура</a>
+              <button data-tour="demand-tour.mp4" data-summary="Разбор ошибки прогноза, сравнение четырёх моделей, промо и профиль недели" aria-haspopup="dialog">Видео · 24 с</button>
             </div>
           </article>
           <article id="supply" data-group="planning data">
@@ -233,9 +252,11 @@
             </a>
             <h3>Production Planning</h3>
             <div class="stack">Python · OR-Tools CP-SAT · Диаграмма Ганта</div>
-            <p>Планирую загрузку 2–4 термокамер на 7–120 дней. Сравниваю очередность партий, переналадки и дефицит. Для пятидневной задачи отдельно проверяю оптимум CP-SAT.</p>
+            <p>Планирую загрузку 2–4 термокамер на 7–120 дней с учётом сырья, бригад и ремонтов. Сравниваю затраты и дефицит. Для пятидневной задачи отдельно проверяю оптимум CP-SAT.</p>
             <div class="links">
               <a href="production-planning.html">Открыть диаграмму Ганта</a>
+              <a href="cases/production.html">Архитектура</a>
+              <button data-tour="production-tour.mp4" data-summary="График партий, затраты и план-факт" aria-haspopup="dialog">Видео · 24 с</button>
               <a href="https://morty00933.github.io/forecaster/#production">План выпуска в Forecaster</a>
               <a href="https://github.com/Morty00933/forecaster/blob/main/docs/production.md">Правила расчёта</a>
             </div>
@@ -247,12 +268,13 @@
             <h3>Speech-to-Text</h3>
             <div class="stack">Python · Celery · Redis</div>
             <p>
-              Вынес расшифровку аудио в фоновую задачу. Прогресс передаётся
+              В демо доступна расшифровка в браузере. На сервере вынес распознавание в фоновую задачу. Прогресс передаётся
               через Redis. Для записей встреч можно включить разделение реплик
               по говорящим.
             </p>
             <div class="links">
               <a href="speech-demo/">Открыть студию</a>
+              <a href="cases/speech.html">Архитектура</a>
               <a href="https://github.com/Morty00933/speech-to-text/blob/main/services/worker/tasks.py"
                 >Обработка записи</a
               ><a
@@ -263,7 +285,7 @@
             </div>
           </article>
           <article id="support" data-group="backend fullstack">
-            <a class="shot diagram" href="ticket.svg">
+            <a class="shot" href="support-demo/">
               <img loading="lazy" src="ticket.svg" alt="Пример обращения и ответа модели" />
             </a>
             <h3>LLM Support Agent</h3>
@@ -274,7 +296,7 @@
             </p>
             <div class="links">
               <a
-                href="https://github.com/Morty00933/llm-support-agent/blob/main/frontend/src/pages/TicketDetail.tsx"
+                href="support-demo/"
                 >Карточка обращения</a
               ><a
                 href="https://github.com/Morty00933/llm-support-agent"
@@ -290,12 +312,13 @@
             <h3>Kafka Fraud Detection</h3>
             <div class="stack">Redpanda · Python · scikit-learn</div>
             <p>
-              Реализовал поиск необычных транзакций в потоке событий. Модель
+              В мониторе можно оценить задержку и сравнить сигналы с учебной разметкой. Модель
               Isolation Forest переобучается на последних операциях, чтобы
               учитывать изменения в данных.
             </p>
             <div class="links">
               <a href="fraud-demo/">Открыть монитор</a>
+              <a href="cases/fraud.html">Архитектура</a>
               <a href="https://github.com/Morty00933/Kafka-Fraud-Detection/blob/main/services/detector/model_iforest.py"
                 >Детектор аномалий</a
               ><a
@@ -305,8 +328,8 @@
               >
             </div>
           </article>
-          <article id="churn" data-group="other">
-            <a class="shot diagram" href="churn.svg">
+          <article id="churn" data-group="data">
+            <a class="shot" href="churn-demo/">
               <img loading="lazy" src="churn.svg" alt="Пример выбора порога риска оттока" />
             </a>
             <h3>Churn Radar</h3>
@@ -318,8 +341,8 @@
             </p>
             <div class="links">
               <a
-                href="https://github.com/Morty00933/E-Comm-Churn-Radar/blob/main/src/models/trainer.py"
-                >Обучение и оценка</a
+                href="churn-demo/"
+                >Проверить порог</a
               ><a
                 href="https://github.com/Morty00933/E-Comm-Churn-Radar"
                 aria-label="Churn Radar на GitHub"
@@ -581,6 +604,7 @@
     <script src="scores.js?v=2"></script>
     <script src="models.js?v=2"></script>
     <script src="planning.js?v=1"></script>
-    <script src="app.js?v=12"></script>
+    <script src="routes.js"></script>
+    <script src="app.js?v=13"></script>
   </body>
 </html>

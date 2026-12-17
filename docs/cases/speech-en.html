@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Speech-to-Text · Finding a line in a recording — Albert Salmanov</title>
+  <meta name="description" content="To jump from a transcript to the right second of a meeting, I preserve segment boundaries through transcription and subtitle export.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Speech-to-Text · Finding a line in a recording">
+  <meta property="og:description" content="To jump from a transcript to the right second of a meeting, I preserve segment boundaries through transcription and subtitle export.">
+  <meta property="og:url" content="https://morty00933.github.io/Morty00933/cases/speech-en.html">
+  <link rel="canonical" href="https://morty00933.github.io/Morty00933/cases/speech-en.html">
+  <link rel="alternate" hreflang="ru" href="https://morty00933.github.io/Morty00933/cases/speech.html">
+  <link rel="alternate" hreflang="en" href="https://morty00933.github.io/Morty00933/cases/speech-en.html">
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../style.css?v=10">
+  <link rel="stylesheet" href="../stories.css">
+</head>
+<body class="study">
+  <a class="skip" href="#story">Skip to content</a>
+  <header class="bar wrap">
+    <a class="brand" href="../en.html"><b aria-hidden="true">AS</b>Albert Salmanov</a>
+    <a class="locale" href="speech.html" hreflang="ru" lang="ru">RU</a>
+    <a class="back" href="../en.html#speech">← Portfolio</a>
+  </header>
+  <main class="wrap" id="story">
+    <div class="opening">
+      <div>
+        <div class="eyebrow">06 / 07 · Speech-to-Text</div>
+        <h1>Finding a line in a recording</h1>
+        <p>To jump from a transcript to the right second of a meeting, I preserve segment boundaries through transcription and subtitle export.</p>
+        <div class="cta"><a class="btn" href="../speech-demo/">Open demo ↗</a><a href="https://github.com/Morty00933/speech-to-text">Source ↗</a></div>
+      </div>
+      <figure>
+        <img src="../speech.svg" alt="Speech-to-Text">
+        <figcaption>Demo interface in Russian</figcaption>
+      </figure>
+    </div>
+    <section aria-labelledby="flow-title">
+      <h2 id="flow-title">Data flow · Local system</h2>
+      <ol class="flow">
+        <li><span aria-hidden="true">01</span><strong>Audio</strong>Upload via Nginx and the API</li>
+        <li><span aria-hidden="true">02</span><strong>Job</strong>Celery runs the work, Redis reports progress</li>
+        <li><span aria-hidden="true">03</span><strong>Processing</strong>Recognition and optional speaker separation</li>
+        <li><span aria-hidden="true">04</span><strong>Studio</strong>Search, seek and export</li>
+      </ol>
+    </section>
+    <section class="decision"><h2>Background processing</h2><p>The client checks the job ID after upload and fetches the result separately. A plain transcript supports search and copying. Seeking requires actual segment timestamps.</p></section>
+    <section class="decision"><h2>Rounding across a minute</h2><p>59.9998 seconds rounds to 60,000 milliseconds. SRT should read 00:01:00,000. WebVTT uses a decimal point. The tests also check rollover into the next hour.</p></section>
+    <section class="decision"><h2>What the sample measures</h2><p>The prepared transcript demonstrates the interface. Measuring recognition quality requires a human reference transcript. The browser model is downloaded separately.</p></section>
+    <section class="decision trial"><h2>Try it</h2><div><p>Find “maintenance” in the sample meeting. Select the corresponding line and compare the playback position with the exported SRT.</p>
+      <div class="links"><a href="../speech-demo/">Open demo ↗</a><a href="https://github.com/Morty00933/speech-to-text/blob/main/tests/unit/test_postprocessor.py">Tests ↗</a></div>
+    </div></section>
+  </main>
+  <footer><div class="wrap"><a href="fraud-en.html">Next project · Kafka Fraud Detection →</a></div></footer>
+</body>
+</html>

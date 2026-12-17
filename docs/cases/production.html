@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Production Planning · Как разместить партии по камерам — Альберт Сальманов</title>
+  <meta name="description" content="Выпуск округляется до целых партий. Даже если сырья достаточно на весь период, в день отгрузки может не хватить продукции. Поэтому план проверяется по дням и по каждому товару.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Production Planning · Как разместить партии по камерам">
+  <meta property="og:description" content="Выпуск округляется до целых партий. Даже если сырья достаточно на весь период, в день отгрузки может не хватить продукции. Поэтому план проверяется по дням и по каждому товару.">
+  <meta property="og:url" content="https://morty00933.github.io/Morty00933/cases/production.html">
+  <link rel="canonical" href="https://morty00933.github.io/Morty00933/cases/production.html">
+  <link rel="alternate" hreflang="ru" href="https://morty00933.github.io/Morty00933/cases/production.html">
+  <link rel="alternate" hreflang="en" href="https://morty00933.github.io/Morty00933/cases/production-en.html">
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../style.css?v=10">
+  <link rel="stylesheet" href="../stories.css">
+</head>
+<body class="study">
+  <a class="skip" href="#story">Перейти к разбору</a>
+  <header class="bar wrap">
+    <a class="brand" href="../"><b aria-hidden="true">AS</b>Альберт Сальманов</a>
+    <a class="locale" href="production-en.html" hreflang="en" lang="en">EN</a>
+    <a class="back" href="../#production">← Портфолио</a>
+  </header>
+  <main class="wrap" id="story">
+    <div class="opening">
+      <div>
+        <div class="eyebrow">02 / 07 · Production Planning</div>
+        <h1>Как разместить партии по камерам</h1>
+        <p>Выпуск округляется до целых партий. Даже если сырья достаточно на весь период, в день отгрузки может не хватить продукции. Поэтому план проверяется по дням и по каждому товару.</p>
+        <div class="cta"><a class="btn" href="../production-planning.html">Открыть демо ↗</a><a href="https://github.com/Morty00933/Morty00933">Код ↗</a></div>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="../gantt.svg" aria-label="Production Planning · Видеообзор за 24 секунды" src="../production-tour.mp4"></video>
+        <figcaption>Видеообзор за 24 секунды · Учебный пример</figcaption>
+      </figure>
+    </div>
+    <section aria-labelledby="flow-title">
+      <h2 id="flow-title">Путь данных</h2>
+      <ol class="flow">
+        <li><span aria-hidden="true">01</span><strong>Потребность</strong>Заказы, начальные запасы и размер партии</li>
+        <li><span aria-hidden="true">02</span><strong>Ресурсы</strong>Камеры, бригады, загрузочные посты и сырьё</li>
+        <li><span aria-hidden="true">03</span><strong>Расписание</strong>Цикл, ремонт, переналадка и срок отгрузки</li>
+        <li><span aria-hidden="true">04</span><strong>Результат</strong>Диаграмма Ганта, затраты и дефицит по дням</li>
+      </ol>
+    </section>
+    <section class="decision"><h2>Почему важна последовательность</h2><p>В понедельник нужно 27 упаковок, во вторник ещё 5. На складе 10, партия содержит 12. В понедельник запускаю две партии, получаю 10 + 24 − 27 = 7 упаковок. Во вторник хватает остатка, к вечеру остаются две упаковки.</p></section>
+    <section class="decision"><h2>Как выбираю расписание</h2><p>К стоимости работы камер и переналадок прибавляю потери от дефицита. Сравниваю допустимые очередности партий на 7–120 дней. Оптимальность на таком горизонте не доказана. Отдельно проверил 396 пятидневных сценариев с OR-Tools CP-SAT.</p></section>
+    <section class="decision"><h2>Что считается фактом</h2><p>Пустое поле оставляет партию вне сравнения. Введённый ноль подтверждает отсутствие выпуска. Если планировали 120 упаковок, а выпустили 93, отклонение составит −27.</p></section>
+    <section class="decision trial"><h2>Как проверить</h2><div><p>Импортируй контрольный CSV. При суточном цикле итоговый остаток равен двум упаковкам. Увеличь цикл до двух дней и найди первую отгрузку с дефицитом.</p>
+      <div class="links"><a href="../production-planning.html">Открыть демо ↗</a><a href="https://github.com/Morty00933/Morty00933/blob/main/planning/production.test.cjs">Тесты ↗</a></div>
+    </div></section>
+  </main>
+  <footer><div class="wrap"><a href="rag.html">Следующий проект · RAG Chatbot →</a></div></footer>
+</body>
+</html>

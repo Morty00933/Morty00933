@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PPE Review · Как собрать сигналы в эпизоды — Альберт Сальманов</title>
+  <meta name="description" content="При проверке масок и шапочек модель может несколько раз отметить одно нарушение. Для оператора я вывожу начало и конец последовательности, сохраняя возможность проверить кадр.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="PPE Review · Как собрать сигналы в эпизоды">
+  <meta property="og:description" content="При проверке масок и шапочек модель может несколько раз отметить одно нарушение. Для оператора я вывожу начало и конец последовательности, сохраняя возможность проверить кадр.">
+  <meta property="og:url" content="https://morty00933.github.io/Morty00933/cases/ppe.html">
+  <meta property="og:image" content="https://morty00933.github.io/Morty00933/ppe.png">
+  <meta property="og:image:alt" content="PPE Review">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://morty00933.github.io/Morty00933/cases/ppe.html">
+  <link rel="alternate" hreflang="ru" href="https://morty00933.github.io/Morty00933/cases/ppe.html">
+  <link rel="alternate" hreflang="en" href="https://morty00933.github.io/Morty00933/cases/ppe-en.html">
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../style.css?v=10">
+  <link rel="stylesheet" href="../stories.css">
+</head>
+<body class="study">
+  <a class="skip" href="#story">Перейти к разбору</a>
+  <header class="bar wrap">
+    <a class="brand" href="../"><b aria-hidden="true">AS</b>Альберт Сальманов</a>
+    <a class="locale" href="ppe-en.html" hreflang="en" lang="en">EN</a>
+    <a class="back" href="../#ppe">← Портфолио</a>
+  </header>
+  <main class="wrap" id="story">
+    <div class="opening">
+      <div>
+        <div class="eyebrow">04 / 07 · PPE Review</div>
+        <h1>Как собрать сигналы в эпизоды</h1>
+        <p>При проверке масок и шапочек модель может несколько раз отметить одно нарушение. Для оператора я вывожу начало и конец последовательности, сохраняя возможность проверить кадр.</p>
+        <div class="cta"><a class="btn" href="https://morty00933.github.io/ppe-review/#archive">Открыть демо ↗</a><a href="https://github.com/Morty00933/ppe-review">Код ↗</a></div>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="../ppe.png" aria-label="PPE Review · Видеообзор за 24 секунды" src="../ppe-tour.mp4"></video>
+        <figcaption>Видеообзор за 24 секунды · Учебный пример</figcaption>
+      </figure>
+    </div>
+    <section aria-labelledby="flow-title">
+      <h2 id="flow-title">Путь данных · Локальная версия</h2>
+      <ol class="flow">
+        <li><span aria-hidden="true">01</span><strong>Запись</strong>Выбор видео и интервала проверки</li>
+        <li><span aria-hidden="true">02</span><strong>Локальная модель</strong>Qwen3-VL оценивает каждый выбранный кадр</li>
+        <li><span aria-hidden="true">03</span><strong>Сборка эпизодов</strong>Независимые последовательности для маски и шапочки</li>
+        <li><span aria-hidden="true">04</span><strong>Проверка</strong>Переход к кадру, решение оператора и журнал CSV</li>
+      </ol>
+    </section>
+    <section class="decision"><h2>Четыре сигнала дают два эпизода</h2><p>Маска отмечена на 0-й и 3-й секундах. Шапочка отмечена на 3-й и 6-й. В журнал идут две последовательности. Их границы показывают время проверенных кадров.</p></section>
+    <section class="decision"><h2>Неопределённый кадр</h2><p>Если на 9-й секунде лицо скрыто, следующее нарушение начнёт новый эпизод. Так в журнал не попадёт неподтверждённая продолжительность.</p></section>
+    <section class="decision"><h2>Границы оценки</h2><p>При ручной разметке спорные кадры исключаются из расчёта. Если размеченное нарушение получило ответ unclear, оно учитывается как пропуск. Для оценки качества на производстве потребуется отдельный набор видеозаписей.</p></section>
+    <section class="decision trial"><h2>Как проверить</h2><div><p>Открой учебный архив, отметь кадр, выбери решение в очереди и проверь запись в журнале. Автоматический анализ доступен на локальном стенде.</p>
+      <div class="links"><a href="https://morty00933.github.io/ppe-review/#archive">Открыть демо ↗</a><a href="https://github.com/Morty00933/ppe-review/blob/main/tests/episodes.cjs">Тесты ↗</a></div>
+    </div></section>
+  </main>
+  <footer><div class="wrap"><a href="demand.html">Следующий проект · Demand Lab →</a></div></footer>
+</body>
+</html>

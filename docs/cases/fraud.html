@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kafka Fraud Detection · Когда операция попадёт на проверку — Альберт Сальманов</title>
+  <meta name="description" content="В учебном потоке я разделяю оценку аномальности и порог решения. Это позволяет показать, как меняется очередь оператора при той же модели.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Kafka Fraud Detection · Когда операция попадёт на проверку">
+  <meta property="og:description" content="В учебном потоке я разделяю оценку аномальности и порог решения. Это позволяет показать, как меняется очередь оператора при той же модели.">
+  <meta property="og:url" content="https://morty00933.github.io/Morty00933/cases/fraud.html">
+  <link rel="canonical" href="https://morty00933.github.io/Morty00933/cases/fraud.html">
+  <link rel="alternate" hreflang="ru" href="https://morty00933.github.io/Morty00933/cases/fraud.html">
+  <link rel="alternate" hreflang="en" href="https://morty00933.github.io/Morty00933/cases/fraud-en.html">
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../style.css?v=10">
+  <link rel="stylesheet" href="../stories.css">
+</head>
+<body class="study">
+  <a class="skip" href="#story">Перейти к разбору</a>
+  <header class="bar wrap">
+    <a class="brand" href="../"><b aria-hidden="true">AS</b>Альберт Сальманов</a>
+    <a class="locale" href="fraud-en.html" hreflang="en" lang="en">EN</a>
+    <a class="back" href="../#fraud">← Портфолио</a>
+  </header>
+  <main class="wrap" id="story">
+    <div class="opening">
+      <div>
+        <div class="eyebrow">07 / 07 · Kafka Fraud Detection</div>
+        <h1>Когда операция попадёт на проверку</h1>
+        <p>В учебном потоке я разделяю оценку аномальности и порог решения. Это позволяет показать, как меняется очередь оператора при той же модели.</p>
+        <div class="cta"><a class="btn" href="../fraud-demo/">Открыть демо ↗</a><a href="https://github.com/Morty00933/Kafka-Fraud-Detection">Код ↗</a></div>
+      </div>
+      <figure>
+        <img src="../stream.svg" alt="Kafka Fraud Detection">
+        <figcaption>Учебный пример</figcaption>
+      </figure>
+    </div>
+    <section aria-labelledby="flow-title">
+      <h2 id="flow-title">Путь данных · Локальная версия</h2>
+      <ol class="flow">
+        <li><span aria-hidden="true">01</span><strong>Поток</strong>События Redpanda через интерфейс Kafka</li>
+        <li><span aria-hidden="true">02</span><strong>Признаки</strong>Нормированная сумма, страна и отдельный признак прочих стран</li>
+        <li><span aria-hidden="true">03</span><strong>Детектор</strong>Isolation Forest сравнивает оценку с порогом</li>
+        <li><span aria-hidden="true">04</span><strong>Результат</strong>Монитор решений и сохранение сигналов в PostgreSQL</li>
+      </ol>
+    </section>
+    <section class="decision"><h2>Порог и шкала модели</h2><p>Чем меньше оценка, тем необычнее операция. Флаг появляется строго ниже порога. Среднее и стандартное отклонение суммы сохраняются вместе с обученным лесом до следующего переобучения.</p></section>
+    <section class="decision"><h2>Граница наблюдаемости</h2><p>Панель показывает решение детектора до записи в базу. Для подтверждения сохранения проверяю список сигналов. Во время прогрева оценка отсутствует.</p></section>
+    <section class="decision"><h2>Цена ложного сигнала</h2><p>При повышении порога в проверку попадает больше операций. На размеченном учебном потоке можно увидеть долю ложных сигналов и пропущенных аномалий. Платёжный риск требует отдельных подтверждённых данных.</p></section>
+    <section class="decision trial"><h2>Как проверить</h2><div><p>Сдвинь порог и выбери операцию, для которой решение изменилось. Сопоставь оценку с обоими порогами.</p>
+      <div class="links"><a href="../fraud-demo/">Открыть демо ↗</a><a href="https://github.com/Morty00933/Kafka-Fraud-Detection/blob/main/tests/test_detector.py">Тесты ↗</a></div>
+    </div></section>
+  </main>
+  <footer><div class="wrap"><a href="forecaster.html">Следующий проект · Forecaster →</a></div></footer>
+</body>
+</html>

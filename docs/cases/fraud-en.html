@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kafka Fraud Detection · Which events enter the review queue? — Albert Salmanov</title>
+  <meta name="description" content="I separate the anomaly score from the decision threshold. A reviewer can see how the queue changes with the same fitted detector.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Kafka Fraud Detection · Which events enter the review queue?">
+  <meta property="og:description" content="I separate the anomaly score from the decision threshold. A reviewer can see how the queue changes with the same fitted detector.">
+  <meta property="og:url" content="https://morty00933.github.io/Morty00933/cases/fraud-en.html">
+  <link rel="canonical" href="https://morty00933.github.io/Morty00933/cases/fraud-en.html">
+  <link rel="alternate" hreflang="ru" href="https://morty00933.github.io/Morty00933/cases/fraud.html">
+  <link rel="alternate" hreflang="en" href="https://morty00933.github.io/Morty00933/cases/fraud-en.html">
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../style.css?v=10">
+  <link rel="stylesheet" href="../stories.css">
+</head>
+<body class="study">
+  <a class="skip" href="#story">Skip to content</a>
+  <header class="bar wrap">
+    <a class="brand" href="../en.html"><b aria-hidden="true">AS</b>Albert Salmanov</a>
+    <a class="locale" href="fraud.html" hreflang="ru" lang="ru">RU</a>
+    <a class="back" href="../en.html#fraud">← Portfolio</a>
+  </header>
+  <main class="wrap" id="story">
+    <div class="opening">
+      <div>
+        <div class="eyebrow">07 / 07 · Kafka Fraud Detection</div>
+        <h1>Which events enter the review queue?</h1>
+        <p>I separate the anomaly score from the decision threshold. A reviewer can see how the queue changes with the same fitted detector.</p>
+        <div class="cta"><a class="btn" href="../fraud-demo/">Open demo ↗</a><a href="https://github.com/Morty00933/Kafka-Fraud-Detection">Source ↗</a></div>
+      </div>
+      <figure>
+        <img src="../stream.svg" alt="Kafka Fraud Detection">
+        <figcaption>Demo interface in Russian</figcaption>
+      </figure>
+    </div>
+    <section aria-labelledby="flow-title">
+      <h2 id="flow-title">Data flow · Local system</h2>
+      <ol class="flow">
+        <li><span aria-hidden="true">01</span><strong>Stream</strong>Redpanda events through the Kafka interface</li>
+        <li><span aria-hidden="true">02</span><strong>Features</strong>Scaled amount, country and an unknown country flag</li>
+        <li><span aria-hidden="true">03</span><strong>Detector</strong>Isolation Forest compares score and threshold</li>
+        <li><span aria-hidden="true">04</span><strong>Outcome</strong>Decision monitor and PostgreSQL alert persistence</li>
+      </ol>
+    </section>
+    <section class="decision"><h2>Threshold and scale</h2><p>Lower scores indicate more unusual events. Only values strictly below the threshold raise a flag. The training mean and standard deviation stay fixed for the lifetime of the fitted forest.</p></section>
+    <section class="decision"><h2>What the monitor can confirm</h2><p>The monitor sees the decision before database persistence. To verify storage, I check the alert list separately. No score is available during warm-up.</p></section>
+    <section class="decision"><h2>Cost of false alarms</h2><p>Raising the threshold sends more events for review. Synthetic labels allow comparison of false alarms and missed anomalies. Real payment risk requires independently verified labels.</p></section>
+    <section class="decision trial"><h2>Try it</h2><div><p>Move the threshold, find an event whose decision changed, and compare its score with both thresholds.</p>
+      <div class="links"><a href="../fraud-demo/">Open demo ↗</a><a href="https://github.com/Morty00933/Kafka-Fraud-Detection/blob/main/tests/test_detector.py">Tests ↗</a></div>
+    </div></section>
+  </main>
+  <footer><div class="wrap"><a href="forecaster-en.html">Next project · Forecaster →</a></div></footer>
+</body>
+</html>

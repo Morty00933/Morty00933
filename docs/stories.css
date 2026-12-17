@@ -1,0 +1,62 @@
+.study .wrap { max-width: 1160px }
+.study :is(h1,h2), .international h1 { overflow-wrap: anywhere; text-wrap: balance }
+.study h1 { font-size:clamp(34px,4.2vw,58px); margin-block: 15px 20px }
+.study h2 { font-size:clamp(25px,2.4vw,36px); margin:0 }
+.study .opening { display:grid; grid-template-columns: minmax(0,44fr) minmax(0,56fr); gap:5%; align-items:center; padding: 48px 0 }
+.study .opening p { font-size:clamp(17px,1.55vw,21px); color:var(--text); max-width:49ch }
+.study .cta { margin-bottom:0 }
+.study figure { margin:0 }
+.study :is(video,img) { aspect-ratio:16/10; object-fit:contain; background:#0b0d0e; border-radius:6px; border:1px solid var(--line) }
+.study figcaption { margin-top:10px; font-size:14px; color:var(--soft) }
+.eyebrow, .flow span { color:var(--mint); font:15px/1.5 var(--mono) }
+.study section { padding:34px 0; border-top:1px solid var(--line) }
+.flow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:32px; padding:0; margin:26px 0 0; list-style:none }
+.flow li { min-width:0; position:relative; line-height:1.45; color:var(--soft); background:var(--panel); padding:16px; border-top:2px solid var(--mint); overflow-wrap:anywhere }
+.flow li:not(:last-child)::after { content:'→'; position:absolute; right:-28px; top:calc(50% - 19px); color:var(--mint); font-size:24px }
+.flow strong { display:block; font-size:19px; margin:8px 0; color:var(--text) }
+.decision { display:grid; grid-template-columns:minmax(0,36fr) minmax(0,64fr); gap:6%; align-items:baseline }
+.decision p { margin:0; font-size:clamp(17px,1.4vw,20px); max-width:70ch; overflow-wrap:anywhere }
+.trial .links { margin-top:20px }
+.study .links a,.study footer a,.back { color:var(--mint) }
+.study footer { padding-top:10px }
+.study footer .wrap { padding-block:28px 48px }
+.study a:not(.brand,.btn):hover,.international a:not(.brand,.btn):hover {text-decoration:underline;text-underline-offset:4px}
+.back { min-height:44px;display:inline-flex;align-items:center }
+.international .filters { flex-wrap:wrap; gap:0 4% }
+.international #projects { scroll-margin-top:0 }
+.international .locale, .study .locale { margin-right:auto }
+.international .cards h3 { margin-top:6px }
+.international .hero { border-bottom:1px solid var(--line); margin-bottom:18px }
+.international .profile { margin:32px 0 }
+.international .profile p { max-width:56ch }
+.international .hero p { margin:14px 0 0;max-width:60ch }
+.international .intro { padding-right:5% }
+.international .outcomes { gap:28px }
+.international .outcomes p { margin-bottom:0 }
+.international .measure { margin-top:10px }
+.international .filters a { min-height:52px; padding:12px 0; border-bottom:3px solid transparent }
+.international .filters a[aria-current="true"] { border-color:var(--mint);color:var(--mint) }
+.international .links {row-gap:0}
+.international .links > * {display:inline-flex; align-items:center;min-height:44px}
+.international .distinction a {line-height:1.6}
+@media (max-width:890px) {
+  .study .opening { grid-template-columns:minmax(0,1fr); gap:25px; padding:26px 0 }
+  .study .opening p { max-width:66ch }
+  .study section { padding:23px 0 }
+  .flow { grid-template-columns:minmax(0,1fr); gap:28px; margin-top:18px }
+  .flow li { border-top:none; border-left:2px solid var(--mint); padding:12px 16px 14px }
+  .flow strong { margin:0 0 6px }
+  .flow span { float:right; margin-left:6px }
+  .flow li:not(:last-child)::after { content:'↓'; right:auto; left:18px; top:calc(100% - 5px) }
+  .decision { grid-template-columns:minmax(0,1fr); gap:12px }
+  .international .hero { grid-template-columns:minmax(0,1fr); gap:18px }
+  .international .intro { padding-right:0 }
+  .international .distinction { border:0; padding:0 }
+}
+@media (max-width:740px) {
+  .international .filters a { font-size:15px; text-align:center;display:grid;place-items:center;min-height:46px;padding:6px 0 }
+  .international .filters a:first-child {grid-column:span 2}
+  .international .locale, .study .locale { margin-right:0 }
+  .study .bar {padding-block:6px}
+  .study .back {width:100%; min-height:32px; font-size:15px}
+}
