@@ -291,8 +291,9 @@
             <h3>LLM Support Agent</h3>
             <div class="stack">React · TypeScript · FastAPI</div>
             <p>
-              Оператор открывает переписку и запрашивает черновик ответа у локальной
-              модели. История обращения загружается через HTTP.
+              Проверьте три учебных обращения. Исправьте ошибку в готовом
+              черновике или передайте вопрос специалисту. В серверной версии
+              оператор может запросить подсказку локальной модели.
             </p>
             <div class="links">
               <a
@@ -333,11 +334,11 @@
               <img loading="lazy" src="churn.svg" alt="Пример выбора порога риска оттока" />
             </a>
             <h3>Churn Radar</h3>
-            <div class="stack">Python · scikit-learn · MLflow</div>
+            <div class="stack">Python · LightGBM · SHAP · MLflow</div>
             <p>
-              Сравниваю модели прогноза оттока клиентов интернет-магазина.
-              Проверяю ROC AUC и F1 на обучающей и отложенной выборках, чтобы
-              заметить переобучение.
+              Измените порог риска оттока и проверьте, сколько клиентов
+              попадёт в список для звонка. В карточке клиента видно, какие
+              признаки повысили или снизили оценку LightGBM.
             </p>
             <div class="links">
               <a
@@ -605,6 +606,6 @@
     <script src="models.js?v=2"></script>
     <script src="planning.js?v=1"></script>
     <script src="routes.js"></script>
-    <script src="app.js?v=13"></script>
+    <script src="app.js?v=14"></script>
   </body>
 </html>
