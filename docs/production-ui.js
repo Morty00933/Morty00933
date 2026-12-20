@@ -18,6 +18,17 @@
   const move = $("move").elements,
     record = $("record").elements;
   let model, plans, mode, imported, facts, offset, fit, selected, pending, manualChanged, dirty;
+  let previous;
+  function remember() {
+    previous = { manual: plans.manual, facts: { ...facts }, mode, manualChanged };
+  }
+  $("undo").onclick = () => {
+    if (!previous || dirty) return;
+    plans.manual = previous.manual;
+    ({ facts, mode, manualChanged } = previous);
+    previous = null;
+    render();
+  };
   function resetManual() {
     return !manualChanged || confirm("Заменить ручной план? Переносы и отметки факта будут сброшены.");
   }
@@ -25,6 +36,10 @@
     dirty = true;
     $("notice").textContent = "Условия изменены. Ниже показан предыдущий расчёт. Нажми «Пересчитать».";
     $("download").disabled = true;
+    $("undo").disabled = true;
+    $("copy").disabled = true;
+    closeEditor();
+    $("factory").querySelectorAll("#timeline button, #orders button").forEach(button => button.disabled = true);
   }
   function numberInput(name, value, min, max, locked = false) {
     return (
@@ -146,6 +161,7 @@
     mode = "priority";
     facts = {};
     manualChanged = dirty = fit = false;
+    previous = null;
     offset = 0;
     $("notice").textContent = "";
     $("download").disabled = false;
@@ -196,6 +212,7 @@
       .forEach((b) => b.setAttribute("aria-pressed", false));
   }
   function edit(job, order = job.order) {
+    if (dirty) return;
     closeEditor();
     pending = order;
     selected = job;
@@ -234,14 +251,14 @@
   }
   $("close-edit").onclick = closeEditor;
   function update(job, target, order = job.order) {
+    if (dirty) return;
     try {
       if (mode === "manual" && job && Object.hasOwn(facts, job.id))
         throw new Error("Сначала убери отметку факта по этой партии.");
       const next = factory.edit(model, plans[mode], job?.id, target && { ...target, order: order.id });
-      if (mode !== "manual") {
-        if (!resetManual()) return;
-        facts = {};
-      }
+      if (mode !== "manual" && !resetManual()) return;
+      remember();
+      if (mode !== "manual") facts = {};
       manualChanged = true;
       plans.manual = next;
       mode = "manual";
@@ -265,8 +282,9 @@
   $("remove-job").onclick = () => update(selected, null);
   $("record").onsubmit = (e) => {
     e.preventDefault();
+    if (dirty || (mode !== "manual" && !resetManual())) return;
+    remember();
     if (mode !== "manual") {
-      if (!resetManual()) return;
       plans.manual = plans[mode];
       facts = {};
       mode = "manual";
@@ -276,11 +294,14 @@
     render();
   };
   $("clear-fact").onclick = () => {
+    if (dirty) return;
+    remember();
     delete facts[selected.id];
     render();
   };
   $("copy").onclick = () => {
-    if (!resetManual()) return;
+    if (dirty || !resetManual()) return;
+    remember();
     plans.manual = plans[mode];
     mode = "manual";
     facts = {};
@@ -379,6 +400,7 @@
         true,
       );
       if (!b) continue;
+      b.disabled = dirty;
       b.dataset.id = j.id;
       b.title =
         "Камера " +
@@ -398,7 +420,7 @@
       b.setAttribute("aria-label", b.title);
       b.setAttribute("aria-pressed", false);
       b.onclick = () => edit(j);
-      b.draggable = !done;
+      b.draggable = !dirty && !done;
       b.ondragstart = (e) => {
         drag = j;
         e.dataTransfer.setData("text/plain", j.id);
@@ -424,17 +446,33 @@
   function render() {
     closeEditor();
     modes.forEach((b) => b.setAttribute("aria-pressed", mode === b.dataset.mode));
-    $("copy").disabled = mode === "manual";
+    $("copy").disabled = dirty || mode === "manual";
+    $("undo").hidden = !previous || mode !== "manual";
+    $("undo").disabled = dirty;
     $("comparison").replaceChildren();
+    const reports = {};
     for (const [key, jobs] of Object.entries(plans)) {
       const row = $("comparison").insertRow();
       const report = factory.assess(model, jobs, key === "manual" ? facts : {});
+      reports[key] = report;
       if (key === mode) row.className = "active";
-      [labels[key], jobs.length, fmt(report.made), report.setups, fmt(report.shortage), fmt(report.cost)].forEach(
+      [labels[key], jobs.length, fmt(report.made), ratio(report.busy + report.setups, model.capacity),
+       report.setups, fmt(report.shortage), fmt(report.cost)].forEach(
         (value) => (row.insertCell().textContent = value),
       );
     }
-    const a = factory.assess(model, plans[mode], mode === "manual" ? facts : {});
+    const a = reports[mode];
+    const changed = mode === "manual" && previous;
+    const before = changed && previous.mode === "manual"
+      ? factory.assess(model, previous.manual, previous.facts)
+      : reports[changed ? previous.mode : "priority"];
+    $("difference").textContent = mode === "priority" ? "" :
+      (changed ? "До правки → после" : "По приоритету → " + labels[mode]) +
+      " · выпуск " + fmt(before.made) + " → " + fmt(a.made) + " уп." +
+      " · дефицит " + fmt(before.shortage) + " → " + fmt(a.shortage) + " уп." +
+      " · загрузка " + ratio(before.busy + before.setups, model.capacity) + " → " +
+      ratio(a.busy + a.setups, model.capacity) +
+      " · затраты " + fmt(before.cost) + " → " + fmt(a.cost) + " ₽.";
     const keys = ["crews", "starts", "material"];
     const load = (value, key) => fmt(value) + " / " + fmt(model.limits[key]);
     const [crews, starts, kg] = keys.map((key) => load(Math.max(...a.usage.map((d) => d[key])), key));
@@ -493,6 +531,7 @@
       if (o.planned < o.count) {
         const button = document.createElement("button");
         button.textContent = "+ Партия";
+        button.disabled = dirty;
         button.onclick = () => {
           fit = false;
           jump(Math.max(0, o.due - 14));

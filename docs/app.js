@@ -13,7 +13,7 @@ const roles = {
     title: heading.textContent, intro: intro.textContent.trim(),
     headline: ["Разработка и аналитика", "систем планирования"],
     result: ["kaggle", "Kaggle · Серебро", "60 из 3 462 команд"],
-    example: "accuracy", description: forecast.textContent.trim(),
+    description: forecast.textContent.trim(),
   },
   backend: {
     title: "Python Backend-разработчик",
@@ -21,7 +21,7 @@ const roles = {
     result: ["sql", "23 с → 582 мс", "Остатки за неделю · SQL Server"],
     intro: "Создаю API на FastAPI, выношу долгие операции в Celery и проверяю, что произойдёт при сбое очереди или одновременной записи.",
     note: "Как клиент узнаёт о сбое при индексации документа и когда можно запросить результат.",
-    example: "indexing", action: "Разобрать ответы API", first: ["rag", "forecast", "speech"],
+    action: "Разобрать ответы API",
     description: "В редакторе плана на FastAPI и SQLite проверяю версию при записи. Если два пользователя правят один день, сервер сохраняет первую правку и сообщает второму о конфликте.",
   },
   fullstack: {
@@ -30,7 +30,7 @@ const roles = {
     result: ["workplace", "868 карточек за 5,3 с", "Пакетный прогрев данных"],
     intro: "Разрабатываю интерфейсы на React и TypeScript и серверную часть на Python. Связываю действия пользователя с проверками API и историей изменений.",
     note: "Две вкладки, один план и две разные правки. Показываю, как редактор сохраняет черновик при конфликте версий.",
-    example: "versions", action: "Посмотреть редактор", first: ["forecast", "ppe"],
+    action: "Посмотреть редактор",
     description: "Прогнозист выбирает модель и меняет план на конкретный день. Для совместной работы сделал отдельный редактор на React и FastAPI с историей правок и проверкой версии.",
   },
   data: {
@@ -39,17 +39,17 @@ const roles = {
     result: ["precision", "Около +4 п. п.", "Недельная точность · 708 товаров"],
     intro: "Сравниваю CatBoost, LightGBM и Ridge с календарными моделями и медианами. Проверяю, какой прогноз точнее на пиках и где теряется объём за год.",
     note: "Как выбрать модель на 52 недели, если одна точнее на пиках, а другая лучше оценивает общий объём заказов.",
-    example: "accuracy", action: "Сравнить модели", first: ["forecast", "demand"],
+    action: "Сравнить модели",
     description: "Сравниваю по 39 вариантов прогноза продаж и заказов на 762 учебных товарах. В лаборатории можно изучить признаки ML, смешать два прогноза и проверить выбор модели на следующих неделях.",
     related: "planning",
   },
   planning: {
-    title: "Аналитик систем планирования",
-    headline: ["Аналитик систем", "планирования"],
-    result: ["production-result", "План на 120 дней", "Загрузка термокамер · CP-SAT"],
+    title: "Системный аналитик · производство и запасы",
+    headline: ["Системный аналитик", "производство и запасы"],
+    result: ["production-result", "План на 120 дней", "Рабочий проект · CP-SAT"],
     intro: "Перевожу правила пополнения и производства в требования к системе. Проверяю на контрольных примерах сроки поставки, размер партии и переходящие остатки.",
     note: "Две камеры, пять дней, один ремонт. Как выбрать день остановки, чтобы выполнить приоритетные заказы?",
-    example: "schedule", action: "Составить расписание", first: ["production", "supply"],
+    action: "Составить расписание",
     description: "Разделил прогноз заказов, план выпуска и пополнение по продажам. В рабочем плане можно уточнить объём на день и проверить, как изменится потребность в выпуске.",
     related: "data",
   },
@@ -58,12 +58,13 @@ const roles = {
 const featured = document.querySelector("#featured");
 const screenButton = featured.querySelector(".screen");
 const blurbs = {
-  forecast: "Правки плана по дням. Проверка версий доступна в локальном редакторе.",
-  rag: "Сравните результаты поиска. Можно загрузить Qwen в браузере и проверить, меняется ли выбор цитаты при перестановке источников.",
+  kitchen: "Соберите меню из 18 рецептов. При расчёте покупок общий запас вычитается один раз, даже если блюда выбраны в разных вкладках.",
+  forecast: "Два пользователя меняют один план. Локальный редактор сохраняет черновик при конфликте версий.",
+  rag: "Что происходит с файлом после ответа 202? В локальной версии FastAPI ставит задачу в очередь Celery.",
   ppe: "Проверка видео с камер. Несколько кадров одного нарушения объединяются в эпизод.",
   demand: "Четыре модели прогноза заказов. Разбор ошибок по дням, календарь акций и недельный профиль.",
   supply: "Расчёт заказа с учётом остатков, ожидаемых поставок и размера упаковки.",
-  production: "Сравните приоритет заказов и коротких партий, перенесите выпуск на графике и проверьте дефицит. Горизонт до 120 дней.",
+  production: "Учебный план на 28 дней. Почему загрузка камер растёт, а заказов вовремя отгружают меньше?",
   speech: "Попробуйте распознать запись в браузере или откройте готовый пример. Нажмите на реплику и выгрузите субтитры.",
   support: "Проверьте три черновика ответа. Один можно принять, второй придётся исправить, третий требует специалиста.",
   fraud: "Измените порог Isolation Forest и проверьте, какие из 120 учебных транзакций попадут на проверку.",
@@ -79,7 +80,7 @@ function feature(index) {
   all(".counter").forEach((el) => { el.textContent = number(position + 1) + " / " + number(selection.length); });
   featured.querySelector("h2").textContent = item.querySelector("h3").textContent;
   featured.querySelector("p").textContent = id === "forecast" && (key === "data" || key === "all")
-    ? "Когда медиана точнее CatBoost? Сравните ошибки на пиках и проверьте, помогает ли подбор модели для каждого товара."
+    ? "39 вариантов прогноза заказов. Какая модель точнее в пиковые недели и какая лучше сохраняет годовой объём?"
     : blurbs[id];
   featured.querySelector(".stack").textContent = item.querySelector(".stack").textContent;
   const img = item.querySelector("img");
@@ -91,6 +92,7 @@ function feature(index) {
   const tour = item.querySelector("[data-tour]");
   const watch = document.querySelector("#watch-featured");
   watch.hidden = !tour;
+  if (tour) watch.textContent = tour.textContent;
   watch.onclick = tour ? () => watchTour(tour) : null;
   const [main, more] = all("#featured .cta a");
   const [first, second] = item.querySelectorAll(".links a");
@@ -99,6 +101,8 @@ function feature(index) {
   main.textContent = first.textContent.trim() + " ↗";
   more.href = (study || second).href;
   more.textContent = study ? "Архитектура" : second.textContent.trim() + " ↗";
+  const action = featuredAction(key, id);
+  if (action) linkCase(more, action);
   featured.hidden = false;
 }
 const [backward, forward] = all(".arrows button");
@@ -124,7 +128,7 @@ document.addEventListener("keydown", (e) => {
 function filter(button) {
   select(filters, button);
   const key = button.dataset.filter;
-  const role = roles[key];
+  const role = { ...roles[key], ...portfolioProfile(key) };
   const [line, subline] = role.headline;
   const subtitle = document.createElement("span");
   subtitle.textContent = subline;
@@ -135,53 +139,46 @@ function filter(button) {
   highlight.querySelector("strong").textContent = metric;
   highlight.querySelector("span").textContent = context;
   const resume = document.querySelector("#resume");
-  resume.href = "Albert-Salmanov" + (key === "all" ? "" : "-" + key) + ".pdf";
+  resume.href = role.resume;
   resume.setAttribute("aria-label", "Скачать резюме в PDF · " + role.title);
-  const first = role.first || [];
-  const rank = (item) => first.includes(item.id) ? first.indexOf(item.id) : first.length;
-  cards.append(...[...projects].sort((a, b) => rank(a) - rank(b)));
-  projects.forEach((item) => {
-    item.hidden = key !== "all" && !item.dataset.group.split(" ").includes(key);
-  });
-  document.querySelector("#count").textContent = projects.filter((p) => !p.hidden).length;
+  selection = orderProjects(cards, projects, key);
+  document.querySelector("#count").textContent = selection.length;
   heading.textContent = role.title;
   intro.textContent = role.intro;
   document.title = "Альберт Сальманов — " + role.title;
   forecast.textContent = role.description;
   const { annual, href, label } = portfolioRoute(key);
-  document.querySelector("#language").href = "en.html?role=" + key + "#projects";
+  document.querySelector("#language").href = role.language;
   document.querySelector("#models").hidden = !annual;
   document.querySelector("#forecast .stack").textContent = annual
     ? "CatBoost · LightGBM · Ridge · Календарные модели" : "Python · FastAPI · React · TypeScript";
   const link = document.querySelector("#forecast .links a");
   link.href = document.querySelector("#forecast .shot").href = href;
   link.textContent = label;
+  const study = document.querySelector("#forecast .study-link");
+  linkCase(study, key === "fullstack" || key === "backend" ? featuredAction(key, "forecast") : ["cases/forecaster.html", "Разбор модели"]);
   const image = document.querySelector("#forecast img");
   image.src = annual ? "annual.png" : "forecaster.png";
   image.alt = annual ? "Годовое сравнение прогнозов" : "График заказов и план по дням в Forecaster";
   const focus = document.querySelector("#focus");
   focus.hidden = key === "all";
+  const related = document.querySelector("#related");
+  related.hidden = !role.related;
+  document.querySelector("#rules-link").hidden = key !== "planning";
   if (!focus.hidden) {
     document.querySelector("#focus-note").textContent = role.note;
     const link = document.querySelector("#focus-link");
     link.href = "#" + role.example;
     link.textContent = role.action;
-    const related = document.querySelector("#related");
-    related.hidden = !role.related;
     if (role.related) {
-      related.href = "?role=" + role.related + "#projects";
+      related.href = "?role=" + role.related;
       related.textContent = roles[role.related].title + " →";
     }
   }
-  selection = [...cards.children].filter((card) => !card.hidden);
   feature(0);
   const main = document.getElementById(role.example);
   document.querySelector("#cases").append(main, ...cases.filter((item) => item !== main));
   cases.forEach((item) => { item.open = item === main; });
-}
-function openCase() {
-  const target = cases.find((item) => "#" + item.id === location.hash);
-  if (target) target.open = true;
 }
 let active;
 function restore() {
@@ -189,23 +186,23 @@ function restore() {
   const button = filters.find((b) => b.dataset.filter === key) || filters.find((b) => b.dataset.filter === "all");
   if (active !== button) filter(button);
   active = button;
-  openCase();
+  const target = cases.find(item => "#" + item.id === location.hash);
+  if (target) target.open = true;
 }
 filters.forEach((button) => {
   button.onclick = () => {
     const url = new URL(location.href);
-    url.searchParams.set("role", button.dataset.filter);
-    url.hash = button.dataset.filter === "all" ? "catalog" : "projects";
+    if (button.dataset.filter === "all") url.searchParams.delete("role");
+    else url.searchParams.set("role", button.dataset.filter);
+    url.hash = button.dataset.filter === "all" ? "catalog" : "";
     if (url.href !== location.href) history.pushState(null, "", url);
     restore();
-    document.querySelector(url.hash).scrollIntoView({ behavior: "instant" });
+    if (url.hash) document.querySelector(url.hash).scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
   };
 });
 window.addEventListener("popstate", restore);
-window.addEventListener("hashchange", openCase);
-document.querySelector("#focus-link").onclick = (event) => {
-  document.getElementById(event.currentTarget.hash.slice(1)).open = true;
-};
+enableCaseLinks();
 
 const batchForm = document.querySelector("#batch-form");
 function calculateBatch() {
@@ -236,23 +233,17 @@ calculateBatch();
 
 
 const options = all(".choice button");
-const rows = [
-  [
-    "91,18%",
-    "−0,89%",
-    "21,40%",
-    "Для общего плана я выбрал ансамбль. На каждые 10 000 заказанных упаковок он недооценил объём примерно на 89. На пиках его ошибка выше.",
-  ],
-  [
-    "92,01%",
-    "−6,51%",
-    "12,44%",
-    "Эта модель точнее на пиках, но на каждые 10 000 упаковок недосчиталась примерно 651. Для общего плана такое отклонение выходит за пределы 5%.",
-  ],
-];
 function show(i) {
   select(options, options[i]);
-  const [fa, bias, peak, note] = rows[i];
+  const row = orderComparison()[i];
+  if (!row) {
+    document.querySelector("#result").textContent = "Нет данных для сравнения. Обновите страницу или откройте методику.";
+    return;
+  }
+  const [fa, bias, peak] = [row.fa, row.bias, row.peak_error].map(value => metricPercent(value, "ru"));
+  const note = i === 0
+    ? "Выбрал ансамбль для годового объёма. Он укладывается в пределы ±5% по смещению, но сильнее ошибается на пиках."
+    : "Календарная модель точнее на пиках. За год объём занижен больше чем на 5%, поэтому для общего плана я её не выбрал.";
   document.querySelector("#result").innerHTML =
     '<div class="metrics"><span>Точность FA<b>' +
     fa +
@@ -274,6 +265,17 @@ function watchTour(button) {
   video.setAttribute("aria-label", button.dataset.summary);
   video.poster = item.querySelector("img").src;
   if (video.getAttribute("src") !== button.dataset.tour) {
+    video.replaceChildren();
+    if (button.dataset.captions) {
+      for (const [srclang, label] of [["ru", "Русский"], ["en", "English"]]) {
+        const track = document.createElement("track");
+        track.kind = "subtitles";
+        track.srclang = srclang;
+        track.label = label;
+        track.src = "captions/" + button.dataset.captions + "." + srclang + ".vtt";
+        video.append(track);
+      }
+    }
     video.src = button.dataset.tour;
   }
   dialog.showModal();

@@ -21,7 +21,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="oswald.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="style.css?v=10" />
+    <link rel="stylesheet" href="style.css?v=11" />
     <link rel="stylesheet" href="lab.css?v=1" />
   </head>
   <body>
@@ -48,7 +48,7 @@
         <h1>Разработка и аналитика<br><span>систем планирования</span></h1>
         <div class="distinction">
           <a id="highlight" href="#kaggle"><strong>Kaggle · Серебро</strong><span>60 из 3 462 команд</span></a>
-          <a id="resume" href="Albert-Salmanov.pdf" download>Скачать резюме ↓</a>
+          <a id="resume" href="Albert-Salmanov.pdf" download>Скачать резюме · PDF ↓</a>
         </div>
       </div>
       <section class="wrap" id="projects" tabindex="-1" aria-label="Проекты по направлениям">
@@ -57,6 +57,22 @@
           <button data-filter="fullstack">Fullstack</button>
           <button data-filter="data">Прогнозирование</button>
           <button data-filter="planning">Системы планирования</button>
+        </div>
+        <div id="featured" hidden aria-label="Избранные проекты" role="region">
+          <div class="summary" aria-live="polite" aria-atomic="true">
+            <div class="counter"></div>
+            <h2></h2>
+            <p></p>
+            <div class="stack"></div>
+          </div>
+          <div class="cta"><a class="btn"></a><a></a></div>
+          <div class="arrows">
+            <button aria-label="Предыдущий проект">←</button>
+            <span class="counter" aria-hidden="true"></span>
+            <button aria-label="Следующий проект">→</button>
+            <button id="watch-featured" aria-haspopup="dialog" hidden>Видео · 24 с</button>
+          </div>
+          <button class="screen" aria-haspopup="dialog"><img alt=""></button>
         </div>
         <section id="models" aria-labelledby="model-title">
           <div class="lab-head">
@@ -109,22 +125,6 @@
             <div class="links"><a href="https://github.com/Morty00933/forecast-ml">Код и результаты эксперимента ↗</a></div>
           </details>
         </section>
-        <div id="featured" hidden aria-label="Избранные проекты" role="region">
-          <div class="summary" aria-live="polite" aria-atomic="true">
-            <div class="counter"></div>
-            <h2></h2>
-            <p></p>
-            <div class="stack"></div>
-          </div>
-          <div class="cta"><a class="btn"></a><a></a></div>
-          <div class="arrows">
-            <button aria-label="Предыдущий проект">←</button>
-            <span class="counter" aria-hidden="true"></span>
-            <button aria-label="Следующий проект">→</button>
-            <button id="watch-featured" aria-haspopup="dialog" hidden>▶ Обзор · 24 с</button>
-          </div>
-          <button class="screen" aria-haspopup="dialog"><img alt=""></button>
-        </div>
         <div class="profile">
           <div>
             <h2 class="role">Разработка и планирование спроса</h2>
@@ -135,11 +135,12 @@
           <div id="focus" hidden>
             <h3 id="focus-title">Пример задачи</h3>
             <p id="focus-note"></p>
-            <a href="#cases" id="focus-link">Разобрать пример</a>
+            <div class="links"><a href="#cases" id="focus-link">Разобрать пример</a>
+              <a id="rules-link" hidden href="https://github.com/Morty00933/Morty00933/blob/main/planning.md">Правила автозаказа</a></div>
           </div>
         </div>
         <div class="heading" id="catalog">
-          <h2>Проекты и задачи <span id="count" aria-live="polite">10</span></h2>
+<h2>Проекты и задачи <span id="count" aria-live="polite">11</span></h2>
           <button data-filter="all">Все направления</button>
         </div>
         <div class="cards">
@@ -160,8 +161,8 @@
               <a href="https://morty00933.github.io/forecaster/#lab"
                 >Сравнить модели</a
               ><a href="https://github.com/Morty00933/forecaster">Код</a
-              ><a href="cases/forecaster.html">Архитектура</a>
-              <button id="watch" data-tour="tour.mp4?v=7" data-summary="Сравнение моделей, объяснение прогноза и сценарий акции" aria-haspopup="dialog">Видео · 24 с</button>
+              ><a class="study-link" href="cases/forecaster.html">Разбор модели</a>
+              <button id="watch" data-tour="tour.mp4?v=8" data-captions="forecaster" data-summary="Сравнение моделей, объяснение прогноза и сценарий акции" aria-haspopup="dialog">Видео · 24 с</button>
             </div>
           </article>
           <article id="rag" data-group="backend fullstack">
@@ -176,14 +177,14 @@
               отдельным запросом.
             </p>
             <div class="links">
-              <a href="rag-demo/">Попробовать поиск</a>
+              <a href="rag-demo/">Поиск в браузере</a>
               <a href="cases/rag.html">Архитектура</a>
               <a href="https://github.com/Morty00933/rag_chatbot_2"
                 >Код и запуск</a
               ><a
                 href="https://github.com/Morty00933/rag_chatbot_2/blob/main/backend/tests/test_jobs.py"
                 >Тесты API</a>
-              <button data-tour="rag-demo/tour.mp4" data-summary="Поиск по документам, ответ и проверка источника в браузерном демо" aria-haspopup="dialog">Видео · 24 с</button>
+              <button data-tour="rag-demo/tour.mp4?v=8" data-captions="rag" data-summary="Поиск по документам, ответ и проверка источника в браузерном демо" aria-haspopup="dialog">Видео · 24 с</button>
             </div>
           </article>
           <article id="ppe" data-group="fullstack">
@@ -208,7 +209,7 @@
               ><a href="https://morty00933.github.io/ppe-review/#compare">Сравнить модели</a
               ><a href="https://github.com/Morty00933/ppe-review">Код и локальная модель</a
               ><a href="cases/ppe.html">Архитектура</a>
-              <button data-tour="ppe-tour.mp4" data-summary="Отметка на видео, проверка маски, решение оператора и выгрузка журнала" aria-haspopup="dialog">Видео · 24 с</button>
+              <button data-tour="ppe-tour.mp4?v=8" data-captions="ppe" data-summary="Проверка маски, выгрузка журнала и учебный пример объединения кадров в эпизоды" aria-haspopup="dialog">Видео · 24 с</button>
             </div>
           </article>
           <article id="demand" data-group="data planning">
@@ -230,7 +231,7 @@
               ><a href="https://morty00933.github.io/demand-lab/#import">Прогноз из Excel</a
               ><a href="https://github.com/Morty00933/demand-lab">Код</a
               ><a href="cases/demand.html">Архитектура</a>
-              <button data-tour="demand-tour.mp4" data-summary="Разбор ошибки прогноза, сравнение четырёх моделей, промо и профиль недели" aria-haspopup="dialog">Видео · 24 с</button>
+              <button data-tour="demand-tour.mp4?v=8" data-captions="demand" data-summary="Разбор ошибки прогноза, сравнение четырёх моделей, промо и профиль недели" aria-haspopup="dialog">Видео · 24 с</button>
             </div>
           </article>
           <article id="supply" data-group="planning data">
@@ -248,15 +249,15 @@
           </article>
           <article id="production" data-group="planning">
             <a class="shot" href="production-planning.html">
-              <img loading="lazy" src="gantt.svg" alt="Диаграмма Ганта при ремонте в среду. Две партии Б и пять А" />
+              <img loading="lazy" src="gantt.png" alt="План на 28 дней и загрузка трёх термокамер" />
             </a>
             <h3>Production Planning</h3>
             <div class="stack">Python · OR-Tools CP-SAT · Диаграмма Ганта</div>
-            <p>Планирую загрузку 2–4 термокамер на 7–120 дней с учётом сырья, бригад и ремонтов. Сравниваю затраты и дефицит. Для пятидневной задачи отдельно проверяю оптимум CP-SAT.</p>
+            <p>В браузере эвристика распределяет партии между 2–4 термокамерами на 7–120 дней. Для двух камер и пяти дней отдельно проверил 396 расписаний с CP-SAT.</p>
             <div class="links">
-              <a href="production-planning.html">Открыть диаграмму Ганта</a>
+              <a href="production-planning.html">Открыть Гант</a>
               <a href="cases/production.html">Архитектура</a>
-              <button data-tour="production-tour.mp4" data-summary="График партий, затраты и план-факт" aria-haspopup="dialog">Видео · 24 с</button>
+              <button data-tour="production-tour.mp4?v=8" data-captions="production" data-summary="Сравнение расписаний, переналадка и фактический выпуск" aria-haspopup="dialog">Видео · 24 с</button>
               <a href="https://morty00933.github.io/forecaster/#production">План выпуска в Forecaster</a>
               <a href="https://github.com/Morty00933/forecaster/blob/main/docs/production.md">Правила расчёта</a>
             </div>
@@ -329,6 +330,22 @@
               >
             </div>
           </article>
+          <article id="kitchen" data-group="fullstack">
+            <a class="shot" href="https://morty00933.github.io/chto-doma-demo/">
+              <img loading="lazy" src="kitchen.png" alt="Что дома. Подбор блюд по продуктам и доступной технике" />
+            </a>
+            <h3>Что дома</h3>
+            <div class="stack">JavaScript · Web Locks · localStorage</div>
+            <p>
+              Запаса феты хватит на фриттату или брускетту. А если приготовить обе?
+              Добавьте их в меню на двоих и проверьте, почему в списке покупок окажется 40 г феты.
+            </p>
+            <div class="links">
+              <a href="https://morty00933.github.io/chto-doma-demo/">Собрать меню</a>
+              <a href="https://github.com/Morty00933/chto-doma-demo" aria-label="Что дома на GitHub">GitHub</a>
+              <button data-tour="kitchen-tour.mp4" data-summary="Два рецепта, общая корзина и пересчёт порций" aria-haspopup="dialog">Видео · 26 с</button>
+            </div>
+          </article>
           <article id="churn" data-group="data">
             <a class="shot" href="churn-demo/">
               <img loading="lazy" src="churn.svg" alt="Пример выбора порога риска оттока" />
@@ -356,7 +373,7 @@
       <section class="wrap" id="cases">
         <h2>Разборы решений</h2>
         <details id="accuracy" open>
-          <summary>Когда точность 91,18% лучше, чем 92,01%?</summary>
+          <summary>Какой прогноз выбрать для годового плана и для пиков?</summary>
           <p>
             Для прогноза заказов в Forecaster сравнил 39 624 пары «товар и неделя» на учебных данных.
             Для общего плана допустил отклонение объёма до 5% в обе стороны.
@@ -395,6 +412,7 @@
         </details>
         <details id="schedule">
           <summary>Успеют ли две камеры выполнить заказ к пятнице?</summary>
+          <p>В учебном плане на 28 дней, если начать с коротких партий, загрузка растёт с 93% до 99%. Из-за дополнительных переналадок дефицит тоже растёт, с 90 до 230 упаковок. В <a href="production-planning.html">интерактивной диаграмме</a> работает эвристика. Ниже отдельный пятидневный пример с CP-SAT.</p>
           <p>Партию А можно приготовить за день в любой камере. Для Б нужны два дня подряд
             в первой камере. CP-SAT отдаёт приоритет Б. Второй способ сначала размещает короткие партии А.</p>
           <form id="schedule-form">
@@ -448,7 +466,7 @@
         <details id="indexing">
           <summary>Что вернёт API, если очередь недоступна?</summary>
           <p>В RAG Chatbot пользователь может дождаться обработки в интерфейсе или поставить файл
-            в очередь через API. Для фоновой загрузки проверяю три исхода.</p>
+            в очередь через API. Это локальная версия с Celery и Qdrant. В браузерном демо доступен лексический поиск и выбор цитаты с Qwen. Для фоновой загрузки проверяю три исхода.</p>
           <div class="events">
             <div><b>202</b><span>Задача принята. По номеру можно проверить статус. Число фрагментов появится после успешной индексации.</span></div>
             <div><b>400</b><span>Файл пустой или содержит недопустимые данные. До очереди он не дойдёт.</span></div>
@@ -481,9 +499,9 @@
           <div>
             <h3>Серебряная медаль Kaggle</h3>
             <p>March Machine Learning Mania 2026</p>
-              <p>XGBoost, LightGBM, CatBoost, MLP, Bradley–Terry и Elo. Проверка по сезонам и калибровка вероятностей.</p>
+            <p>XGBoost, LightGBM, CatBoost, MLP, Bradley–Terry и Elo. Проверка по сезонам и калибровка вероятностей.</p>
             <p><strong>60-е место из 3 462 команд</strong> · топ-1,73%</p>
-              <a href="kaggle.html">Эксперимент с Brier Score →</a>
+            <a href="kaggle.html">Эксперимент с Brier Score →</a>
             <a href="kaggle-march-mania-2026.png">Сертификат</a>
             <a href="https://github.com/Morty00933/march-ml-mania-2026">Модели и код</a>
           </div>
@@ -520,7 +538,7 @@
           <div id="production-result">
             <h3>Планирование производства</h3>
             <p class="measure"><strong>120 дней</strong></p>
-            <p>В OR-Tools CP-SAT составил план загрузки термокамер на 120 дней.
+            <p>В рабочем проекте с OR-Tools CP-SAT получил допустимый план загрузки термокамер на 120 дней.
               На контрольном запуске все 100 задействованных камеродней уложились
               в заданный диапазон загрузки. Проверил запись 323 строк без дублей.</p>
           </div>
@@ -540,7 +558,7 @@
             <h3>Покрытие прогноза</h3>
             <p class="measure"><span>77,1%</span> <strong>99,8%</strong></p>
             <p>Для редких заказов добавил расчёт по более длинной истории.
-              На контрольной выборке прогноз получили 1 697 из 1 700 пар «клиент — товар».
+              На контрольной выборке число пар «клиент — товар» с прогнозом выросло с 1 311 до 1 697 из 1 700.
               У трёх пар не хватило истории.</p>
           </div>
           <div>
@@ -566,7 +584,7 @@
             прогноз заказов на 14 дней примерно для 600 товаров. Публичные демо работают на учебных данных.</p>
           <p><strong>Ноябрь 2024 — август 2025 · Разработчик на Unity</strong><br>
             Программировал игровые механики и взаимодействия объектов на C#.</p>
-          <p>Казань · КФУ, информационные системы и технологии, бакалавриат, 2025.
+          <p>Казань · Казанский федеральный университет (КФУ), информационные системы и технологии, бакалавриат, 2025.
             Школа 21 и летняя школа системных аналитиков.</p>
         </div>
       </section>
@@ -605,7 +623,7 @@
     <script src="scores.js?v=2"></script>
     <script src="models.js?v=2"></script>
     <script src="planning.js?v=1"></script>
-    <script src="routes.js"></script>
-    <script src="app.js?v=14"></script>
+    <script src="routes.js?v=2"></script>
+    <script src="app.js?v=16"></script>
   </body>
 </html>

@@ -35,8 +35,11 @@
         <div class="cta"><a class="btn" href="../rag-demo/">Open demo ↗</a><a href="https://github.com/Morty00933/rag_chatbot_2">Source ↗</a></div>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="../rag-demo/preview.png" aria-label="RAG Chatbot · 24-second walkthrough" src="../rag-demo/tour.mp4"></video>
-        <figcaption>24-second walkthrough · Demo interface in Russian</figcaption>
+        <video controls playsinline preload="none" poster="../rag-demo/preview.png" aria-label="RAG Chatbot · 24-second walkthrough" src="../rag-demo/tour.mp4?v=8">
+          <track kind="subtitles" srclang="en" label="English" src="../captions/rag.en.vtt" default>
+          <track kind="subtitles" srclang="ru" label="Русский" src="../captions/rag.ru.vtt">
+        </video>
+        <figcaption>24-second walkthrough · Russian interface with English subtitles</figcaption>
       </figure>
     </div>
     <section aria-labelledby="flow-title">
@@ -51,7 +54,8 @@
     <section class="decision"><h2>Accepted and indexed</h2><p>POST /ingest/jobs returns 202 and an identifier. A chunk count is available after SUCCESS. When the broker is offline, the API returns 503 without leaking connection details. Even an unknown job ID can produce PENDING.</p></section>
     <section class="decision"><h2>Repeat uploads</h2><p>Name and content determine the document identifier. Uploading the same file updates existing index points. Editing the text creates a separate document.</p></section>
     <section class="decision"><h2>Citations</h2><p>Two files can both have a first chunk. Each citation therefore follows the position of its excerpt in the question context. A high retrieval score alone cannot verify the answer.</p></section>
-    <section class="decision trial"><h2>Try it</h2><div><p>Ask about tickets and compare the two search methods. An optional Qwen download enables local excerpt selection. Check the suggested quote against the document.</p>
+    <section class="decision"><h2>What the tests missed</h2><p>A clean build returned HTTP 500 on the first job. Tests had used a mock queue. I pinned compatible versions of Celery, Kombu and the Redis client and added a driver check. I then submitted one file twice in Docker, verified that Qdrant held a single point and stopped Redis to check the 503 response.</p></section>
+    <section class="decision trial"><h2>26 demo questions</h2><div><p>Of 20 answerable questions, whole words produced 15 correct quotes and word prefixes produced 18. On six unanswerable questions both methods abstained four times and returned two misleading quotes. Try “Какой лимит на такси?” (taxi fare limit). The policy asks for a receipt but gives no amount. These scores cover lexical search. Qwen can optionally choose a retrieved quote, while Qdrant runs in the local stack.</p>
       <div class="links"><a href="../rag-demo/">Open demo ↗</a><a href="https://github.com/Morty00933/rag_chatbot_2/blob/main/backend/tests/test_jobs.py">Tests ↗</a></div>
     </div></section>
   </main>

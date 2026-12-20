@@ -35,8 +35,11 @@
         <div class="cta"><a class="btn" href="https://morty00933.github.io/forecaster/#lab">Open demo ↗</a><a href="https://github.com/Morty00933/forecaster">Source ↗</a></div>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="../annual.png" aria-label="Forecaster · 24-second walkthrough" src="../tour.mp4?v=7"></video>
-        <figcaption>24-second walkthrough · Demo interface in Russian</figcaption>
+        <video controls playsinline preload="none" poster="../annual.png" aria-label="Forecaster · 24-second walkthrough" src="../tour.mp4?v=8">
+          <track kind="subtitles" srclang="en" label="English" src="../captions/forecaster.en.vtt" default>
+          <track kind="subtitles" srclang="ru" label="Русский" src="../captions/forecaster.ru.vtt">
+        </video>
+        <figcaption>24-second walkthrough · Russian interface with English subtitles</figcaption>
       </figure>
     </div>
     <section aria-labelledby="flow-title">
@@ -48,10 +51,10 @@
         <li><span aria-hidden="true">04</span><strong>Selection</strong>Compare with last year and check signed bias</li>
       </ol>
     </section>
-    <section class="decision"><h2>Why I chose a blend</h2><p>The event model reached 92.01% forecast accuracy but underestimated orders by 6.51%. That leaves 651 packs missing for every 10,000 ordered. I set a 5% bias limit. A blend of 95% LightGBM and 5% of last year reached 91.18% accuracy with −0.89% bias.</p></section>
-    <section class="decision"><h2>The cost at peaks</h2><p>Peak error rose from 12.44% to 21.40%. I counted every week at each product’s maximum actual volume. This choice needs validation on a new period before using it for peak capacity planning.</p></section>
+    <section class="decision"><h2>Why I chose a blend</h2><p>The event model reached 92.01% forecast accuracy but underestimated orders by 6.51%. That leaves 651 packs missing for every 10,000 ordered. I set a 5% bias limit. A blend of 95% LightGBM and 5% of last year reached 91.17% accuracy with −1.01% bias.</p></section>
+    <section class="decision"><h2>The cost at peaks</h2><p>Peak error rose from 12.44% to 21.44%. I counted every week at each product’s maximum actual volume. This choice needs validation on a new period before using it for peak capacity planning.</p></section>
     <section class="decision"><h2>Editing a shared plan</h2><p>In the separate local editor, React sends a revision with each edit. FastAPI compares it inside a SQLite transaction. A 409 response lets the planner compare the draft with a newer saved value.</p></section>
-    <section class="decision"><h2>Explaining one forecast</h2><p>For almond croissants in the week of 30 December 2024, LightGBM predicts 52.3 packs. Fifteen feature contributions add 2.3 packs to a base of 50. I check the SHAP sum against the prediction before rounding. Promotion shifts use a separate calendar model.</p></section>
+    <section class="decision"><h2>Explaining one forecast</h2><p>For almond croissants in the week of 30 December 2024, LightGBM predicts 52.9 packs. Fifteen feature contributions add 2.9 packs to a base of 50. I check the SHAP sum against the prediction before rounding. Promotion shifts use a separate calendar model.</p></section>
     <section class="decision trial"><h2>Try it</h2><div><p>Open historical orders and use per-SKU selection. Pick models on the first 26 weeks and inspect the errors on the remaining 26. Then open Experiments to compare annual and quarterly updates.</p>
       <div class="links"><a href="https://morty00933.github.io/forecaster/#lab">Open demo ↗</a><a href="https://github.com/Morty00933/forecaster/blob/main/review/test_api.py">Tests ↗</a></div>
     </div></section>

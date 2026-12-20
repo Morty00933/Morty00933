@@ -22,23 +22,20 @@
 .study footer .wrap { padding-block:28px 48px }
 .study a:not(.brand,.btn):hover,.international a:not(.brand,.btn):hover {text-decoration:underline;text-underline-offset:4px}
 .back { min-height:44px;display:inline-flex;align-items:center }
-.international .filters { flex-wrap:wrap; gap:0 4% }
-.international #projects { scroll-margin-top:0 }
+.international .filters { gap:0 4% }
 .international .locale, .study .locale { margin-right:auto }
 .international .cards h3 { margin-top:6px }
-.international .hero { border-bottom:1px solid var(--line); margin-bottom:18px }
 .international .profile { margin:32px 0 }
 .international .profile p { max-width:56ch }
-.international .hero p { margin:14px 0 0;max-width:60ch }
-.international .intro { padding-right:5% }
 .international .outcomes { gap:28px }
 .international .outcomes p { margin-bottom:0 }
 .international .measure { margin-top:10px }
-.international .filters a { min-height:52px; padding:12px 0; border-bottom:3px solid transparent }
+.international .filters a { min-height:48px; padding:10px 0; border-bottom:3px solid transparent }
 .international .filters a[aria-current="true"] { border-color:var(--mint);color:var(--mint) }
 .international .links {row-gap:0}
 .international .links > * {display:inline-flex; align-items:center;min-height:44px}
-.international .distinction a {line-height:1.6}
+.international .heading a { color:var(--mint); display:inline-flex; align-items:center; min-height:44px }
+.international .screen { cursor:pointer }
 @media (max-width:890px) {
   .study .opening { grid-template-columns:minmax(0,1fr); gap:25px; padding:26px 0 }
   .study .opening p { max-width:66ch }
@@ -49,14 +46,10 @@
   .flow span { float:right; margin-left:6px }
   .flow li:not(:last-child)::after { content:'↓'; right:auto; left:18px; top:calc(100% - 5px) }
   .decision { grid-template-columns:minmax(0,1fr); gap:12px }
-  .international .hero { grid-template-columns:minmax(0,1fr); gap:18px }
-  .international .intro { padding-right:0 }
-  .international .distinction { border:0; padding:0 }
 }
 @media (max-width:740px) {
   .international .filters a { font-size:15px; text-align:center;display:grid;place-items:center;min-height:46px;padding:6px 0 }
-  .international .filters a:first-child {grid-column:span 2}
   .international .locale, .study .locale { margin-right:0 }
   .study .bar {padding-block:6px}
-  .study .back {width:100%; min-height:32px; font-size:15px}
+  .study .back {width:100%; min-height:44px; font-size:15px}
 }

@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+Three chambers run at 93% utilisation. The shortfall is 90 packs.
+
+00:00:04.000 --> 00:00:08.000
+Running shorter batches first raises utilisation to 99%.
+
+00:00:08.000 --> 00:00:12.000
+Changeovers take 21 chamber-days instead of 12. Shortfall rises to 230 packs.
+
+00:00:12.000 --> 00:00:16.000
+I restore the priority schedule. The first batch calls for 120 packs.
+
+00:00:16.000 --> 00:00:20.000
+I record 93 packs produced. The batch is 27 packs short.
+
+00:00:20.000 --> 00:00:24.000
+Undo removes the actual. A blank entry leaves the batch out of the comparison.

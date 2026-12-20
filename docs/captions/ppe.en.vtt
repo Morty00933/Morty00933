@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+I open the sample video in the archive.
+
+00:00:04.000 --> 00:00:08.000
+At two seconds the mask is below the nose.
+
+00:00:08.000 --> 00:00:12.000
+I flag a mask issue and add the frame to the review queue.
+
+00:00:12.000 --> 00:00:16.000
+I zoom in, add a note and confirm the violation.
+
+00:00:16.000 --> 00:00:20.000
+I export the time, decision and comment to CSV.
+
+00:00:20.000 --> 00:00:24.000
+A separate synthetic example groups seven frames into four events.

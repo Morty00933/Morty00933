@@ -35,7 +35,10 @@
         <div class="cta"><a class="btn" href="../rag-demo/">Открыть демо ↗</a><a href="https://github.com/Morty00933/rag_chatbot_2">Код ↗</a></div>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="../rag-demo/preview.png" aria-label="RAG Chatbot · Видеообзор за 24 секунды" src="../rag-demo/tour.mp4"></video>
+        <video controls playsinline preload="none" poster="../rag-demo/preview.png" aria-label="RAG Chatbot · Видеообзор за 24 секунды" src="../rag-demo/tour.mp4?v=8">
+          <track kind="subtitles" srclang="en" label="English" src="../captions/rag.en.vtt">
+          <track kind="subtitles" srclang="ru" label="Русский" src="../captions/rag.ru.vtt">
+        </video>
         <figcaption>Видеообзор за 24 секунды · Учебный пример</figcaption>
       </figure>
     </div>
@@ -51,7 +54,8 @@
     <section class="decision"><h2>Принять файл и обработать его</h2><p>POST /ingest/jobs возвращает 202 и идентификатор. Число фрагментов появляется только после SUCCESS. Если очередь недоступна, API отвечает 503 без параметров подключения. PENDING возможен даже для неизвестного номера.</p></section>
     <section class="decision"><h2>Повторная загрузка</h2><p>Идентификатор зависит от имени файла и его содержимого. Повтор обновит те же точки индекса. После изменения текста появляется отдельный документ.</p></section>
     <section class="decision"><h2>Проверка цитат</h2><p>Первый фрагмент может быть у каждого из двух файлов. Поэтому номер ссылки привязан к позиции в контексте вопроса. Высокое сходство при поиске само по себе не подтверждает ответ.</p></section>
-    <section class="decision trial"><h2>Как проверить</h2><div><p>В браузерном демо задай вопрос о заявках и сравни два способа поиска. После отдельной загрузки Qwen можно выбрать цитату локально. Проверь предложенный фрагмент в исходном документе.</p>
+    <section class="decision"><h2>Что пропустили тесты</h2><p>При первой отправке задания чистая сборка вернула HTTP 500. В тестах очередь заменял имитатор. Закрепил совместимые версии Celery, Kombu и клиента Redis, добавил проверку загрузки драйвера. В Docker отправил один файл дважды и получил одну запись в Qdrant. Остановил Redis и проверил ответ 503.</p></section>
+    <section class="decision trial"><h2>26 вопросов в демо</h2><div><p>Из 20 вопросов с ответом поиск по целым словам нашёл верную цитату для 15, по началу слова — для 18. На шести вопросах без ответа оба метода дали четыре верных отказа и две ошибочные цитаты. Спроси про лимит на такси. В тексте есть требование приложить чек, сумма не указана. Эти числа относятся к поиску по словам. Qwen может отдельно выбрать одну из уже найденных цитат. Поиск Qdrant доступен на локальном стенде.</p>
       <div class="links"><a href="../rag-demo/">Открыть демо ↗</a><a href="https://github.com/Morty00933/rag_chatbot_2/blob/main/backend/tests/test_jobs.py">Тесты ↗</a></div>
     </div></section>
   </main>

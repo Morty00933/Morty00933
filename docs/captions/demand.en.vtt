@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+Orders total 444 units over two weeks. Forecast accuracy is 95%.
+
+00:00:04.000 --> 00:00:08.000
+The largest miss is on July 20. The forecast overshoots by 4.3 units.
+
+00:00:08.000 --> 00:00:12.000
+I compare four models on the same 14 days.
+
+00:00:12.000 --> 00:00:16.000
+Across 56 days, LightGBM misses by about two units per day on average.
+
+00:00:16.000 --> 00:00:20.000
+Removing the promotion reduces the two-week forecast by 30.1 units.
+
+00:00:20.000 --> 00:00:24.000
+Historically, Saturdays average the most orders outside promotions.

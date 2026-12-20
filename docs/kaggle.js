@@ -22,6 +22,7 @@ if (typeof document !== "undefined") {
     buttons.forEach(b=>b.setAttribute("aria-pressed",Number(b.value)===y));
   }
   buttons.forEach(b=>b.onclick=()=>{y=Number(b.value);paint();});
+  document.getElementById("reset").onclick=()=>{y=1;chance.value=chance.defaultValue;paint();};
   chance.oninput=paint;
   paint();
 }

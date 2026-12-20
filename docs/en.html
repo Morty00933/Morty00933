@@ -18,8 +18,8 @@
   <link rel="alternate" hreflang="en" href="https://morty00933.github.io/Morty00933/en.html">
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="oswald.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=10">
-  <link rel="stylesheet" href="stories.css">
+  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="stories.css?v=2">
 </head>
 <body class="international">
   <a class="skip" href="#projects">Skip to projects</a>
@@ -43,28 +43,39 @@
     <div class="wrap hero">
       <div class="intro">
         <h1>Software engineering<br><span>and demand planning</span></h1>
-        <p id="intro">I build Python services and React applications that help planners estimate orders, review exceptions and schedule production.</p>
       </div>
       <div class="distinction">
-        <a href="#kaggle"><strong>Kaggle · Silver</strong><span>60th of 3,462 teams</span></a>
-        <a id="resume" href="Albert-Salmanov.pdf" download>Résumé in Russian ↓</a>
+        <a id="highlight" href="#kaggle"><strong>Kaggle · Silver</strong><span>60th of 3,462 teams</span></a>
+        <a id="resume" href="Albert-Salmanov-en.pdf" download>Download résumé · PDF ↓</a>
       </div>
     </div>
     <section id="projects" class="wrap" tabindex="-1" aria-label="Portfolio by role">
       <div class="filters" role="group" aria-label="Choose a role">
-        <a href="?role=all#projects" data-role="all" aria-current="true">All work</a>
-        <a href="?role=backend#projects" data-role="backend">Python backend</a>
-        <a href="?role=fullstack#projects" data-role="fullstack">Full-stack</a>
-        <a href="?role=data#projects" data-role="data">Forecasting</a>
-        <a href="?role=planning#projects" data-role="planning">Planning systems</a>
+        <a href="?role=backend" data-role="backend">Python backend</a>
+        <a href="?role=fullstack" data-role="fullstack">Full-stack</a>
+        <a href="?role=data" data-role="data">Forecasting</a>
+        <a href="?role=planning" data-role="planning">Planning systems</a>
+      </div>
+      <div id="featured" role="region" aria-label="Featured projects" hidden>
+        <div class="summary" aria-live="polite" aria-atomic="true">
+          <div class="counter"></div><h2></h2><p></p><div class="stack"></div>
+        </div>
+        <div class="cta"><a class="btn"></a><a></a></div>
+        <div class="arrows">
+          <button aria-label="Previous project">←</button>
+          <span class="counter" aria-hidden="true"></span>
+          <button aria-label="Next project">→</button>
+        </div>
+        <a class="screen"><img alt=""></a>
       </div>
       <div class="profile">
         <div><h2 id="focusTitle">Engineering decisions</h2>
           <p id="focusText">For each case, follow the data from input to decision. Look for an edge case, a trade-off and a test that protects the result.</p></div>
         <div><h3>Using the demos</h3>
+          <p id="intro">I build Python services and React applications for planners in retail and manufacturing.</p>
           <p>My examples use synthetic data. The case studies are in English. Most interactive interfaces and video walkthroughs are in Russian.</p></div>
       </div>
-      <div class="heading"><h2>Projects <span id="count" aria-live="polite">10</span></h2></div>
+<div class="heading"><h2>Projects <span id="count" aria-live="polite">11</span></h2><a href="en.html">All work</a></div>
       <div class="cards">
         <article id="forecast" data-group="backend fullstack data planning">
           <a class="shot" href="https://morty00933.github.io/forecaster/#lab"><img loading="lazy" src="annual.png" alt="Forecaster demo"></a>
@@ -73,7 +84,7 @@
           <p>Compare 39 order forecasts over 52 weeks for 762 synthetic products. Inspect weekly SHAP contributions for CatBoost and LightGBM, then shift a promotion and compare costs.</p>
           <div class="links">
             <a href="https://morty00933.github.io/forecaster/#lab">Compare models</a>
-            <a href="cases/forecaster-en.html">Architecture</a>
+            <a class="study-link" href="cases/forecaster-en.html">Model selection</a>
             <a href="https://github.com/Morty00933/forecaster" aria-label="Forecaster on GitHub">Code ↗</a>
           </div>
         </article>
@@ -123,10 +134,10 @@
           </div>
         </article>
         <article id="production" data-group="planning">
-          <a class="shot" href="production-planning.html"><img loading="lazy" src="gantt.svg" alt="Production Planning demo"></a>
+          <a class="shot" href="production-planning.html"><img loading="lazy" src="gantt.png" alt="28-day production schedule for three chambers"></a>
           <h3>Production Planning</h3>
           <div class="stack">Python · OR-Tools CP-SAT · JavaScript</div>
-          <p>Schedule batches over 7–120 days and compare cost, capacity and missed dispatches. A separate five-day example tests 396 scenarios against a CP-SAT solution.</p>
+          <p>A browser heuristic schedules batches over 7–120 days. A separate CP-SAT example covers 396 scenarios with two chambers and five days.</p>
           <div class="links">
             <a href="production-planning.html">Open Gantt chart</a>
             <a href="cases/production-en.html">Architecture</a>
@@ -165,6 +176,17 @@
             <a href="https://github.com/Morty00933/Kafka-Fraud-Detection" aria-label="Kafka Fraud Detection on GitHub">Code ↗</a>
           </div>
         </article>
+        <article id="kitchen" data-group="fullstack">
+          <a class="shot" href="https://morty00933.github.io/chto-doma-demo/"><img loading="lazy" src="kitchen.png" alt="Recipe selection and kitchen equipment filters"></a>
+          <h3>What’s at home?</h3>
+          <div class="stack">JavaScript · Web Locks · localStorage</div>
+          <p>There is enough feta for a frittata or bruschetta. Make both for two people and the shopping list shows a 40 g shortfall. The 18-recipe demo uses sample ingredients and runs in your browser.</p>
+          <div class="links">
+            <a href="https://morty00933.github.io/chto-doma-demo/">Plan meals (RU)</a>
+            <a href="https://github.com/Morty00933/chto-doma-demo" aria-label="What’s at home on GitHub">Code ↗</a>
+            <a href="kitchen-tour.mp4">Video (RU) · 26 s</a>
+          </div>
+        </article>
         <article id="churn" data-group="data">
           <a class="shot" href="churn-demo/"><img loading="lazy" src="churn.svg" alt="Churn Radar demo"></a>
           <h3>Churn Radar</h3>
@@ -177,29 +199,71 @@
         </article>
       </div>
     </section>
+    <section class="wrap" id="cases">
+      <h2>Engineering decisions</h2>
+      <details id="indexing">
+        <summary>What happens when the message broker is offline?</summary>
+        <p>In the local version, FastAPI accepts a file and returns 202 with a job ID. A successful worker reports the chunk count. PENDING can also refer to an unknown ID. The API rejects invalid content with 400 and returns 503 when it cannot queue the job.</p>
+        <p>The browser demo searches the sample documents and can use Qwen to select a quote. Run the services locally for Celery and Qdrant.</p>
+        <div class="links"><a href="cases/rag-en.html">Data flow</a>
+          <a href="https://github.com/Morty00933/rag_chatbot_2/blob/main/backend/server/api/routers/ingest.py">FastAPI handler</a>
+          <a href="https://github.com/Morty00933/rag_chatbot_2/blob/main/backend/tests/test_jobs.py">Queue tests</a></div>
+      </details>
+      <details id="versions">
+        <summary>Two tabs, one shared plan</summary>
+        <p>Both planners see 389 packs. One saves zero while the store is closed. The other adds 20 packs to the old plan. FastAPI rejects the stale write with HTTP 409. React keeps the draft of 409 packs alongside the saved zero so the planner can review both.</p>
+        <div class="evidence">
+          <a href="conflict.png"><img src="conflict.png" width="1320" height="850" loading="lazy" alt="The editor reports a conflict">1. Conflicting revisions</a>
+          <a href="draft.png"><img src="draft.png" width="1320" height="850" loading="lazy" alt="A retained draft next to the saved plan">2. Review the draft</a>
+        </div>
+        <p>The local editor checks the version and saves the edit in one SQLite transaction. The public demo runs entirely in the browser.</p>
+        <div class="links"><a href="https://github.com/Morty00933/forecaster/tree/main/review">Run the editor</a>
+          <a href="https://github.com/Morty00933/forecaster/blob/main/review/test_api.py">Concurrent write test</a></div>
+      </details>
+      <details id="accuracy">
+        <summary>Which model preserves annual volume and which handles peaks?</summary>
+        <p>For each of sales and orders I tested 33 mathematical and 6 ML variants on 762 synthetic products over 52 weeks. That gives 39,624 product-weeks per forecast from 30 December 2024 to 28 December 2025.</p>
+        <p id="order-comparison">Comparison data unavailable. See the model selection case below.</p>
+        <p>I required full coverage, at least 90% forecast accuracy and bias within ±5%. Peak error covers each product’s maximum-order weeks. I compared the chosen model with last year’s volumes using 2,000 paired resamples of four-week blocks. The interval describes the selection period. An independent period is needed to validate the choice.</p>
+        <div class="links"><a href="cases/forecaster-en.html">Model selection</a>
+          <a href="https://github.com/Morty00933/Morty00933/tree/main/experiments">Reproduce the results</a></div>
+      </details>
+      <details id="schedule">
+        <summary>Does higher utilisation reduce shortages?</summary>
+        <p>In the 28-day demo, switching from priority to shortest batches first raises utilisation from 93% to 99%. Output drops from 4,580 to 4,370 packs, shortages rise from 90 to 230 packs and cost increases from 130,500 to 156,500 rubles. Extra changeovers use chamber time.</p>
+        <p>The interactive Gantt chart uses a heuristic over 7–120 days. For a separate two-chamber case I precomputed 396 five-day schedules with OR-Tools CP-SAT. The 120-day CP-SAT result in my work experience is a separate commercial project.</p>
+        <div class="links"><a href="production-planning.html">Interactive Gantt chart</a>
+          <a href="cases/production-en.html">Scheduling rules</a>
+          <a href="production-planning.html#weekly">Five-day CP-SAT example</a>
+          <a href="https://github.com/Morty00933/Morty00933/blob/main/planning.md">Replenishment criteria</a></div>
+      </details>
+    </section>
     <section class="wrap" id="results">
       <h2>Selected results</h2>
       <div class="award" id="kaggle">
         <div><h3>Kaggle silver · March Machine Learning Mania 2026</h3>
-          <p>60th out of 3,462 teams. I compared team ratings with gradient boosting and a neural network, then investigated how probability calibration affected the Brier score.</p>
+          <p>60th out of 3,462 teams (top 1.73%). I compared team ratings with gradient boosting and a neural network, then investigated how probability calibration affected the Brier score.</p>
           <div class="links"><a href="kaggle.html">Calibration demo</a><a href="kaggle-march-mania-2026.png">Certificate</a><a href="https://github.com/Morty00933/march-ml-mania-2026">Code ↗</a></div>
         </div>
         <img loading="lazy" src="kaggle-march-mania-2026.png" width="4800" height="2960" alt="Kaggle silver medal certificate">
       </div>
       <div class="outcomes">
-        <div><h3>Weekly stock query</h3><p class="measure"><span>23 s</span> <strong>582 ms</strong></p><p>I changed the date filter for a weekly SQL Server query on a 396-million-row table. For a 13-month window, runtime fell from 14.8 to 11.1 seconds.</p></div>
-        <div><h3>Order forecasting</h3><p class="measure"><strong>≈ +4 pp</strong></p><p>Separating regular demand from promotion uplift improved weekly forecast accuracy on 708 products. Overforecasting on regular days fell from 14% to near zero.</p></div>
-        <div><h3>Planning workspace</h3><p class="measure"><strong>868 items</strong> in 5.3 s</p><p>I batched the initial data load, measured cache warm-up in a controlled run and checked 16 product records against their sources.</p></div>
-        <div><h3>Production scheduling</h3><p class="measure"><strong>120 days</strong></p><p>I used OR-Tools CP-SAT to schedule thermal chambers. All 100 active chamber-days met the specified utilisation range in a control run.</p></div>
+        <div id="sql"><h3>Weekly stock query</h3><p class="measure"><span>23 s</span> <strong>582 ms</strong></p><p>I changed the date filter for a weekly SQL Server query on a 396-million-row table. For a 13-month window, runtime fell from 14.8 to 11.1 seconds.</p></div>
+        <div id="precision"><h3>Order forecasting</h3><p class="measure"><strong>≈ +4 pp</strong></p><p>Separating regular demand from promotion uplift improved weekly forecast accuracy on 708 products. Overforecasting on regular days fell from 14% to near zero.</p></div>
+        <div id="workplace"><h3>Planning workspace</h3><p class="measure"><strong>868 items</strong> in 5.3 s</p><p>I batched the initial data load, measured cache warm-up in a controlled run and checked 16 product records against their sources.</p></div>
+        <div id="production-result"><h3>Production scheduling</h3><p class="measure"><strong>120 days</strong></p><p>At work I built a feasible 120-day plan with OR-Tools CP-SAT. All 100 active chamber-days met the utilisation limits. I verified that 323 records were saved without duplicates.</p></div>
         <div><h3>Video processing</h3><p class="measure"><span>512 s</span> <strong>243 s</strong></p><p>I reduced processing time for six recorded events. Final assessments matched across the same 185 images.</p></div>
         <div><h3>Excel export</h3><p class="measure"><span>599 MB</span> <strong>192 MB</strong></p><p>I reduced peak memory use while exporting 69,675 rows, then compared worksheet contents.</p></div>
+        <div><h3>Forecast coverage</h3><p class="measure"><span>77.1%</span> <strong>99.8%</strong></p><p>Extending the history for rare orders increased coverage from 1,311 to 1,697 of 1,700 customer-product pairs. Three had too little history.</p></div>
+        <div><h3>Language model evaluation</h3><p class="measure"><strong>416 observations</strong></p><p>Weekly WAPE was 12.52% versus 13.25% for the baseline. The language model trailed the specialist model at daily product level, so I kept it as a benchmark.</p></div>
+        <div><h3>Video monitoring</h3><p class="measure"><strong>6 streams</strong></p><p>I added recovery for stalled streams, grouped repeated alerts and checked whether a reviewer could still access the recording after a connection loss.</p></div>
       </div>
     </section>
     <section class="wrap bio" id="experience">
       <h2>Experience and education</h2>
       <div><p><strong>Since April 2026 · ML engineer, demand forecasting</strong><br>I maintain daily 14-day order forecasts for around 600 products and develop planning tools for retail and production teams.</p>
         <p><strong>November 2024 – August 2025 · Unity developer</strong><br>I programmed gameplay mechanics and object interactions in C#.</p>
-        <p>Kazan, Russia · Bachelor’s degree in Information Systems and Technologies, Kazan Federal University, 2025.</p>
+        <p>Kazan, Russia · Bachelor’s degree in Information Systems and Technologies, Kazan Federal University, 2025. School 21 and Summer School for Systems Analysts.</p>
       </div>
     </section>
   </main>
@@ -207,7 +271,8 @@
     <h2>Contact</h2>
     <div class="links"><a href="mailto:albertsa00933@gmail.com">albertsa00933@gmail.com</a><a href="https://t.me/MortySA">Telegram</a><a href="https://github.com/Morty00933">GitHub</a></div>
   </div></footer>
-  <script src="routes.js"></script>
-  <script src="english.js"></script>
+  <script src="scores.js?v=2"></script>
+  <script src="routes.js?v=2"></script>
+  <script src="english.js?v=2"></script>
 </body>
 </html>

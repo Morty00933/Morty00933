@@ -115,7 +115,8 @@
       : "Для продаж оставил бы общую модель. Она точнее и лучше ловит пики. Ошибка на пиках составила " +
         pct(r.common.peak_error) + " против " + pct(r.individual.peak_error) + " при подборе по товарам.";
     $("method").textContent = "У повтора прошлого года FA " + pct(data.baseline) +
-      ". Выигрыш выбранного варианта " + number(100*c.delta) + " п. п. (95% интервал от " + number(100*c.low) + " до " + number(100*c.high) + " п. п.).";
+      ". Выигрыш выбранного варианта " + number(100*c.delta) + " п. п. (95% интервал от " + number(100*c.low) + " до " + number(100*c.high) + " п. п.). " +
+      "Снимок " + scoreVersion + ". На этом же периоде выбирал модель. Для проверки на новых данных нужен следующий год.";
   }
   subset.onchange = show;
   const buttons = document.querySelectorAll("#models [data-target]");

@@ -6,11 +6,11 @@
   <title>Production Planning · Альберт Сальманов</title>
   <link rel="stylesheet" href="style.css?v=9">
   <link rel="stylesheet" href="lab.css?v=1">
-  <link rel="stylesheet" href="production-planning.css?v=1">
+  <link rel="stylesheet" href="production-planning.css?v=2">
 </head>
 <body class="plan-page">
   <main class="wrap">
-    <div class="bar"><a href="./?role=planning#projects">← Портфолио</a><span>Production Planning</span></div>
+    <div class="bar"><a href="./?role=planning">← Портфолио</a><span>Production Planning</span></div>
     <div id="factory">
       <header class="line title">
         <h1>Загрузка термокамер</h1>
@@ -64,6 +64,10 @@
         </div>
       </div>
       <div id="metrics" aria-live="polite"></div>
+      <div class="line" id="changes">
+        <p id="difference" role="status"></p>
+        <button id="undo" hidden>Отменить правку</button>
+      </div>
       <p class="caption" id="resource-summary"></p>
       <div class="line between">
         <div id="period" class="line">
@@ -74,7 +78,7 @@
         </div>
         <div class="line key"><span>А</span><span>Б</span><span>В</span><span>Наладка</span><span>Ремонт</span></div>
       </div>
-      <div class="scroll" tabindex="0" aria-label="График по датам"><div id="timeline"></div></div>
+      <div class="scroll timeline-window" tabindex="0" role="region" aria-label="График по датам"><div id="timeline"></div></div>
       <p class="caption" id="tip">Выбери партию, чтобы перенести её или отметить факт выпуска. Мышью можно перетащить партию на свободное место.</p>
       <div id="editor" hidden>
         <div class="line between"><strong id="selection"></strong><button id="close-edit">Закрыть</button></div>
@@ -93,7 +97,7 @@
       </div>
       <div class="line between"><h3>Сравнение сценариев</h3><button id="copy">Взять за основу</button></div>
       <div class="scroll"><table>
-        <thead><tr><th>Сценарий</th><th>Партий</th><th>Выпуск, уп.</th><th>Наладка, дн.</th><th>Дефицит, уп.</th><th>Затраты, ₽</th></tr></thead>
+        <thead><tr><th>Сценарий</th><th>Партий</th><th>Выпуск, уп.</th><th>Загрузка</th><th>Наладка, камеродни</th><th>Дефицит, уп.</th><th>Затраты, ₽</th></tr></thead>
         <tbody id="comparison"></tbody>
       </table></div>
       <p class="caption" id="cost-summary"></p>
@@ -166,6 +170,6 @@
   <script src="schedules.js?v=1"></script>
   <script src="planning.js?v=1"></script>
   <script src="production-engine.js?v=2"></script>
-  <script src="production-ui.js?v=2"></script>
+  <script src="production-ui.js?v=3"></script>
 </body>
 </html>

@@ -41,6 +41,7 @@
     <input type="range" min="1" max="99" value="80" id="chance">
     <div class="lab-caption">Brier Score · меньше — лучше</div>
     <div id="variants"></div>
+    <button class="btn" type="button" id="reset">Вернуть исходный пример</button>
     <div id="conclusion" aria-live="polite"></div>
     <p>Шкала от 0 до 1. Для каждого матча возвёл разность вероятности и исхода в квадрат, затем усреднил три ошибки. Это учебный пример на вымышленных исходах.</p>
   </section>
@@ -51,8 +52,8 @@
   <p>Температура делит логит до обратного перехода к вероятности. Sharp (0,85) и Balanced (0,75) усиливают уверенность. Upset (1,4) смягчает её. Затем вероятности ограничиваются диапазонами 2–98%, 1,5–98,5% и 10–90% соответственно.</p>
   <p>В Safe границы подобраны на данных турнира и не сохранены в результатах ноутбука. Поэтому в примере для сравнения оставил исходные вероятности. По опубликованным материалам нельзя определить, какой файл принёс серебро.</p>
   <div class="links"><a href="https://github.com/Morty00933/march-ml-mania-2026/blob/main/EXPERIMENTS.md">Разбор и код ↗</a>
-    <a href="kaggle-march-mania-2026.png">Сертификат</a><a href="./?role=data#projects">Прогноз спроса →</a></div>
+    <a href="kaggle-march-mania-2026.png">Сертификат</a><a href="./?role=data">Прогноз спроса →</a></div>
 </main>
-<script src="kaggle.js"></script>
+<script src="kaggle.js?v=2"></script>
 </body>
 </html>

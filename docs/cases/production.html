@@ -32,7 +32,10 @@
         <div class="cta"><a class="btn" href="../production-planning.html">Открыть демо ↗</a><a href="https://github.com/Morty00933/Morty00933">Код ↗</a></div>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="../gantt.svg" aria-label="Production Planning · Видеообзор за 24 секунды" src="../production-tour.mp4"></video>
+        <video controls playsinline preload="none" poster="../gantt.png" aria-label="Production Planning · Видеообзор за 24 секунды" src="../production-tour.mp4?v=8">
+          <track kind="subtitles" srclang="en" label="English" src="../captions/production.en.vtt">
+          <track kind="subtitles" srclang="ru" label="Русский" src="../captions/production.ru.vtt">
+        </video>
         <figcaption>Видеообзор за 24 секунды · Учебный пример</figcaption>
       </figure>
     </div>
@@ -48,6 +51,7 @@
     <section class="decision"><h2>Почему важна последовательность</h2><p>В понедельник нужно 27 упаковок, во вторник ещё 5. На складе 10, партия содержит 12. В понедельник запускаю две партии, получаю 10 + 24 − 27 = 7 упаковок. Во вторник хватает остатка, к вечеру остаются две упаковки.</p></section>
     <section class="decision"><h2>Как выбираю расписание</h2><p>К стоимости работы камер и переналадок прибавляю потери от дефицита. Сравниваю допустимые очередности партий на 7–120 дней. Оптимальность на таком горизонте не доказана. Отдельно проверил 396 пятидневных сценариев с OR-Tools CP-SAT.</p></section>
     <section class="decision"><h2>Что считается фактом</h2><p>Пустое поле оставляет партию вне сравнения. Введённый ноль подтверждает отсутствие выпуска. Если планировали 120 упаковок, а выпустили 93, отклонение составит −27.</p></section>
+    <section class="decision"><h2>Когда загрузка растёт, а выпуск падает</h2><p>На учебных 28 днях при переходе к коротким партиям занято 82 камеродня вместо 77 из 83 (99% вместо 93%). На переналадку уходит 21 камеродень вместо 12. Выпуск падает с 4 580 до 4 370 упаковок, дефицит растёт с 90 до 230 упаковок, затраты — со 130 500 до 156 500 ₽.</p></section>
     <section class="decision trial"><h2>Как проверить</h2><div><p>Импортируй контрольный CSV. При суточном цикле итоговый остаток равен двум упаковкам. Увеличь цикл до двух дней и найди первую отгрузку с дефицитом.</p>
       <div class="links"><a href="../production-planning.html">Открыть демо ↗</a><a href="https://github.com/Morty00933/Morty00933/blob/main/planning/production.test.cjs">Тесты ↗</a></div>
     </div></section>

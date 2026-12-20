@@ -33,7 +33,7 @@ for (const [key, hash] of Object.entries(catalogues)) {
     const r = scores[key].routing;
     assert.equal(r.split, 26);
     assert.equal(r.model, key === "orders" ? 23 : 30);
-    assert.equal(r.count, key === "orders" ? 15 : 24);
+    assert.equal(r.count, key === "orders" ? 16 : 24);
     for (const x of [r.individual, r.common, r.baseline]) {
       assert.equal(x.coverage, 1);
       assert.ok([x.fa, x.bias, x.peak_error].every(Number.isFinite));
@@ -44,3 +44,37 @@ for (const [key, hash] of Object.entries(catalogues)) {
     assert.ok(r.baseline.fa < r.individual.fa);
   });
 }
+
+test("Released scores, case studies and model selection use one result", () => {
+  const { release, digest } = runInNewContext(readFileSync(join(__dirname, "../docs/scores.js"), "utf8") +
+    ";({release:scoreVersion,digest:scoreDigest})");
+  // Use the Python-encoded numbers as written, preserving e.g. 1.0 vs 1.
+  const raw = readFileSync(join(__dirname, "../docs/scores.js"),"utf8").replaceAll("\r\n","\n")
+    .split("const scores = ")[1].trim().slice(0,-1).replaceAll("\n","\n  ");
+  const payload = '{\n  "release": ' + JSON.stringify(release) + ',\n  "scores": ' + raw + '\n}\n';
+  assert.equal(createHash("sha256").update(payload).digest("hex"), digest);
+  const read = file => readFileSync(join(__dirname, "..", file),"utf8");
+  const selected = scores.orders.models[scores.orders.selected];
+  const base = scores.orders.models[23];
+  const example = scores.orders.example;
+  assert.equal(example.code,"P1208");
+  assert.ok(Math.abs(example.forecast-example.effect-example.base)<1e-8);
+  for (const t of Object.values(scores)) for (const m of t.models) {
+    assert.equal(m.rows,39624);
+    assert.equal(m.coverage,1);
+    assert.ok(Math.abs(1-m.wape-m.fa)<1e-8);
+    assert.equal(m.quarters.length,4);
+    assert.ok(m.volume>0);
+  }
+  for (const en of [false,true]) {
+    const format = (v,n) => v.toFixed(n).replace(".",en?".":",").replace("-","−");
+    const page = read("docs/cases/forecaster" + (en ? "-en" : "") + ".html");
+    const profile = read(en?"README.en.md":"README.md");
+    for (const v of [base.fa,Math.abs(base.bias),base.peak_error,selected.fa,selected.bias,selected.peak_error]) {
+      const percent = format(v*100,2)+"%";
+      for (const text of [page,profile]) assert.ok(text.includes(percent),percent);
+    }
+    for (const v of [example.forecast, example.effect]) assert.ok(page.includes(format(v,1)));
+  }
+  assert.ok(read("experiments/README.md").includes(release));
+});

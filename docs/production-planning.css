@@ -21,6 +21,15 @@ body.plan-page .wrap { max-width:1200px }
 #factory #notice, #factory #upload-error, #edit-error { color:#ffc084; margin-top:10px }
 #factory :is(#notice,#upload-error,#edit-error):empty { display:none }
 #factory .scroll { overflow:auto }
+#factory #difference { color:var(--text); font-size:15px; margin:0 }
+#factory #difference:empty { display:none }
+#factory #undo { color:var(--mint) }
+.timeline-window { max-height: min(390px,52vh); scroll-padding: 50px 0 0 110px }
+#timeline .day { position:sticky; top:0; z-index:3; background:var(--bg) }
+#timeline .room:first-child { top:0; z-index:4 }
+#timeline .day.weekend { background:#272d33 }
+#timeline .room { box-shadow:4px 0 var(--bg) }
+#factory #timeline button:disabled { cursor:default }
 #factory table { width:100%; border-spacing:0; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap }
 #factory :is(th,td) { padding:10px }
 #factory :is(th,td):first-child { text-align:left }
@@ -63,10 +72,16 @@ body.plan-page .wrap { max-width:1200px }
 #weekly { border-top:1px solid var(--line); padding-top:36px }
 #weekly h2 { margin-bottom:16px }
 @media (max-width:760px) {
-  #metrics { grid-template-columns:repeat(2,1fr) }
+  #factory :is(input,select,button), #weekly :is(input,select,button) { min-height:44px }
+  #factory .ledger button { min-height:44px }
+  #factory #metrics { grid-template-columns:repeat(2,minmax(0,1fr)); overflow-wrap:anywhere }
+  .timeline-window { scroll-padding-left:82px }
+  #factory .config input[type=date] { padding-inline:4px; font-size:14px }
+  #factory #upload label, #factory #upload input { min-width:0 }
   #factory { font-size:15px }
   #factory .line { gap:9px }
   #factory .policies button, #factory .key { font-size:13px }
+  #factory .policies { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100% }
   #factory .policies button { padding:6px }
   #factory .config { display:grid; grid-template-columns:1fr 1fr }
   #factory .config input { width:100%; min-width:0 }

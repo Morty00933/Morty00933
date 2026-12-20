@@ -32,8 +32,11 @@
         <div class="cta"><a class="btn" href="../production-planning.html">Open demo ↗</a><a href="https://github.com/Morty00933/Morty00933">Source ↗</a></div>
       </div>
       <figure>
-        <video controls playsinline preload="none" poster="../gantt.svg" aria-label="Production Planning · 24-second walkthrough" src="../production-tour.mp4"></video>
-        <figcaption>24-second walkthrough · Demo interface in Russian</figcaption>
+        <video controls playsinline preload="none" poster="../gantt.png" aria-label="Production Planning · 24-second walkthrough" src="../production-tour.mp4?v=8">
+          <track kind="subtitles" srclang="en" label="English" src="../captions/production.en.vtt" default>
+          <track kind="subtitles" srclang="ru" label="Русский" src="../captions/production.ru.vtt">
+        </video>
+        <figcaption>24-second walkthrough · Russian interface with English subtitles</figcaption>
       </figure>
     </div>
     <section aria-labelledby="flow-title">
@@ -48,6 +51,7 @@
     <section class="decision"><h2>Why sequence matters</h2><p>Monday needs 27 packs, Tuesday another five. Opening stock is ten and batches contain twelve. Two batches leave 10 + 24 − 27 = 7 packs on Monday. Tuesday needs no production and closes with two.</p></section>
     <section class="decision"><h2>Comparing costs</h2><p>I add chamber use, changeovers and a penalty for shortages. I compare feasible sequences over 7–120 days. This heuristic offers no proof of global optimality. A separate five-day case uses OR-Tools CP-SAT across 396 scenarios.</p></section>
     <section class="decision"><h2>Actual production</h2><p>An empty quantity leaves the batch unreported. Zero confirms that nothing was produced. Recording 93 against a plan of 120 gives a variance of −27.</p></section>
+    <section class="decision"><h2>When more utilisation hurts</h2><p>On the 28-day example, running short batches first increases occupied chamber-days from 77 to 82 out of 83 (93% to 99%). Changeovers take 21 days instead of 12. Output falls from 4,580 to 4,370 packs, shortages rise from 90 to 230 packs and cost increases from 130,500 to 156,500 rubles.</p></section>
     <section class="decision trial"><h2>Try it</h2><div><p>Load the sample CSV. A one-day cycle leaves two packs. Increase it to two days and find the first missed dispatch.</p>
       <div class="links"><a href="../production-planning.html">Open demo ↗</a><a href="https://github.com/Morty00933/Morty00933/blob/main/planning/production.test.cjs">Tests ↗</a></div>
     </div></section>

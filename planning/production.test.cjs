@@ -31,6 +31,11 @@ test("Two queues differ in changeovers, batches and lost volume", () => {
   assert.equal(short.setups, 21);
   assert.equal(short.shortage, 230);
   assert.equal(model.capacity, 83);
+  assert.equal(short.made, 4370);
+  assert.equal(first.cost, 130500);
+  assert.equal(short.cost, 156500);
+  const load = report => Math.round(100 * (report.busy + report.setups) / model.capacity);
+  assert.deepEqual([load(first), load(short)], [93, 99]);
 });
 
 test("Independent slot and inventory checks for 7..120 day scenarios", () => {
